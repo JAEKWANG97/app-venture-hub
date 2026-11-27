@@ -1,0 +1,131 @@
+# XcodeGen spec for TrueAngle: Photo Protractor
+# Generate the Xcode project with:  xcodegen generate
+name: TrueAngle
+
+options:
+  bundleIdPrefix: com.jaekwang
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  xcodeVersion: "15.4"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"            # Swift 5 language mode (builds with Xcode 15.4+ / 16)
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""             # set your Apple Developer Team ID locally
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+
+targets:
+  # Pure-Swift core (geometry, sensor math, calibration, quota, review policy).
+  # The same files form the `TrueAngleCore` SwiftPM library (Package.swift), so
+  # `import TrueAngleCore` works identically in Xcode and in `swift test`.
+  TrueAngleCore:
+    type: framework
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/Core/Geometry
+      - path: Sources/Core/Sensors/CalibrationStore.swift
+      - path: Sources/Core/Sensors/MotionMath.swift
+      - path: Sources/Core/Store/ProFeature.swift
+      - path: Sources/Core/Store/FreeQuotaStore.swift
+      - path: Sources/Core/Store/ReviewPromptPolicy.swift
+    settings:
+      base:
+        PRODUCT_NAME: TrueAngleCore
+        PRODUCT_BUNDLE_IDENTIFIER: com.jaekwang.anglefinder.core
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        DEFINES_MODULE: YES
+
+  TrueAngle:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources
+        excludes:
+          # Compiled into the TrueAngleCore framework target instead.
+          - "Core/Geometry/**"
+          - "Core/Sensors/CalibrationStore.swift"
+          - "Core/Sensors/MotionMath.swift"
+          - "Core/Store/ProFeature.swift"
+          - "Core/Store/FreeQuotaStore.swift"
+          - "Core/Store/ReviewPromptPolicy.swift"
+          - "App/Info.plist"
+      - path: Resources/Assets.xcassets
+      - path: Resources/Localizable.xcstrings
+      - path: Resources/AngleFinder.storekit
+        buildPhase: none             # local StoreKit testing only; never shipped in the bundle
+    dependencies:
+      - target: TrueAngleCore
+        embed: true
+      - sdk: StoreKit.framework
+    info:
+      path: Sources/App/Info.plist
+      properties:
+        CFBundleDisplayName: TrueAngle
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, ko]
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIRequiredDeviceCapabilities:
+          - arm64
+        NSCameraUsageDescription: "TrueAngle uses the camera to overlay a live protractor so you can measure angles in real time. Video is processed on your iPhone and never stored or uploaded."
+        NSPhotoLibraryAddUsageDescription: "TrueAngle saves your annotated angle images to your photo library when you tap Save."
+    settings:
+      base:
+        PRODUCT_NAME: TrueAngle
+        PRODUCT_BUNDLE_IDENTIFIER: com.jaekwang.anglefinder
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_PREVIEWS: YES
+
+  TrueAngleTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests/TrueAngleCoreTests
+    dependencies:
+      # Logic tests: no host app needed.
+      - target: TrueAngleCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jaekwang.anglefinder.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  TrueAngle:
+    build:
+      targets:
+        TrueAngleCore: all
+        TrueAngle: all
+        TrueAngleTests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Resources/AngleFinder.storekit
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - TrueAngleTests
+    profile:
+      config: Release
+    archive:
+      config: Release

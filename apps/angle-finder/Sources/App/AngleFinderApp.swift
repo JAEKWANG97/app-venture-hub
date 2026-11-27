@@ -1,0 +1,56 @@
+import SwiftUI
+import TrueAngleCore
+
+@main
+struct AngleFinderApp: App {
+    // Shared app-lifetime state, injected into the environment.
+    @State private var store = StoreManager()
+    @State private var calibration = CalibrationStore()
+    @State private var quota = FreeQuotaStore()
+    @State private var reviewPolicy = ReviewPromptPolicy(appVersion: AppInfo.version)
+    @State private var paywall = PaywallCoordinator()
+
+    var body: some Scene {
+        WindowGroup {
+            RootTabView()
+                .environment(store)
+                .environment(calibration)
+                .environment(quota)
+                .environment(reviewPolicy)
+                .environment(paywall)
+                .tint(Color.accentColor)
+        }
+    }
+}
+
+enum AppInfo {
+    static var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+    }
+    static var build: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
+    }
+    /// TODO(before submission): replace with the real support address.
+    static let feedbackEmail = "support@example.com"
+}
+
+/// Presents the paywall **only** in context (never on launch).
+@Observable
+final class PaywallCoordinator {
+    var presentedFeature: ProFeature?
+
+    /// Returns `true` when the action may proceed; otherwise presents the paywall.
+    @discardableResult
+    func require(_ feature: ProFeature, isPro: Bool) -> Bool {
+        guard let blocked = PaywallPolicy.gate(feature, isPro: isPro) else { return true }
+        presentedFeature = blocked
+        return false
+    }
+}
+
+/// User display preferences (unit + reflex). Pro-only values fall back to degrees for free users.
+enum Preferences {
+    static let unitKey = "prefs.angleUnit"
+    static let reflexKey = "prefs.showReflex"
+    static let hapticsKey = "prefs.haptics"
+}

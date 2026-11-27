@@ -1,0 +1,47 @@
+import SwiftUI
+import TrueAngleCore
+
+struct RootTabView: View {
+    enum Tab: Hashable { case camera, photo, level }
+
+    @Environment(PaywallCoordinator.self) private var paywall
+    @State private var selection: Tab = .camera
+    @State private var showSettings = false
+
+    var body: some View {
+        @Bindable var paywall = paywall
+        TabView(selection: $selection) {
+            tabRoot { LiveCameraView() }
+                .tabItem { Label("Camera", systemImage: "camera.viewfinder") }
+                .tag(Tab.camera)
+            tabRoot { PhotoMeasureView() }
+                .tabItem { Label("Photo", systemImage: "photo.on.rectangle.angled") }
+                .tag(Tab.photo)
+            tabRoot { InclinometerView() }
+                .tabItem { Label("Level", systemImage: "level") }
+                .tag(Tab.level)
+        }
+        .sheet(isPresented: $showSettings) {
+            SettingsSheet()
+        }
+        .sheet(item: $paywall.presentedFeature) { feature in
+            ProPaywallSheet(trigger: feature)
+        }
+    }
+
+    private func tabRoot<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        NavigationStack {
+            content()
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showSettings = true
+                        } label: {
+                            Image(systemName: "gearshape")
+                        }
+                        .accessibilityLabel(Text("Settings"))
+                    }
+                }
+        }
+    }
+}
