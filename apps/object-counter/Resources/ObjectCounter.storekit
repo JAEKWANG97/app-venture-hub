@@ -1,0 +1,48 @@
+{
+  "identifier" : "5C1E8B42",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "7.99",
+      "familyShareable" : false,
+      "internalID" : "6740000301",
+      "localizations" : [
+        {
+          "description" : "Unlimited photo counts and CSV export. One-time purchase.",
+          "displayName" : "Bundle Counter Pro",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "사진 개수 세기 무제한과 CSV 내보내기. 1회 구매.",
+          "displayName" : "번들 카운터 Pro",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.jaekwang.objectcounter.pro",
+      "referenceName" : "Bundle Counter Pro (One-time)",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_askToBuyEnabled" : false,
+    "_billingGracePeriodEnabled" : false,
+    "_billingIssuesEnabled" : false,
+    "_disableDialogs" : false,
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ],
+    "_timeRate" : 0
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

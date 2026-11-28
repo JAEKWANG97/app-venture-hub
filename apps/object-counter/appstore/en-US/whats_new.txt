@@ -1,0 +1,1 @@
+First release: photo counting for rebar, pipe and conduit bundles, numbered dots with tap-to-fix, session totals, and CSV export (Pro).

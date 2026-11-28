@@ -1,0 +1,17 @@
+{
+  "": {
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageDiscoveredTests.build/master.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageDiscoveredTests.derived/CounterCoreTests.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageDiscoveredTests.build/CounterCoreTests.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageDiscoveredTests.build/CounterCoreTests.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageDiscoveredTests.build/CounterCoreTests~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageDiscoveredTests.build/CounterCoreTests.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageDiscoveredTests.derived/all-discovered-tests.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageDiscoveredTests.build/all-discovered-tests.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageDiscoveredTests.build/all-discovered-tests.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageDiscoveredTests.build/all-discovered-tests~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageDiscoveredTests.build/all-discovered-tests.swiftdeps"
+  }
+}
