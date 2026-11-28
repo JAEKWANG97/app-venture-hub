@@ -128,6 +128,7 @@ final class CaptureLevelDisplayTests: XCTestCase {
         XCTAssertEqual(CaptureLevelDisplay.horizonRotation(rollError: -90), 45)
         XCTAssertEqual(CaptureLevelDisplay.horizonRotation(rollError: .nan), 0)
         XCTAssertEqual(CaptureLevelDisplay.horizonRotation(rollError: .infinity), -45)
+        XCTAssertEqual(CaptureLevelDisplay.horizonRotation(rollError: -.infinity), 45)
     }
 
     func testHorizonLiftFractionMapsPitchAndClamps() {

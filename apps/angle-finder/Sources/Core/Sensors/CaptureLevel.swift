@@ -162,8 +162,12 @@ public enum CaptureLevelDisplay {
     /// SwiftUI/UIKit rotation (degrees, clockwise-positive) that keeps the horizon world-level.
     /// Positive roll (right edge down) produces a counterclockwise (negative) rotation.
     public static func horizonRotation(rollError: Double) -> Double {
-        let roll = rollError.isFinite ? rollError : 0
-        return max(-maxHorizonRotationDegrees, min(maxHorizonRotationDegrees, -roll))
+        if rollError.isNaN { return 0 }
+        let rotation = -rollError
+        if rotation.isInfinite {
+            return rotation > 0 ? maxHorizonRotationDegrees : -maxHorizonRotationDegrees
+        }
+        return max(-maxHorizonRotationDegrees, min(maxHorizonRotationDegrees, rotation))
     }
 
     /// Vertical lift of the horizon as a fraction of the reticle radius, in `-1...1`.

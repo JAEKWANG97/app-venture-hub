@@ -22,27 +22,21 @@ struct CenterCrosshair: View {
 
     var body: some View {
         let span = (armLength + gap) * 2
-        Canvas { context, size in
-            let c = CGPoint(x: size.width / 2, y: size.height / 2)
-            var arms = Path()
-            arms.move(to: CGPoint(x: c.x, y: c.y - gap - armLength))
-            arms.addLine(to: CGPoint(x: c.x, y: c.y - gap))
-            arms.move(to: CGPoint(x: c.x, y: c.y + gap))
-            arms.addLine(to: CGPoint(x: c.x, y: c.y + gap + armLength))
-            arms.move(to: CGPoint(x: c.x - gap - armLength, y: c.y))
-            arms.addLine(to: CGPoint(x: c.x - gap, y: c.y))
-            arms.move(to: CGPoint(x: c.x + gap, y: c.y))
-            arms.addLine(to: CGPoint(x: c.x + gap + armLength, y: c.y))
-            context.stroke(arms, with: .color(color), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-
+        let mid = span / 2
+        ZStack {
+            Capsule().fill(color).frame(width: lineWidth, height: armLength)
+                .position(x: mid, y: mid - gap - armLength / 2)
+            Capsule().fill(color).frame(width: lineWidth, height: armLength)
+                .position(x: mid, y: mid + gap + armLength / 2)
+            Capsule().fill(color).frame(width: armLength, height: lineWidth)
+                .position(x: mid - gap - armLength / 2, y: mid)
+            Capsule().fill(color).frame(width: armLength, height: lineWidth)
+                .position(x: mid + gap + armLength / 2, y: mid)
             if showsAlignmentTicks {
-                let tick: CGFloat = 6
-                var ticks = Path()
-                for x in [c.x - gap, c.x + gap] {
-                    ticks.move(to: CGPoint(x: x, y: c.y - tick))
-                    ticks.addLine(to: CGPoint(x: x, y: c.y + tick))
-                }
-                context.stroke(ticks, with: .color(color), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                Capsule().fill(color).frame(width: lineWidth, height: 12)
+                    .position(x: mid - gap, y: mid)
+                Capsule().fill(color).frame(width: lineWidth, height: 12)
+                    .position(x: mid + gap, y: mid)
             }
         }
         .frame(width: span, height: span)
@@ -102,7 +96,7 @@ struct CaptureLevelHUD: View {
 
     private func horizon(radius: CGFloat) -> some View {
         let rotation = CaptureLevelDisplay.horizonRotation(rollError: tilt.rollError)
-        let lift = CaptureLevelDisplay.horizonLiftFraction(pitchError: tilt.pitchError) * radius
+        let lift = CGFloat(CaptureLevelDisplay.horizonLiftFraction(pitchError: tilt.pitchError)) * radius
         Capsule()
             .fill(color.opacity(0.95))
             .frame(width: radius * 2.35, height: 1.5)
@@ -122,9 +116,9 @@ struct CaptureLevelHUD: View {
                 .frame(width: 20, height: 20)
             Circle()
                 .fill(color.opacity(0.28))
-                .overlay(Circle().stroke(color, lineWidth: 1.5))
                 .frame(width: 16, height: 16)
-                .offset(x: offset.x * radius * 0.85, y: offset.y * radius * 0.85)
+                .overlay(Circle().stroke(color, lineWidth: 1.5))
+                .offset(x: CGFloat(offset.x) * radius * 0.85, y: CGFloat(offset.y) * radius * 0.85)
         }
     }
 }

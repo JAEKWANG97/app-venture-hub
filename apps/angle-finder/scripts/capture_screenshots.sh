@@ -38,9 +38,15 @@ xcrun simctl ui "$UDID" appearance light
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 \
   --cellularMode active --cellularBars 4 --wifiBars 3 || true
 
-xcodebuild build -project TrueAngle.xcodeproj -scheme TrueAngle -configuration Debug \
+if ! xcodebuild build -project TrueAngle.xcodeproj -scheme TrueAngle -configuration Debug \
   -destination "id=$UDID" -derivedDataPath "$DERIVED" \
-  CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO | tail -n 5
+  CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO > xcodebuild.log 2>&1; then
+  echo "xcodebuild failed; last diagnostics:"
+  grep -E "error:|warning:.*error|BUILD FAILED" xcodebuild.log | head -n 80 || true
+  tail -n 40 xcodebuild.log
+  exit 1
+fi
+tail -n 5 xcodebuild.log
 APP=$(find "$DERIVED/Build/Products" -maxdepth 2 -name 'TrueAngle.app' -print -quit)
 [ -n "$APP" ] || { echo "TrueAngle.app not found"; exit 1; }
 xcrun simctl install "$UDID" "$APP"
