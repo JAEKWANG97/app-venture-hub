@@ -86,11 +86,12 @@ struct TiltBadge: View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 6) {
                 Image(systemName: warn ? "exclamationmark.triangle.fill" : "level")
+                    .foregroundStyle(color)
                 Text("Tilt \(CaptureLevel.formatDegrees(deviation))")
                     .monospacedDigit()
+                    .foregroundStyle(.white)
             }
             .font(.subheadline.weight(.bold))
-            .foregroundStyle(color)
             if warn {
                 Text("Phone was tilted — angles may be skewed.")
                     .font(.caption)
@@ -101,6 +102,7 @@ struct TiltBadge: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .background(.black.opacity(0.6), in: RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(color.opacity(0.9), lineWidth: 1.5))
         .accessibilityElement(children: .combine)
     }
 }
