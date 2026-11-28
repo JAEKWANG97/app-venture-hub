@@ -123,6 +123,20 @@ for locale in ("en-US", "ko"):
         if re.search(r"\b(Photone|Leaflux|Apple Inc|best|#1)\b", text, re.I):
             err(f"appstore/{locale}/{field}.txt contains a competitor/trademark/superlative claim")
 
+# 6. Privacy / support URLs (static check; the live HTTP check is done manually / in release QA)
+URL_PREFIX = "https://jaekwang97.github.io/app-venture-hub/trueangle/"
+for locale in ("en-US", "ko"):
+    for field in ("privacy_url", "support_url"):
+        f = ROOT / "appstore" / locale / f"{field}.txt"
+        if not f.exists():
+            err(f"appstore/{locale}/{field}.txt missing")
+            continue
+        url = read(f).strip()
+        if not url.startswith("https://") or " " in url:
+            err(f"appstore/{locale}/{field}.txt must be a plain https URL, got {url!r}")
+        elif not url.startswith(URL_PREFIX):
+            err(f"appstore/{locale}/{field}.txt should live under {URL_PREFIX}")
+
 for line in notes:
     print("note:", line)
 if errors:

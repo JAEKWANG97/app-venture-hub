@@ -10,11 +10,11 @@ Everything here is copy/paste material for App Store Connect. Field limits are e
 | Price | **Free** app + non-consumable IAP `com.jaekwang.anglefinder.pro` at **US $4.99 (Tier 5)** | Other territories: use Apple's auto-equalised prices |
 | Age rating | **4+** (no objectionable content, no web access, no UGC) | answer all questionnaire items "None" |
 | App Privacy | **Data Not Collected** | matches `Resources/PrivacyInfo.xcprivacy` (no tracking, no collected data types; UserDefaults reason CA92.1) |
-| Privacy Policy URL | **TODO (needs user):** host `privacy-policy.md` somewhere public | required by ASC |
-| Support URL | **TODO (needs user)** | also replace `AppInfo.feedbackEmail` in `AngleFinderApp.swift` (currently `support@example.com`) |
+| Privacy Policy URL | `en-US/privacy_url.txt`, `ko/privacy_url.txt` (GitHub Pages, live, HTTP 200) | pages are generated from `privacy-policy.md`; **the contact email on them is still `TODO: contact email`** |
+| Support URL | `en-US/support_url.txt`, `ko/support_url.txt` (GitHub Pages, live) | **TODO (needs user):** real contact email on the page, and replace `AppInfo.feedbackEmail` in `AngleFinderApp.swift` (currently `support@example.com`) |
 | Export compliance | `ITSAppUsesNonExemptEncryption = false` is already in Info.plist | no custom crypto |
 | Review notes | `review-notes.md` | |
-| Screenshots | `screenshot-plan.md` | 6.9" (1320x2868) required; 6.5" optional |
+| Screenshots | `screenshot-plan.md` | 6.9" (1320x2868) required; 6.5" optional. Demo-scene captures: `scripts/capture_screenshots.sh` (CI artifact `trueangle-screenshots`) |
 
 ## Pre-submission checklist (needs a Mac + Apple Developer account)
 
