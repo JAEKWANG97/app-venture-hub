@@ -95,6 +95,18 @@ jobs:
           xcodebuild build -project PlantLightMeter.xcodeproj -scheme PlantLightMeter \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO | tail -n 200
+      - name: Plant Light Meter release metadata checks (including built app)
+        if: steps.present.outputs.yes == 'true'
+        working-directory: apps/plant-light-meter
+        run: |
+          set -euo pipefail
+          settings=$(mktemp)
+          trap 'rm -f "$settings"' EXIT
+          xcodebuild -project PlantLightMeter.xcodeproj -scheme PlantLightMeter \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            -showBuildSettings -json > "$settings"
+          python3 scripts/check_release_metadata.py --build-settings-json "$settings"
       - name: xcodebuild test (iOS Simulator, only if the Xcode project has a test target)
         if: steps.present.outputs.yes == 'true'
         working-directory: apps/plant-light-meter
