@@ -41,6 +41,7 @@ private struct MeterView: View {
     private let screenshot: ScreenshotScene?
     init(screenshot: ScreenshotScene? = nil) {
         self.screenshot = screenshot
+        _store = StateObject(wrappedValue: ProStore(observeTransactions: screenshot == nil))
         if let screenshot {
             _luxText = State(initialValue: screenshot == .dli ? "5400" : "10000")
             _hoursText = State(initialValue: screenshot == .dli ? "12" : "")

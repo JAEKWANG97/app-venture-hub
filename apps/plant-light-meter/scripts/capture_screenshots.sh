@@ -5,10 +5,11 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 out=$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve())' "${1:-$root/appstore/screenshots}")
 work=$(mktemp -d "${TMPDIR:-/tmp}/sproutgauge.XXXXXX")
 udid=''
+owned=false
 cleanup() {
   if [[ -n "$udid" ]]; then
     xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true
-    xcrun simctl delete "$udid" >/dev/null 2>&1 || true
+    if $owned; then xcrun simctl delete "$udid" >/dev/null 2>&1 || true; fi
   fi
   rm -rf "$work"
 }
@@ -36,13 +37,34 @@ else:
     sys.exit("No supported 6.9-inch iPhone simulator runtime")
 PY
 )
-udid=$(xcrun simctl create "SproutGauge Screenshots $$" "$model" "$runtime")
+if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
+  read -r ready_udid ready_runtime < <(python3 - "$work/simulators.json" <<'PY'
+import json, sys
+devices = json.load(open(sys.argv[1]))["devices"]
+for runtime, entries in devices.items():
+    for d in entries:
+        if "iOS-18" in runtime and d.get("isAvailable") and d["name"] == "iPhone 16 Pro Max":
+            print(d["udid"], runtime)
+            sys.exit(0)
+print("none none")
+PY
+  )
+  if [[ "$ready_udid" != none ]]; then
+    udid="$ready_udid"
+    model="iPhone 16 Pro Max"
+    runtime="$ready_runtime"
+  fi
+fi
+if [[ -z "$udid" ]]; then
+  udid=$(xcrun simctl create "SproutGauge Screenshots $" "$model" "$runtime")
+  owned=true
+fi
 echo "Capturing 1320x2868 on $model / $runtime"
-xcrun simctl boot "$udid"
+xcrun simctl boot "$udid" 2>/dev/null || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl ui "$udid" appearance light
 xcrun simctl status_bar "$udid" override --time "9:41" --dataNetwork wifi --wifiMode active \
-  --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+  --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
 cd "$root"
 xcodebuild build -project PlantLightMeter.xcodeproj -scheme PlantLightMeter -configuration Debug \
   -destination "id=$udid" -derivedDataPath "$work/Derived" \
@@ -64,7 +86,7 @@ for language in en-US ko; do
     xcrun simctl terminate "$udid" "$id" >/dev/null 2>&1 || true
     xcrun simctl launch "$udid" "$id" -screenshotScene "$scene" \
       -AppleLanguages "($lang)" -AppleLocale "$locale"
-    sleep 4
+    sleep 5
     xcrun simctl io "$udid" screenshot --type=png "$dest"
   done
 done

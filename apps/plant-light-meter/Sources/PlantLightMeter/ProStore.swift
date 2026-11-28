@@ -16,7 +16,8 @@ final class ProStore: ObservableObject {
     private var updates: Task<Void, Never>?
     private var entitlementRevision: UInt = 0
 
-    init() {
+    init(observeTransactions: Bool = true) {
+        guard observeTransactions else { return }
         updates = Task { [weak self] in
             for await result in Transaction.updates {
                 guard !Task.isCancelled else { return }
