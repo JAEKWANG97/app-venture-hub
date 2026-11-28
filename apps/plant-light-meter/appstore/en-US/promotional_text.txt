@@ -1,0 +1,1 @@
+Estimate plant light from lux readings. Optional Pro adds more light presets, projected daily light, and on-device history.

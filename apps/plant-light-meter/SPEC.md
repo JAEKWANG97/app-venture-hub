@@ -49,6 +49,7 @@ DLI_sampled = 10⁻⁶ × Σ(PPFD_i × Δt_i_seconds)    # 출시 범위 밖
 - SPD 기반 계수는 광합성 파장대(400–700 nm) 광자수 적분을 인간 명소시 조도 적분으로 나눈다. `k = [1e6/(N_A·h·c) × ∫400–700nm λ·Eλ dλ] / [683 × ∫ V(λ)·Eλ dλ]`; 광자 에너지 식의 λ는 m로 변환하고 적분의 파장 그리드·단위를 일치시킨다. 분모는 [CIE 명소시 V(λ)](https://cie.co.at/datatable/cie-spectral-luminous-efficiency-photopic-vision)의 커버리지를 쓴다.
 - 예시: 주광 예시의 k는 1/54 µmol·m⁻²·s⁻¹/lx (반올림 0.0185)로 정의하고 Lux에 곱한다. 주광 5,400 lx → 100 µmol·m⁻²·s⁻¹ → 12시간 같은 조도 가정 시 4.32 mol·m⁻²·day⁻¹. 250 PPFD × 16시간 → 14.4. 앰비언트가 변화하는 창가 값은 1회 측정 × 시간으로 대표되지 않는다. “Projected DLI · assumes constant light”와 사용자가 입력한 시간을 표시한다. [DLI/PPFD 변환](https://www.apogeeinstruments.com/conversion-instantaneous-ppfd-to-integrated-ppfd/).
 - MVP 테스트: 단위/계수/반올림, 0·음수·NaN/∞·24초과 시간 등 경계, unknown source, 보정 없는 카메라 경로. 기록에는 원 Lux, 추정 PPFD, 시간, 예상 DLI, 광원/보정 프로필 버전, 위치, 시간, 데이터 유형을 둔다. 수정 시 원 측정과 추정 근거를 섞지 않는다.
+- **MVP 기록 범위:** 수동 Lux 입력만 영구 저장한다. 카메라 상대 비교는 같은 광원·기기·디퓨저·각도의 한 세션에서 기준값 대비 무단위 비율만 표시하고 종료 시 지운다. 검증되지 않은 기준값을 세션 간 재사용하거나 Lux·PPFD·DLI로 오해할 수 있으므로 이 MVP에는 상대 비교 저장을 넣지 않는다. 추후 검증 후 추가할 경우 `relative` 유형과 기준·조건을 함께 별도 저장하고 물리 단위 필드는 비워 둔다.
 
 ### 2.3 종이 디퓨저 보정과 출시 기준
 
@@ -69,7 +70,7 @@ DLI_sampled = 10⁻⁶ × Σ(PPFD_i × Δt_i_seconds)    # 출시 범위 밖
 | Local storage | SwiftData 또는 작은 Codable 저장소. App sandbox에 측정/보정만 저장; iCloud 동기화 없음. 사용자 삭제 및 설정 초기화. 네트워크 없음, 카메라 프레임 지속 저장 없음. |
 | StoreKit 2 | Apple이 상품 정보/거래/복원 처리. 계정 서버·백엔드·분석 SDK·광고·클라우드 저장 없음. 구매/복원 시 App Store 연결이 필요할 수 있음. |
 
-- 상품: non-consumable ID 후보 `com.jaekwang.plantlightmeter.pro` (Bundle ID: `com.jaekwang.plantlightmeter`; App Store Connect 등록은 아직 하지 않음). 상품은 ASC에서 US $6.99 및 현지 가격 설정; 앱은 `Product.products(for:)`와 `displayPrice`만 사용하고 상품 미수신 시 구매 비활성. 할인·구독 타이머 없음.
+- **출시 ID 확정:** Bundle `com.jaekwang.plantlightmeter`, non-consumable Pro 상품 `com.jaekwang.plantlightmeter.pro`. App Store Connect 등록 및 실제 US $6.99/현지 가격 설정은 아직 하지 않았다. 앱은 `Product.products(for:)`와 `displayPrice`를 사용하고 상품 미수신 시 구매를 비활성화한다. 할인·구독 타이머 없음.
 - 로딩 때 `Transaction.currentEntitlements`의 검증된 동일 상품만 열고 만료/철회 처리. 앱 수명 중 `Transaction.updates` 구독. `Product.purchase()`의 검증 성공에서만 권한 반영하고 `finish()`; 취소·pending·미검증은 기존 상태를 훼손하지 않는다. 거래 업데이트 시 전체 entitlement를 재평가해 환불을 반영한다. `Restore Purchases` 탭에서만 `AppStore.sync()` 호출 후 재평가한다. 로컬 Boolean을 최종 권한으로 쓰지 않는다. 오프라인일 때 마지막 확인된 권한의 처리와 첫 실행·복원 불가 안내를 별도 검증한다. [Transaction](https://developer.apple.com/documentation/storekit/transaction) · [Product](https://developer.apple.com/documentation/storekit/product) · [AppStore.sync](https://developer.apple.com/documentation/storekit/appstore/sync()).
 - Xcode StoreKit test → 실제 Sandbox/TestFlight에서 성공/취소/pending/실패/복원/환불/재설치, 오프라인 무료·Pro, 전환 중 기존 기록 보존을 확인한다. 시뮬레이터 결제/화면 테스트는 센서 검증이 아니다.
 

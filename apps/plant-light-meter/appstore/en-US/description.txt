@@ -1,0 +1,3 @@
+Enter a reading from your lux meter to estimate plant light under the listed sources. Compare relative camera response before and after moving a lamp under the same setup. The camera does not measure absolute light levels.
+
+Optional Pro adds more supported light presets, projected daily light, and saving readings on your device. Projected DLI assumes constant light. Unknown, mixed, modern LED, and specialty lights do not show converted estimates. No account. No subscription.
