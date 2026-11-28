@@ -94,6 +94,7 @@ struct CaptureLevelHUD: View {
         .accessibilityValue(Text(verbatim: CaptureLevel.formatDegrees(tilt.total)))
     }
 
+    @ViewBuilder
     private func horizon(radius: CGFloat) -> some View {
         let rotation = CaptureLevelDisplay.horizonRotation(rollError: tilt.rollError)
         let lift = CGFloat(CaptureLevelDisplay.horizonLiftFraction(pitchError: tilt.pitchError)) * radius
@@ -105,6 +106,7 @@ struct CaptureLevelHUD: View {
             .rotationEffect(.degrees(rotation))
     }
 
+    @ViewBuilder
     private func flatVial(radius: CGFloat) -> some View {
         let offset = TiltMath.bubbleOffset(roll: tilt.rollError, pitch: tilt.pitchError, fullScaleDegrees: 8)
         ZStack {
