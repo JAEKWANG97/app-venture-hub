@@ -87,14 +87,14 @@ DLI_sampled = 10⁻⁶ × Σ(PPFD_i × Δt_i_seconds)    # 출시 범위 밖
 
 | 필드 | en-US 초안 |
 |---|---|
-| Title (30자 이내, 템플릿) | `{Brand}: Grow Light Meter` (브랜드 최대 12자, 출시명 미정) |
+| Title (확정, 29/30자) | SproutGauge: Grow Light Meter |
 | Subtitle (26/30 자) | Plant PPFD & DLI Estimates |
 | Keywords (69/100 bytes) | par,houseplant,led,hydroponics,canopy,greenhouse,illuminance,seedling |
 | Screenshot 1 | Check light at leaf level |
 | Screenshot 2 | See what changed when you move your lamp |
 | Screenshot 3 | Know when a reading needs a recheck |
 
-[Apple ASC 플랫폼 메타데이터 제한](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information) 및 [앱 정보](https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-compliance-information/). **이름 탈락:** [Leaflux: Plant Light Meter](https://apps.apple.com/al/app/leaflux-plant-light-meter/id6827524301)가 동일 카테고리에 이미 있다. 미국 판매 여부·가격은 미확인이나 글로벌 이름에서는 제외한다. 내부 라벨은 Plant Light Meter로 유지하고, App Review §2.3.7에 맞춰 출시 전 후보별 미국·우선 시장 App Store 및 상표 중복을 확인한다. 키워드 검색량·랭킹 가설은 측정 전이며, 후속 언어는 스토어별 번역 및 가격 확인 후 적용.
+[Apple ASC 플랫폼 메타데이터 제한](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information) 및 [앱 정보](https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-compliance-information/). **이름 탈락:** [Leaflux: Plant Light Meter](https://apps.apple.com/al/app/leaflux-plant-light-meter/id6827524301)가 동일 카테고리에 이미 있다. 미국 판매 여부·가격은 미확인이나 글로벌 이름에서는 제외한다. 출시명 및 iOS 표시명은 **SproutGauge: Grow Light Meter**으로 확정했다. App Review §2.3.7에 따른 우선 시장 이름 가용성과 상표 확인은 미완료다. 키워드 검색량·랭킹 가설은 측정 전이며, 후속 언어는 스토어별 번역 및 가격 확인 후 적용.
 
 미국 [Photone App Store](https://apps.apple.com/us/app/photone-grow-light-meter/id1450079523) 확인 기준 2026-11-27: Pro 연 $29.49, Lifetime $97, 월 $5.49, 일부 광원별 평생 $5.49–$6.49. 개발사 [가격표](https://growlightmeter.com/pricing/)에는 PPFD/DLI/Lux 무료 기능과 기록/보정 등도 나와 있다. Photone은 ‘구독만 가능’하지 않고, 가격은 국가·상품·시점에 따라 바뀐다. 경쟁사 기능/정확도 우위를 단정하지 않는다. 경쟁명/가격을 스토어 제목·키워드·스크린샷에 넣지 않는다.
 

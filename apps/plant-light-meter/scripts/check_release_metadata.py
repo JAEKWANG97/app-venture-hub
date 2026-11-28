@@ -56,13 +56,8 @@ def check_storefront(root, check):
                   f"{path_label}: competitor name in customer-facing text")
             texts = value.splitlines() if field == "name" else [value]
             if field == "name":
-                check(len(texts) in ((1, 3) if folder.name == "en-US" else (1,)),
-                      f"{path_label}: expected one approved name or three en-US draft alternatives")
-                check(len({title.casefold() for title in texts}) == len(texts),
-                      f"{path_label}: duplicate name alternatives")
+                check(len(texts) == 1, f"{path_label}: expected one confirmed release name")
                 check(all(t and t == t.strip() for t in texts), f"{path_label}: blank or padded title")
-                if len(texts) == 3:
-                    print("note: en-US name.txt contains three unselected alternatives, checked individually")
             if field in {"subtitle", "keywords", "promotional_text"}:
                 check("\n" not in value, f"{path_label}: expected a single line")
             for line in texts:
@@ -119,6 +114,9 @@ def check_configuration(root, check):
     config = read(root / "PlantLightMeter.xcconfig")
     settings = dict(re.findall(r"^([A-Z][A-Za-z0-9_]+)\s*=\s*(.*?)\s*$", config, re.M))
     check(settings.get("PRODUCT_BUNDLE_IDENTIFIER") == BUNDLE_ID, "xcconfig: wrong Bundle ID")
+    release_name = read(root / "appstore/en-US/name.txt")
+    check(len(release_name.splitlines()) == 1 and settings.get("INFOPLIST_KEY_CFBundleDisplayName") == release_name,
+          "xcconfig: display name must match the confirmed en-US title")
     check(settings.get("GENERATE_INFOPLIST_FILE") == "YES", "xcconfig: expected generated Info.plist")
     check(settings.get("INFOPLIST_KEY_NSCameraUsageDescription") == CAMERA,
           "xcconfig: camera permission description differs from SPEC")
@@ -184,6 +182,8 @@ def check_built_app(settings_path, expected_manifest, check):
     app = Path(settings["TARGET_BUILD_DIR"]) / settings["FULL_PRODUCT_NAME"]
     info = plist(app / "Info.plist")
     check(info.get("CFBundleIdentifier") == BUNDLE_ID, "built app: wrong Bundle ID")
+    check(info.get("CFBundleDisplayName") == read(ROOT / "appstore/en-US/name.txt"),
+          "built app: display name does not match the confirmed en-US title")
     check(info.get("NSCameraUsageDescription") == CAMERA, "built app: wrong camera description")
     check(not [key for key in info if key.startswith("NS") and key.endswith("UsageDescription")
                and key != "NSCameraUsageDescription"], "built app: unexpected permission description")

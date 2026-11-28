@@ -1,6 +1,6 @@
-# Plant Light Meter
+# SproutGauge: Grow Light Meter
 
-Open `PlantLightMeter.xcodeproj` in Xcode and select the shared `PlantLightMeter` scheme. A physical device still needs an eligible signing team. `Plant Light Meter` is an internal display label only. The App Store name is not selected; do not use Leaflux.
+Open `PlantLightMeter.xcodeproj` in Xcode and select the shared `PlantLightMeter` scheme. A physical device still needs an eligible signing team. The iOS display name and en-US storefront title are **SproutGauge: Grow Light Meter**. App Store Connect name availability and trademark clearance are pending. Do not use the competing name Leaflux.
 
 **Release IDs (confirmed):** Bundle `com.jaekwang.plantlightmeter`; non-consumable Pro `com.jaekwang.plantlightmeter.pro`. App Store Connect registration remains pending.
 
@@ -20,6 +20,6 @@ Both app and XCTest link the local `LightMeterCore` Swift package. The app uses 
 - Camera: rear wide-angle, relative comparison only after stable samples. No absolute values or shipped calibration profiles, no saved frames. Without a supported camera or permission, use manual entry.
 - Local history: Pro can save and label manual readings as immutable JSON snapshots. Saved readings remain readable and erasable after entitlement loss. Camera comparisons are session-only and are not saved: the unitless ratio is only valid against a baseline made with the same light source, device, diffuser and angle. Leaving the session clears the baseline; no uncalibrated camera values enter physical-unit history.
 - Pro: verified StoreKit 2 non-consumable unlocks additional supported presets, projected DLI and saving history; no backend or subscription. Free manual daylight and relative camera modes are not blocked. The local StoreKit configuration is for development only. See [test runbook](appstore/StoreKit-checklist.md).
-- Before release: check the bundled privacy manifest, publish a privacy-policy URL, run StoreKit transaction QA, validate the physical camera against reference meters and confirm branding. Simulator tests do not establish camera accuracy or App Store purchase behavior.
+- Before release: check the bundled privacy manifest, publish a privacy-policy URL, run StoreKit transaction QA, validate the physical camera against reference meters, and verify storefront name availability and trademarks. Simulator tests do not establish camera accuracy or App Store purchase behavior.
 
 Run `python3 scripts/check_release_metadata.py` for offline metadata/config validation. CI also checks the simulator app bundle. See the [draft submission pack](appstore/README.md) for metadata, screenshot specs, and outstanding release gates.
