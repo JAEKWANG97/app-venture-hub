@@ -10,7 +10,7 @@ on:
 # `pull_request` runs only for PRs from any other branch (jobs below are skipped otherwise),
 # so each commit on an app branch is built exactly once.
 concurrency:
-  group: ios-ci-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  group: ios-ci-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -41,6 +41,11 @@ jobs:
         if: steps.present.outputs.yes == 'true'
         working-directory: apps/angle-finder
         run: brew install xcodegen && xcodegen generate
+      - name: Release metadata checks (Info.plist, privacy manifest, StoreKit, ko strings, App Store text)
+        if: steps.present.outputs.yes == 'true'
+        working-directory: apps/angle-finder
+        run: |
+          if [ -f scripts/check_release_metadata.py ]; then python3 scripts/check_release_metadata.py; else echo "no metadata checker on this branch"; fi
       - name: xcodebuild build (iOS Simulator)
         if: steps.present.outputs.yes == 'true'
         working-directory: apps/angle-finder
