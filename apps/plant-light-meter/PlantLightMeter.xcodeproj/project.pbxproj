@@ -45,7 +45,7 @@
         A1000000000000000000000E = {isa = XCBuildConfiguration; baseConfigurationReference = A10000000000000000000013; buildSettings = {SWIFT_COMPILATION_MODE = wholemodule; }; name = Release; };
         A1000000000000000000000F = {isa = XCConfigurationList; buildConfigurations = (A1000000000000000000000D, A1000000000000000000000E,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
         A10000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000011, A10000000000000000000012,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-        A10000000000000000000011 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; }; name = Debug; };
+        A10000000000000000000011 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; ONLY_ACTIVE_ARCH = YES; }; name = Debug; };
         A10000000000000000000012 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; }; name = Release; };
         A10000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = PlantLightMeter.xcconfig; sourceTree = "<group>"; };
         A10000000000000000000014 = {isa = XCLocalSwiftPackageReference; relativePath = "."; };
