@@ -1,0 +1,30 @@
+Bundle Counter counts the round ends in a bundle of rebar, steel pipe or electrical conduit from a single photo. Built for material inspection on site and at the warehouse: check a delivery in seconds instead of counting by hand.
+
+HOW IT WORKS
+• Take a photo of the cut ends, or import one
+• Frame the bundle you want to count
+• Tap the centre of one typical end, and similar ends are found automatically
+• Every item gets a numbered dot. Tap a dot to remove it, tap a missed end to add it
+• Uncertain items are highlighted in orange so you know where to look
+
+FOR REAL DELIVERIES
+• Solid mode for rebar and bars, Hollow mode for pipe and conduit
+• Pinch to zoom into dense bundles
+• Stricter / Looser slider to tune matching
+• Running session total across several photos
+• Add a memo to each photo (size, lot, location)
+• Share the annotated image with the count, date and memo burned in
+
+BUNDLE COUNTER PRO (ONE-TIME PURCHASE)
+• Unlimited counts (the first 10 photo counts are free)
+• CSV export of the session: photo, date, count, auto-detected, added, removed, uncertain, memo
+• Pay once. No subscription.
+
+PRIVATE BY DESIGN
+• Everything runs on your iPhone. No server, no account
+• No ads, no analytics, no tracking
+• Works fully offline
+
+Tips: shoot straight at the cut ends, fill the frame with one bundle, and use even light. A thin gap or shadow line between items helps.
+
+Note: counts are estimates from image analysis. Results depend on the photo (angle, light, glare, background). Always spot-check before signing for a delivery or making decisions based on the count.
