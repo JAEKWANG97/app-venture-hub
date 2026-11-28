@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-CALLS = r"(?:Text|Button|Label|Toggle|Section|TextField|Picker|Menu|LabeledContent|ProgressView|navigationTitle|confirmationDialog|alert)"
+CALLS = r"(?:Text|Button|Label|Toggle|Section|TextField|Picker|Menu|LabeledContent|ProgressView|navigationTitle|confirmationDialog|alert|LocalizedStringKey)"
 LOCALIZED_PATTERN = re.compile(r"String\(localized:\s*\"((?:[^\"\\]|\\.|\\\([^)]*\))*)\"")
 PATTERN = re.compile(CALLS + r"\(\s*\"((?:[^\"\\]|\\.|\\\([^)]*\))*)\"")
 RETURN_PATTERN = re.compile(r"return \"((?:[^\"\\]|\\.)*)\"")

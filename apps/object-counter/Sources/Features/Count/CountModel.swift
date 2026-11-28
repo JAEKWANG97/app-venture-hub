@@ -36,28 +36,30 @@ final class CountModel {
     var phase: Phase = .sample
     var kind: CrossSectionKind
     var roi: Rect
-    var sampleTap: Point?
+    var sampleTap: Point? = nil
     var sensitivity: Double = 0.5
     var memo: String = ""
-    private(set) var sheet: CountSheet?
-    private(set) var result: DetectionResult?
+    private(set) var sheet: CountSheet? = nil
+    private(set) var result: DetectionResult? = nil
     private(set) var isDetecting = false
-    var message: LocalizedStringKey?
+    var message: LocalizedStringKey? = nil
 
     var imageSize: CGSize { CGSize(width: pixels?.width ?? 1, height: pixels?.height ?? 1) }
     var fullRect: Rect { Rect(x: 0, y: 0, width: Double(imageSize.width), height: Double(imageSize.height)) }
 
     init(input: CountInput) {
         let normalized = input.image.normalizedForCounting()
+        let cg = normalized.cgImage
+        let px = cg.flatMap(PixelImage.init(cgImage:))
         image = normalized
-        cgImage = normalized.cgImage
-        pixels = normalized.cgImage.flatMap(PixelImage.init(cgImage:))
+        cgImage = cg
+        pixels = px
         isSample = input.isSample
         kind = input.suggestedKind ?? .solid
-        let w = Double(pixels?.width ?? 1), h = Double(pixels?.height ?? 1)
+        let w = Double(px?.width ?? 1), h = Double(px?.height ?? 1)
         roi = input.demo?.roi ?? Rect(x: 0, y: 0, width: w, height: h)
         memo = input.demo?.memo ?? ""
-        if pixels == nil { message = "This photo could not be read. Please try another one." }
+        if px == nil { message = "This photo could not be read. Please try another one." }
     }
 
     // MARK: Area

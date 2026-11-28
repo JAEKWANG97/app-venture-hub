@@ -196,7 +196,7 @@ struct CountView: View {
                 Button {
                     model.phase = .area
                 } label: {
-                    Label(model.isAreaCropped ? "Change Area" : "Set Area", systemImage: "crop")
+                    Label(model.isAreaCropped ? LocalizedStringKey("Change Area") : LocalizedStringKey("Set Area"), systemImage: "crop")
                 }
                 .buttonStyle(.bordered)
                 Spacer()

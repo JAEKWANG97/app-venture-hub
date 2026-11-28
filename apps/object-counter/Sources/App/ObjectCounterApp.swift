@@ -50,8 +50,9 @@ final class QuotaModel {
     var limit: Int { quota.limit }
 
     init(defaults: UserDefaults = .standard) {
-        quota = CountQuota(defaults: defaults)
-        remaining = quota.remaining
+        let q = CountQuota(defaults: defaults)
+        quota = q
+        remaining = q.remaining
     }
 
     func canSave(isPro: Bool, isSample: Bool) -> Bool {
