@@ -1,0 +1,1 @@
+Manual lux-to-PPFD estimates for supported light sources, relative camera comparisons, and optional Pro with projected DLI and on-device manual history.

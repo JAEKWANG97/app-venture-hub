@@ -1,0 +1,29 @@
+{
+  "identifier": "15292917",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "6.99",
+      "familyShareable": false,
+      "internalID": "43662870",
+      "localizations": [
+        {
+          "description": "Unlock supported light profiles, projected daily light, and on-device measurement history.",
+          "displayName": "Plant Light Meter Pro",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.jaekwang.plantlightmeter.pro",
+      "referenceName": "Plant Light Meter Pro",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": { "major": 4, "minor": 0 }
+}
