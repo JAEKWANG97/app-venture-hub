@@ -85,12 +85,6 @@ enum SamplePhotoGenerator {
             hex.lineWidth = 5
             hex.stroke()
 
-            // Labels
-            let attrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont.systemFont(ofSize: h * 0.035, weight: .heavy),
-                .foregroundColor: UIColor.black.withAlphaComponent(0.75),
-            ]
-            ("TrueAngle sample · 60° / 90° / 45° / 120°" as NSString).draw(at: CGPoint(x: w * 0.04, y: h * 0.04), withAttributes: attrs)
         }
     }
 }
