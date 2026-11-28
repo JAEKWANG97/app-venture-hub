@@ -137,6 +137,25 @@ for locale in ("en-US", "ko"):
         elif not url.startswith(URL_PREFIX):
             err(f"appstore/{locale}/{field}.txt should live under {URL_PREFIX}")
 
+# 7. Support email is final; no example.com or TODO email remains
+EXPECTED_EMAIL = "zerome.dev@gmail.com"
+appinfo = read(ROOT / "Sources/App/AngleFinderApp.swift")
+m = re.search(r'feedbackEmail\s*=\s*"([^"]+)"', appinfo)
+if not m or m.group(1) != EXPECTED_EMAIL:
+    err(f"AppInfo.feedbackEmail must be {EXPECTED_EMAIL!r}, got {m and m.group(1)!r}")
+
+PLACEHOLDER = re.compile(r"example\.com|TODO:\s*contact email|Contact:\s*TODO\b", re.I)
+scan = list((ROOT / "Sources").rglob("*")) + list((ROOT / "appstore").rglob("*")) + [ROOT / "README.md"]
+for path in scan:
+    if not path.is_file() or path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".pdf"}:
+        continue
+    try:
+        text = read(path)
+    except (UnicodeDecodeError, OSError):
+        continue
+    if PLACEHOLDER.search(text):
+        err(f"{path.relative_to(ROOT)}: placeholder example.com / TODO email still present")
+
 for line in notes:
     print("note:", line)
 if errors:

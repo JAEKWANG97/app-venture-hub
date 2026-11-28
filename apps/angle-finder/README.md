@@ -120,7 +120,7 @@ For TestFlight / production create the Non-Consumable `com.jaekwang.anglefinder.
 
 - Xcode build + Simulator/device QA (this PR was authored on Linux; core logic is
   unit-tested, the SwiftUI/AVFoundation/StoreKit layer still needs a first Xcode compile).
-- App icon artwork (1024 px), screenshots, ASO copy, privacy policy URL, real support email
-  (`AppInfo.feedbackEmail` placeholder).
+- App icon artwork (1024 px). Simulator 6.9" screenshots, ASO copy, privacy/support URLs and
+  support email (`AppInfo.feedbackEmail` = zerome.dev@gmail.com) are already in place.
 - Verify side-tilt sign/direction on device; tune EMA alpha / detent tolerances.
 - UI tests for paywall triggers and quota.

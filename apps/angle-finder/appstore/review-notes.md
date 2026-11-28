@@ -16,4 +16,4 @@ How to test without special setup:
 5. Privacy: no network access, no analytics, no ads, no tracking. Camera frames and photos never leave
    the device. Photo library permission is "add only" (saving annotated images).
 
-Contact: TODO (fill in before submission).
+Contact: zerome.dev@gmail.com

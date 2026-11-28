@@ -1,6 +1,6 @@
 # TrueAngle Privacy Policy (draft)
 
-_Last updated: 2026-11-28 · Contact: TODO · Published at https://jaekwang97.github.io/app-venture-hub/trueangle/privacy/ (en) and /privacy/ko/ (ko)_
+_Last updated: 2026-11-28 · Contact: zerome.dev@gmail.com · Published at https://jaekwang97.github.io/app-venture-hub/trueangle/privacy/ (en) and /privacy/ko/ (ko)_
 
 TrueAngle does not collect, store on our servers, share or sell any personal data. The app has no
 accounts, no advertising, no analytics SDKs and makes no network requests of its own.

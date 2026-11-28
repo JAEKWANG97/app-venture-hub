@@ -42,8 +42,7 @@ enum AppInfo {
     static var build: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
     }
-    /// TODO(before submission): replace with the real support address.
-    static let feedbackEmail = "support@example.com"
+    static let feedbackEmail = "zerome.dev@gmail.com"
 }
 
 /// Presents the paywall **only** in context (never on launch).
