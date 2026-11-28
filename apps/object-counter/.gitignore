@@ -13,3 +13,4 @@ Package.resolved
 Sources/App/Info.plist
 screenshots-out/
 xcodebuild*.log
+__pycache__/
