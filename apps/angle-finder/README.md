@@ -40,6 +40,7 @@ apps/angle-finder/
 ├── Sources/
 │   ├── App/                    # AngleFinderApp, RootTabView, PaywallCoordinator
 │   ├── Core/
+│   │   ├── Onboarding/         # OnboardingStore, OnboardingFlow (TrueAngleCore)
 │   │   ├── Geometry/           # AngleMath, CoordinateMapper        (TrueAngleCore)
 │   │   ├── Sensors/            # CalibrationStore, MotionMath (TrueAngleCore) + MotionEngine (CoreMotion)
 │   │   ├── Store/              # ProFeature, FreeQuotaStore, ReviewPromptPolicy (TrueAngleCore) + StoreManager (StoreKit 2)
@@ -49,8 +50,11 @@ apps/angle-finder/
 │       ├── LiveCamera/         # LiveCameraView, ProtractorOverlayView
 │       ├── Inclinometer/       # InclinometerView (side tilt + bubble level)
 │       ├── PhotoMeasure/       # PhotoMeasureView, MagnifierLoupeView, ImageDownsampler, PhotoLibrarySaver
+│       ├── Onboarding/         # OnboardingView (first-run tour)
 │       ├── Paywall/            # ProPaywallSheet
 │       └── Settings/           # SettingsSheet
+├── appstore/                   # App Store Connect pack: en-US + ko metadata, review notes, screenshot plan, privacy policy draft
+├── scripts/check_release_metadata.py   # static release checks (Info.plist strings, privacy manifest, StoreKit, ko strings, metadata limits)
 └── Tests/TrueAngleCoreTests/   # XCTest (runs via `swift test` and the Xcode test target)
 ```
 

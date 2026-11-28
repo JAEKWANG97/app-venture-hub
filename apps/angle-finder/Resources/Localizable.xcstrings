@@ -227,6 +227,16 @@
         }
       }
     },
+    "Get Started": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작하기"
+          }
+        }
+      }
+    },
     "Haptic feedback": {
       "localizations": {
         "ko": {
@@ -257,12 +267,32 @@
         }
       }
     },
+    "Measure any angle": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어떤 각도든 측정하세요"
+          }
+        }
+      }
+    },
     "Measure any angle in a photo": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "사진 속 어떤 각도든 측정하세요"
+          }
+        }
+      }
+    },
+    "Measure from a photo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진으로 측정하세요"
           }
         }
       }
@@ -303,6 +333,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "새 사진"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음"
           }
         }
       }
@@ -397,6 +437,16 @@
         }
       }
     },
+    "Pick a photo, drag three points and get the angle with a magnifier for precise placement. Your first 3 photo measurements are free, and the built-in sample photo never counts.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진을 고르고 점 세 개를 끌어 놓으면 각도가 나옵니다. 돋보기로 정확한 위치를 잡을 수 있어요. 처음 3번의 사진 측정은 무료이며, 내장 샘플 사진은 횟수에 포함되지 않습니다."
+          }
+        }
+      }
+    },
     "Pick a photo, then drag the three handles onto the corner you want to measure. A magnifier appears while you drag.": {
       "localizations": {
         "ko": {
@@ -407,12 +457,32 @@
         }
       }
     },
+    "Point the camera at a corner, a roof or a piece of furniture. Rotate the protractor overlay, tap to freeze the frame, and read the angle in degrees. Free, always.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모서리, 지붕, 가구에 카메라를 대 보세요. 각도기 오버레이를 돌리고 탭하여 화면을 고정한 뒤 각도를 도(°) 단위로 읽으세요. 항상 무료입니다."
+          }
+        }
+      }
+    },
     "Privacy": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "개인정보"
+          }
+        }
+      }
+    },
+    "Private by design": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인정보 보호 중심 설계"
           }
         }
       }
@@ -667,6 +737,16 @@
         }
       }
     },
+    "Show Welcome Tour": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작 안내 다시 보기"
+          }
+        }
+      }
+    },
     "Show reflex angle (360° − θ)": {
       "localizations": {
         "ko": {
@@ -693,6 +773,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "측면 기울기"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건너뛰기"
           }
         }
       }
@@ -763,6 +853,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "TrueAngle Pro가 잠금 해제되었어요. 감사합니다!"
+          }
+        }
+      }
+    },
+    "TrueAngle has no accounts, ads or analytics, and works fully offline. Camera frames and photos stay on your iPhone. The camera is only used while you measure.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrueAngle에는 계정, 광고, 분석이 없고 완전히 오프라인으로 동작합니다. 카메라 화면과 사진은 iPhone 밖으로 나가지 않으며, 카메라는 측정하는 동안에만 사용됩니다."
           }
         }
       }

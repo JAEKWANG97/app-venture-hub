@@ -5,6 +5,7 @@ struct RootTabView: View {
     enum Tab: Hashable { case camera, photo, level }
 
     @Environment(PaywallCoordinator.self) private var paywall
+    @Environment(OnboardingStore.self) private var onboarding
     @State private var selection: Tab = .camera
     @State private var showSettings = false
 
@@ -21,12 +22,19 @@ struct RootTabView: View {
                 .tabItem { Label("Level", systemImage: "level") }
                 .tag(Tab.level)
         }
+        .fullScreenCover(isPresented: showOnboarding) {
+            OnboardingView { onboarding.complete() }
+        }
         .sheet(isPresented: $showSettings) {
             SettingsSheet()
         }
         .sheet(item: $paywall.presentedFeature) { feature in
             ProPaywallSheet(trigger: feature)
         }
+    }
+
+    private var showOnboarding: Binding<Bool> {
+        Binding(get: { !onboarding.hasCompleted }, set: { _ in })
     }
 
     private func tabRoot<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {

@@ -5,6 +5,7 @@ struct SettingsSheet: View {
     @Environment(StoreManager.self) private var store
     @Environment(CalibrationStore.self) private var calibration
     @Environment(PaywallCoordinator.self) private var paywall
+    @Environment(OnboardingStore.self) private var onboarding
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
@@ -56,6 +57,13 @@ struct SettingsSheet: View {
                 }
 
                 Section("Support") {
+                    Button("Show Welcome Tour") {
+                        dismiss()
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .milliseconds(350))
+                            onboarding.reset()
+                        }
+                    }
                     Button("Send Feedback") {
                         let subject = "TrueAngle \(AppInfo.version) (\(AppInfo.build)) feedback"
                             .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""

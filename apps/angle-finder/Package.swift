@@ -32,6 +32,7 @@ let package = Package(
                 "Geometry",
                 "Sensors/CalibrationStore.swift",
                 "Sensors/MotionMath.swift",
+                "Onboarding",
                 "Store/ProFeature.swift",
                 "Store/FreeQuotaStore.swift",
                 "Store/ReviewPromptPolicy.swift",

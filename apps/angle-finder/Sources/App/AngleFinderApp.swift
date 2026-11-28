@@ -9,6 +9,7 @@ struct AngleFinderApp: App {
     @State private var quota = FreeQuotaStore()
     @State private var reviewPolicy = ReviewPromptPolicy(appVersion: AppInfo.version)
     @State private var paywall = PaywallCoordinator()
+    @State private var onboarding = OnboardingStore()
 
     var body: some Scene {
         WindowGroup {
@@ -18,6 +19,7 @@ struct AngleFinderApp: App {
                 .environment(quota)
                 .environment(reviewPolicy)
                 .environment(paywall)
+                .environment(onboarding)
                 .tint(Color.accentColor)
         }
     }
