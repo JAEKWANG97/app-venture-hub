@@ -74,8 +74,8 @@ def check_storefront(root, check):
             check(not title_words.intersection(terms), f"{folder.name}/keywords: repeats name/subtitle words")
     plan = read(root / "appstore/screenshot-plan.md")
     check("1320 × 2868" in plan and "6.9-inch" in plan, "screenshot plan: missing target format")
-    captions = re.findall(r"^\|\s*[123]\s*\|[^|]+\|\s*([^|]+?)\s*\|\s*$", plan, re.M)
-    check(len(captions) == 3, "screenshot plan: expected three customer-facing captions")
+    captions = re.findall(r"^\|\s*[1-4]\s*\|[^|]+\|\s*([^|]+?)\s*\|\s*$", plan, re.M)
+    check(len(captions) == 4, "screenshot plan: expected four customer-facing captions")
     check(all(not COMPETITOR.search(unicodedata.normalize("NFKC", c)) for c in captions),
           "screenshot plan: competitor name in screenshot caption")
 

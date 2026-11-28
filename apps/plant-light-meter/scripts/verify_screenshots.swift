@@ -1,0 +1,66 @@
+import CoreGraphics
+import Foundation
+import ImageIO
+import UniformTypeIdentifiers
+import Vision
+
+enum InvalidCapture: Error { case mismatch(String) }
+
+let root = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
+let screens = [
+    ("01-measurement", "manual input", "수동 입력"),
+    ("02-presets-dli", "projected dli", "예상 DLI"),
+    ("03-history", "monstera", "몬스테라"),
+    ("04-paywall", "restore purchases", "구매 복원"),
+]
+
+func normalize(_ s: String) -> String {
+    String(s.lowercased().filter { $0.isLetter || $0.isNumber })
+}
+
+for language in ["en-US", "ko"] {
+    for (name, en, ko) in screens {
+        let url = root.appendingPathComponent("\(language)/\(name).png")
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let input = CGImageSourceCreateImageAtIndex(source, 0, nil),
+              input.width == 1320, input.height == 2868 else {
+            throw InvalidCapture.mismatch("\(url.lastPathComponent): not a native 1320×2868 PNG")
+        }
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.recognitionLanguages = language == "ko" ? ["ko-KR", "en-US"] : ["en-US"]
+        try VNImageRequestHandler(cgImage: input).perform([request])
+        let lines = request.results?.compactMap { $0.topCandidates(1).first?.string } ?? []
+        let expected = normalize(language == "ko" ? ko : en)
+        let found = normalize(lines.joined(separator: " "))
+        print("\(language)/\(name).png — \(input.width)×\(input.height) | \(lines.joined(separator: " / "))")
+        guard found.contains(expected) else {
+            throw InvalidCapture.mismatch("\(language)/\(name): expected \(expected), got \(found)")
+        }
+        // Export opaque RGB using the native frame dimensions, with no scaling or overlays.
+        switch input.alphaInfo {
+        case .none, .noneSkipFirst, .noneSkipLast: break
+        default:
+            guard let context = CGContext(data: nil, width: input.width, height: input.height,
+                          bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                          bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else {
+                throw InvalidCapture.mismatch("Could not create an opaque image context")
+            }
+            let bounds = CGRect(x: 0, y: 0, width: CGFloat(input.width), height: CGFloat(input.height))
+            context.setFillColor(gray: 1, alpha: 1)
+            context.fill(bounds)
+            context.draw(input, in: bounds)
+            let temporary = url.appendingPathExtension("opaque")
+            guard let output = context.makeImage(),
+                  let destination = CGImageDestinationCreateWithURL(temporary as CFURL,
+                      UTType.png.identifier as CFString, 1, nil) else {
+                throw InvalidCapture.mismatch("Could not create opaque PNG")
+            }
+            CGImageDestinationAddImage(destination, output, nil)
+            guard CGImageDestinationFinalize(destination) else {
+                throw InvalidCapture.mismatch("Could not write opaque PNG")
+            }
+            _ = try FileManager.default.replaceItemAt(url, withItemAt: temporary)
+        }
+    }
+}

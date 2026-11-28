@@ -120,3 +120,50 @@ jobs:
           xcodebuild test -project PlantLightMeter.xcodeproj -scheme PlantLightMeter \
             -destination "id=$UDID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO | tail -n 200
+      - name: Capture SproutGauge App Store screenshots
+        if: steps.present.outputs.yes == 'true' && github.ref == 'refs/heads/dots/plant-light-meter'
+        working-directory: apps/plant-light-meter
+        run: scripts/capture_screenshots.sh "$RUNNER_TEMP/sproutgauge-screenshots"
+      - name: Upload SproutGauge screenshots
+        if: steps.present.outputs.yes == 'true' && github.ref == 'refs/heads/dots/plant-light-meter'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sproutgauge-appstore-screenshots
+          path: ${{ runner.temp }}/sproutgauge-screenshots/
+          if-no-files-found: error
+
+  import-sproutgauge-capture:
+    name: Commit validated SproutGauge screenshots (opt-in)
+    needs: plant-light-meter
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dots/plant-light-meter' && contains(github.event.head_commit.message, '[commit-sproutgauge-screenshots]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dots/plant-light-meter
+      - uses: actions/download-artifact@v4
+        with:
+          name: sproutgauge-appstore-screenshots
+          path: ${{ runner.temp }}/sproutgauge-screenshots
+      - name: Commit only the eight expected images
+        env:
+          CAPTURE_DIR: ${{ runner.temp }}/sproutgauge-screenshots
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          paths=()
+          for language in en-US ko; do
+            dest="apps/plant-light-meter/appstore/screenshots/$language"
+            mkdir -p "$dest"
+            for scene in 01-measurement 02-presets-dli 03-history 04-paywall; do
+              test -s "$CAPTURE_DIR/$language/$scene.png"
+              cp "$CAPTURE_DIR/$language/$scene.png" "$dest/$scene.png"
+              paths+=("$dest/$scene.png")
+            done
+          done
+          git add -- "${paths[@]}"
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'docs(plant-light-meter): add native en-US and ko simulator screenshots'
+          git push origin HEAD:refs/heads/dots/plant-light-meter

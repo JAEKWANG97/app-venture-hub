@@ -7,7 +7,17 @@ import SwiftUI
 struct PlantLightMeterApp: App {
     var body: some Scene {
         WindowGroup {
-            NavigationStack { MeterView() }
+            NavigationStack {
+                #if DEBUG && targetEnvironment(simulator)
+                if let scene = ScreenshotScene.requested {
+                    ScreenshotContent(scene: scene)
+                } else {
+                    MeterView()
+                }
+                #else
+                MeterView()
+                #endif
+            }
         }
     }
 }
@@ -27,8 +37,37 @@ private struct MeterView: View {
     @State private var historyError: String?
     @State private var confirmDelete = false
 
+    #if DEBUG && targetEnvironment(simulator)
+    private let screenshot: ScreenshotScene?
+    init(screenshot: ScreenshotScene? = nil) {
+        self.screenshot = screenshot
+        if let screenshot {
+            _luxText = State(initialValue: screenshot == .dli ? "5400" : "10000")
+            _hoursText = State(initialValue: screenshot == .dli ? "12" : "")
+            _sample = State(initialValue: true)
+        }
+    }
+    #else
+    init() {}
+    #endif
+
+    private var isScreenshot: Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        return screenshot != nil
+        #else
+        return false
+        #endif
+    }
+
+    private var hasPro: Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        if let screenshot { return screenshot == .dli }
+        #endif
+        return store.hasPro
+    }
+
     private var permittedSource: LightSource {
-        store.hasPro || source == .daylight || source == .unknown ? source : .unknown
+        hasPro || source == .daylight || source == .unknown ? source : .unknown
     }
 
     private func localHistory() throws -> HistoryStore {
@@ -38,7 +77,7 @@ private struct MeterView: View {
     }
 
     private func saveReading() {
-        guard store.hasPro, !sample, let lux,
+        guard hasPro, !sample, let lux,
               hoursText.isEmpty || hours != nil,
               let record = MeasurementRecord(manualLux: lux, hours: hours, source: permittedSource,
                                              location: location) else { return }
@@ -70,7 +109,7 @@ private struct MeterView: View {
         MeterInput.decimal(hoursText, locale: locale).flatMap { (0...24).contains($0) ? $0 : nil }
     }
     private var reading: MeterReading {
-        MeterReading(lux: lux, hours: store.hasPro ? hours : nil, source: permittedSource, kind: .manual)
+        MeterReading(lux: lux, hours: hasPro ? hours : nil, source: permittedSource, kind: .manual)
     }
 
     var body: some View {
@@ -81,13 +120,13 @@ private struct MeterView: View {
                     .focused($focusedField, equals: .lux)
                     .accessibilityLabel("Lux from your light meter")
                     .onChange(of: luxText) { _, value in
-                        if MeterInput.decimal(value, locale: locale) != 10_000 { sample = false }
+                        if !isScreenshot && MeterInput.decimal(value, locale: locale) != 10_000 { sample = false }
                     }
                 if !luxText.isEmpty && lux == nil { Text("Enter a lux value from 0 to 200,000 without grouping separators.") }
                 if lux == 0 { Text("Zero lux is a valid no-light input.") }
                 Picker("Light source", selection: $source) {
-                    ForEach(store.hasPro ? LightSource.allCases : [.daylight, .unknown]) { source in
-                        Text(source.name).tag(source)
+                    ForEach(hasPro ? LightSource.allCases : [.daylight, .unknown]) { source in
+                        Text(localized(source.name)).tag(source)
                     }
                 }
                 Button("Try sample input (10,000 lux)") {
@@ -115,7 +154,7 @@ private struct MeterView: View {
                 if permittedSource.k == nil {
                     Text("PPFD and DLI are unavailable for unknown, mixed, LED or specialty sources.")
                 } else {
-                    Text(permittedSource.conditions).foregroundStyle(.secondary)
+                    Text(localized(permittedSource.conditions)).foregroundStyle(.secondary)
                     if let url = permittedSource.source.flatMap(URL.init(string:)) { Link("Example coefficient source", destination: url) }
                 }
             } header: {
@@ -123,14 +162,17 @@ private struct MeterView: View {
             }
 
             dliSection
-            historySection
-            proSection
-            Section("Camera") {
-                NavigationLink("Camera comparison") { CameraView() }
+            if !isScreenshot {
+                historySection
+                proSection
+                Section("Camera") {
+                    NavigationLink("Camera comparison") { CameraView() }
+                }
             }
         }
         .navigationTitle("Plant Light Meter")
         .task {
+            guard !isScreenshot else { return }
             loadHistory()
             await store.load()
         }
@@ -138,7 +180,7 @@ private struct MeterView: View {
             if !owned && source != .daylight && source != .unknown { source = .unknown }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await store.refreshEntitlements() } }
+            if !isScreenshot && phase == .active { Task { await store.refreshEntitlements() } }
         }
         .confirmationDialog("Delete all saved readings?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete all readings", role: .destructive, action: deleteHistory)
@@ -159,7 +201,7 @@ private struct MeterView: View {
     }
 
     @ViewBuilder private var dliSection: some View {
-        if store.hasPro {
+        if hasPro {
             Section {
                 TextField("Light hours per day", text: $hoursText)
                     .keyboardType(.decimalPad)
@@ -180,33 +222,16 @@ private struct MeterView: View {
     }
 
     @ViewBuilder private var historySection: some View {
-        if store.hasPro || !records.isEmpty || historyError != nil {
+        if hasPro || !records.isEmpty || historyError != nil {
             Section("On-device history") {
-                if store.hasPro {
+                if hasPro {
                     TextField("Location label (optional)", text: $location)
                     Button("Save manual reading", action: saveReading)
                         .disabled(lux == nil || sample || (!hoursText.isEmpty && hours == nil))
                 }
                 if !records.isEmpty {
                     NavigationLink("View saved readings (\(records.count))") {
-                        List(records) { record in
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(record.locationLabel.isEmpty ? "Unlabeled location" : record.locationLabel)
-                                    .font(.headline)
-                                Text(record.recordedAt, format: .dateTime.year().month().day().hour().minute())
-                                Text("\(record.sourceName) · manual input")
-                                if let lux = record.lux {
-                                    Text("\(MeterInput.format(lux, locale: locale, fractionDigits: 1)) lux")
-                                }
-                                if let ppfd = record.ppfd {
-                                    Text("\(MeterInput.format(ppfd, locale: locale, fractionDigits: 1)) µmol/m²/s estimated PPFD")
-                                }
-                                if let dli = record.projectedDLI, let hours = record.hours {
-                                    Text("\(MeterInput.format(dli, locale: locale, fractionDigits: 2)) mol/m²/day projected · \(MeterInput.format(hours, locale: locale, fractionDigits: 2)) h")
-                                }
-                            }
-                        }
-                        .navigationTitle("Saved readings")
+                        SavedReadingsView(records: records)
                     }
                 }
                 if !records.isEmpty || historyError != nil {
@@ -219,14 +244,12 @@ private struct MeterView: View {
 
     @ViewBuilder private var proSection: some View {
         Section("Pro") {
-            if store.hasPro {
+            if hasPro {
                 Text("Pro is unlocked.")
             } else if let product = store.product {
-                Text("Unlock the listed light presets, projected DLI, and on-device history with one purchase.")
-                Button("Unlock Pro · \(product.displayPrice)") {
+                ProPurchaseOffer(price: product.displayPrice, disabled: store.isBusy) {
                     Task { await store.purchase() }
                 }
-                .disabled(store.isBusy)
             } else if store.hasLoaded {
                 Text("Purchases unavailable. Manual daylight estimates still work.")
                 Button("Retry product lookup") { Task { await store.load() } }.disabled(store.isBusy)
@@ -234,7 +257,7 @@ private struct MeterView: View {
                 ProgressView("Checking purchases")
             }
             Button("Restore Purchases") { Task { await store.restore() } }.disabled(store.isBusy)
-            if let message = store.message, !store.hasPro { Text(message) }
+            if let message = store.message, !hasPro { Text(message) }
         }
     }
 }
@@ -260,3 +283,96 @@ private struct MeterSettingsView: View {
         .navigationTitle("Settings")
     }
 }
+
+private func localized(_ key: String) -> String {
+    NSLocalizedString(key, comment: "")
+}
+
+private struct SavedReadingsView: View {
+    @Environment(\.locale) private var locale
+    let records: [MeasurementRecord]
+
+    var body: some View {
+            List(records) { record in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(record.locationLabel.isEmpty ? localized("Unlabeled location") : record.locationLabel)
+                        .font(.headline)
+                    Text(record.recordedAt, format: .dateTime.year().month().day().hour().minute())
+                    Text("\(localized(record.sourceName)) · \(localized("Manual input"))")
+                    if let lux = record.lux {
+                        Text("\(MeterInput.format(lux, locale: locale, fractionDigits: 1)) lux")
+                    }
+                    if let ppfd = record.ppfd {
+                        Text("\(MeterInput.format(ppfd, locale: locale, fractionDigits: 1)) µmol/m²/s · \(localized("Estimated PPFD"))")
+                    }
+                    if let dli = record.projectedDLI, let hours = record.hours {
+                        Text("\(MeterInput.format(dli, locale: locale, fractionDigits: 2)) mol/m²/day · \(MeterInput.format(hours, locale: locale, fractionDigits: 2)) h")
+                    }
+                }
+            }
+            .navigationTitle("Saved readings")
+    }
+}
+
+private struct ProPurchaseOffer: View {
+    let price: String
+    let disabled: Bool
+    let purchase: @MainActor () -> Void
+
+    var body: some View {
+        Text("Unlock the listed light presets, projected DLI, and on-device history with one purchase.")
+        Button { purchase() } label: {
+            Text("Unlock Pro") + Text(verbatim: " · \(price)")
+        }
+        .disabled(disabled)
+    }
+}
+
+#if DEBUG && targetEnvironment(simulator)
+private enum ScreenshotScene: String {
+    case measurement, dli, history, paywall
+
+    static var requested: Self? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let flag = args.firstIndex(of: "-screenshotScene"), flag + 1 < args.count else { return nil }
+        return Self(rawValue: args[flag + 1])
+    }
+}
+
+private struct ScreenshotContent: View {
+    let scene: ScreenshotScene
+    private var korean: Bool { Bundle.main.preferredLocalizations.first == "ko" }
+
+    var body: some View {
+        switch scene {
+        case .measurement, .dli:
+            MeterView(screenshot: scene)
+        case .history:
+            SavedReadingsView(records: sampleRecords)
+        case .paywall:
+            Form {
+                Section("Pro") {
+                    ProPurchaseOffer(price: "$6.99", disabled: false, purchase: {})
+                    Button("Restore Purchases") {}
+                }
+                Section {
+                    Text("Example US pricing. No purchase is made.")
+                }
+            }
+            .navigationTitle("Pro")
+        }
+    }
+
+    private var sampleRecords: [MeasurementRecord] {
+        let noon = Date(timeIntervalSince1970: 1_795_867_200)
+        return [
+            MeasurementRecord(manualLux: 5_400, hours: 12, source: .daylight,
+                              location: korean ? "몬스테라 · 창가" : "Monstera · window", recordedAt: noon),
+            MeasurementRecord(manualLux: 8_500, hours: 10, source: .daylight,
+                              location: korean ? "바질 · 선반" : "Basil · shelf", recordedAt: noon.addingTimeInterval(-86_400)),
+            MeasurementRecord(manualLux: 10_000, hours: 8, source: .daylight,
+                              location: korean ? "고무나무 · 거실" : "Rubber plant · living room", recordedAt: noon.addingTimeInterval(-172_800)),
+        ].compactMap { $0 }
+    }
+}
+#endif
