@@ -1,0 +1,65 @@
+{
+  "": {
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/master.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Counting/CountSheet.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CountSheet.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CountSheet.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CountSheet~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CountSheet.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Detection/BinaryMask.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/BinaryMask.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/BinaryMask.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/BinaryMask~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/BinaryMask.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Detection/CircleDetector.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CircleDetector.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CircleDetector.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CircleDetector~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CircleDetector.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Detection/Geometry.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/Geometry.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/Geometry.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/Geometry~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/Geometry.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Detection/NonMaxSuppression.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/NonMaxSuppression.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/NonMaxSuppression.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/NonMaxSuppression~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/NonMaxSuppression.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Detection/SampleEstimator.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/SampleEstimator.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/SampleEstimator.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/SampleEstimator~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/SampleEstimator.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Export/CSVExporter.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CSVExporter.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CSVExporter.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CSVExporter~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CSVExporter.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Imaging/PixelImage.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/PixelImage.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/PixelImage.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/PixelImage~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/PixelImage.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Store/CountQuota.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CountQuota.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CountQuota.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CountQuota~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/CountQuota.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Synthetic/SyntheticBundle.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/SyntheticBundle.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/SyntheticBundle.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/SyntheticBundle~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCore.build/SyntheticBundle.swiftdeps"
+  }
+}

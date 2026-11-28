@@ -1,0 +1,10 @@
+/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Counting/CountSheet.swift
+/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Detection/BinaryMask.swift
+/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Detection/CircleDetector.swift
+/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Detection/Geometry.swift
+/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Detection/NonMaxSuppression.swift
+/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Detection/SampleEstimator.swift
+/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Export/CSVExporter.swift
+/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Imaging/PixelImage.swift
+/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Store/CountQuota.swift
+/workspace/app-venture-hub-counter/apps/object-counter/Sources/Core/Synthetic/SyntheticBundle.swift

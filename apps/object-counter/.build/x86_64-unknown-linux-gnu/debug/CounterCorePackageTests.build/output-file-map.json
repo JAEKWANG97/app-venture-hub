@@ -1,0 +1,11 @@
+{
+  "": {
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageTests.build/master.swiftdeps"
+  },
+  "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageTests.derived/runner.swift": {
+    "dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageTests.build/runner.d",
+    "object": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageTests.build/runner.swift.o",
+    "swiftmodule": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/workspace/app-venture-hub-counter/apps/object-counter/.build/x86_64-unknown-linux-gnu/debug/CounterCorePackageTests.build/runner.swiftdeps"
+  }
+}
