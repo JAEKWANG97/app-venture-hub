@@ -13,7 +13,7 @@ struct PaywallView: View {
                 VStack(spacing: 22) {
                     Image(systemName: "number.circle.fill")
                         .font(.system(size: 72))
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(Color.brand)
                         .padding(.top, 24)
                     VStack(spacing: 8) {
                         Text("Bundle Counter Pro")
@@ -94,7 +94,7 @@ struct PaywallView: View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: icon)
                 .font(.title3)
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(Color.brand)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline)

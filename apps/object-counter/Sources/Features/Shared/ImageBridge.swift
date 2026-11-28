@@ -1,4 +1,5 @@
 import CoreGraphics
+import SwiftUI
 import UIKit
 import CounterCore
 
@@ -77,4 +78,13 @@ enum SamplePhoto: String, CaseIterable, Identifiable {
         guard let cg = bundle.image.makeCGImage() else { return nil }
         return (UIImage(cgImage: cg), bundle)
     }
+}
+
+extension Color {
+    /// Brand green (same values as the AccentColor asset), defined in code so it never falls back to system blue.
+    static let brand = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.20, green: 0.78, blue: 0.52, alpha: 1)
+            : UIColor(red: 0.00, green: 0.60, blue: 0.40, alpha: 1)
+    })
 }

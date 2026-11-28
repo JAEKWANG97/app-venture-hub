@@ -11,7 +11,7 @@ enum ScreenshotScene: String {
     case home      // session with three counted photos
     case area      // sample photo, counting area framed, waiting for the sample tap
     case rebar     // rebar bundle counted
-    case pipe      // pipe stack counted with an area crop (edge items flagged)
+    case pipe      // steel pipe stack counted (hollow mode)
     case paywall
 }
 
@@ -75,11 +75,9 @@ enum ScreenshotMode {
                          demo: CountDemo(tap: tap, memo: String(localized: "D13 · bundle A")))
         case .pipe:
             guard let made = SamplePhoto.pipe.make() else { return }
-            let w = Double(made.bundle.image.width), h = Double(made.bundle.image.height)
-            let roi = Rect(x: 0, y: h * 0.1, width: w * 0.93, height: h * 0.9)
             let tap = made.bundle.centers[made.bundle.centers.count / 2]
             home.present(made.image, isSample: true, kind: .hollow,
-                         demo: CountDemo(roi: roi, tap: tap, memo: String(localized: "50A steel pipe")))
+                         demo: CountDemo(tap: tap, memo: String(localized: "50A steel pipe")))
         }
     }
 }

@@ -13,7 +13,7 @@ struct SettingsView: View {
                 Section("Pro") {
                     if store.isPro {
                         Label("Pro unlocked. Thank you!", systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(Color.accentColor)
+                            .foregroundStyle(Color.brand)
                     } else {
                         Button {
                             showPaywall = true
@@ -79,7 +79,7 @@ struct SettingsView: View {
         Label {
             Text(text).font(.subheadline)
         } icon: {
-            Image(systemName: icon).foregroundStyle(Color.accentColor)
+            Image(systemName: icon).foregroundStyle(Color.brand)
         }
     }
 }

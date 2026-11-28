@@ -23,7 +23,7 @@ struct ObjectCounterApp: App {
                 .environment(store)
                 .environment(quota)
                 .environment(session)
-                .tint(Color.accentColor)
+                .tint(Color.brand)
         }
     }
 }
