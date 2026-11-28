@@ -25,6 +25,7 @@ enum ScreenshotMode {
     }
 
     /// Resets persisted state so every capture starts from the same state. Runs before stores exist.
+    @MainActor
     static func prepare() {
         guard scene != nil else { return }
         let defaults = UserDefaults.standard

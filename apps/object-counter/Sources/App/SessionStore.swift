@@ -7,7 +7,7 @@ import CounterCore
 @MainActor
 @Observable
 final class SessionStore {
-    static let sessionKey = "session.current.v1"
+    nonisolated static let sessionKey = "session.current.v1"
 
     private(set) var session: CountSession
     @ObservationIgnored private var imageCache: [UUID: UIImage] = [:]
@@ -86,17 +86,17 @@ final class SessionStore {
         }
     }
 
-    static var imageDirectory: URL {
+    nonisolated static var imageDirectory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
         return base.appendingPathComponent("Annotated", isDirectory: true)
     }
 
-    static func imageURL(for id: UUID) -> URL {
+    nonisolated static func imageURL(for id: UUID) -> URL {
         imageDirectory.appendingPathComponent("\(id.uuidString).jpg")
     }
 
-    static func removeAllImages() {
+    nonisolated static func removeAllImages() {
         try? FileManager.default.removeItem(at: imageDirectory)
     }
 }
