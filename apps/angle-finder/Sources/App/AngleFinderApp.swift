@@ -10,6 +10,7 @@ struct AngleFinderApp: App {
     @State private var reviewPolicy: ReviewPromptPolicy
     @State private var paywall = PaywallCoordinator()
     @State private var onboarding: OnboardingStore
+    @State private var photoHandoff = CameraPhotoHandoff()
 
     init() {
         // Debug-only: reset persisted state for deterministic screenshot scenes (no-op otherwise).
@@ -30,6 +31,7 @@ struct AngleFinderApp: App {
                 .environment(reviewPolicy)
                 .environment(paywall)
                 .environment(onboarding)
+                .environment(photoHandoff)
                 .tint(Color.accentColor)
         }
     }

@@ -8,6 +8,7 @@ struct LiveCameraView: View {
     @Environment(ReviewPromptPolicy.self) private var reviewPolicy
     @Environment(\.requestReview) private var requestReview
     @Environment(CalibrationStore.self) private var calibration
+    @Environment(CameraPhotoHandoff.self) private var photoHandoff
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var camera = CameraSessionManager()
@@ -108,27 +109,40 @@ struct LiveCameraView: View {
     }
 
     private func controls(imageSize: Size2D) -> some View {
-        HStack(spacing: 16) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(showReflex ? "Reflex angle" : "Angle")
-                    .font(.caption)
-                    .foregroundStyle(.white.opacity(0.8))
-                Text(readout(imageSize: imageSize))
-                    .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(.white)
-                    .contentTransition(.numericText())
+        VStack(spacing: 10) {
+            HStack(spacing: 16) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(showReflex ? "Reflex angle" : "Angle")
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.8))
+                    Text(readout(imageSize: imageSize))
+                        .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(.white)
+                        .contentTransition(.numericText())
+                }
+                Spacer()
+                if camera.state == .running || camera.isFrozen {
+                    Button {
+                        toggleFreeze()
+                    } label: {
+                        Label(camera.isFrozen ? "Resume" : "Freeze",
+                              systemImage: camera.isFrozen ? "play.fill" : "pause.fill")
+                            .font(.headline)
+                            .frame(minWidth: 110, minHeight: 44)
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
             }
-            Spacer()
-            if camera.state == .running || camera.isFrozen {
+            if let frozen = camera.frozenImage {
                 Button {
-                    toggleFreeze()
+                    photoHandoff.deliverToPhoto(image: frozen, tiltDeviation: frozenTiltDeviation)
                 } label: {
-                    Label(camera.isFrozen ? "Resume" : "Freeze",
-                          systemImage: camera.isFrozen ? "play.fill" : "pause.fill")
+                    Label("Measure in Photo", systemImage: "photo.on.rectangle.angled")
                         .font(.headline)
-                        .frame(minWidth: 110, minHeight: 44)
+                        .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.borderedProminent)
+                .tint(.white.opacity(0.35))
             }
         }
         .padding(16)

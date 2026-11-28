@@ -115,3 +115,35 @@ public struct LevelLatch: Equatable, Sendable {
 
     public mutating func reset() { isLevel = false }
 }
+
+/// Where a Photo-tab image came from, and whether a capture-time tilt is available.
+public enum PhotoOrigin: Equatable, Sendable {
+    /// Imported from the photo library — never has capture-time tilt.
+    case library
+    /// Built-in sample photo — badge only when a screenshot/demo override is supplied.
+    case sample
+    /// Still captured with the in-app camera (Camera-tab freeze or another in-app shutter).
+    /// `tiltDeviation` is `nil` when motion was unavailable at capture (e.g. Simulator).
+    case camera(tiltDeviation: Double?)
+
+    /// Deviation to show on the tilt badge, or `nil` to hide it.
+    ///
+    /// Library imports never show a badge. Sample photos show one only with a demo override
+    /// (Debug screenshot scenes). Camera captures show the recorded tilt, including `0.0°`.
+    public func badgeDeviation(sampleDemoOverride: Double? = nil) -> Double? {
+        switch self {
+        case .library:
+            return nil
+        case .sample:
+            return sampleDemoOverride
+        case .camera(let tilt):
+            return tilt
+        }
+    }
+
+    /// Only gallery imports consume the 3 free photo measurements.
+    public var consumesGalleryQuota: Bool {
+        if case .library = self { return true }
+        return false
+    }
+}

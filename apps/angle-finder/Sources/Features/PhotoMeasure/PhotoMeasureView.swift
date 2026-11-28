@@ -3,19 +3,22 @@ import StoreKit
 import SwiftUI
 import TrueAngleCore
 
-/// 3-point angle measurement on a gallery photo (or the built-in sample photo).
+/// 3-point angle measurement on a gallery photo, a camera-captured still, or the built-in sample.
 ///
-/// Free: 3 gallery photos (sample photo is unlimited and never counts), degrees readout.
+/// Free: 3 gallery photos (sample photo and in-app camera stills never count), degrees readout.
 /// Pro: unlimited photos, rad / % slope units, reflex angle, high-res export.
+/// Camera-captured stills (Camera-tab freeze or another in-app shutter) carry their
+/// capture-time tilt onto this tab; library imports never show a tilt badge.
 struct PhotoMeasureView: View {
     @Environment(StoreManager.self) private var store
     @Environment(FreeQuotaStore.self) private var quota
     @Environment(ReviewPromptPolicy.self) private var reviewPolicy
     @Environment(PaywallCoordinator.self) private var paywall
     @Environment(\.requestReview) private var requestReview
+    @Environment(CameraPhotoHandoff.self) private var photoHandoff
 
     @State private var image: UIImage?
-    @State private var isSample = false
+    @State private var origin: PhotoOrigin = .library
     @State private var measurement = AngleMeasurement.default
     @State private var mapper = CoordinateMapper(imageSize: .zero, viewSize: .zero)
     @State private var pickerItem: PhotosPickerItem?
@@ -38,6 +41,7 @@ struct PhotoMeasureView: View {
 
     private var unit: AngleUnit { PaywallPolicy.effectiveUnit(preferred: preferredUnit, isPro: store.isPro) }
     private var showReflex: Bool { preferReflex && store.isPro }
+    private var isSample: Bool { if case .sample = origin { return true }; return false }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -50,9 +54,8 @@ struct PhotoMeasureView: View {
         }
         .navigationTitle("Photo")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear {
-            if ScreenshotMode.scene == .photo, image == nil { loadSample() }
-        }
+        .onAppear { consumeHandoffOrDemo() }
+        .onChange(of: photoHandoff.sequence) { _, _ in consumeHandoffOrDemo() }
         .toolbar {
             ToolbarItemGroup(placement: .topBarLeading) {
                 if image != nil { pickButton(compact: true) }
@@ -365,26 +368,30 @@ struct PhotoMeasureView: View {
                 return
             }
             quota.recordPhotoMeasurement(isPro: store.isPro)
-            show(decoded, sample: false, measurement: .default)
+            show(decoded, origin: .library, measurement: .default)
         } catch {
             alertMessage = error.localizedDescription
         }
     }
 
-    private func loadSample() {
-        // The sample photo never consumes free quota (lets App Review test without Photos access).
-        show(
-            SamplePhotoGenerator.make(),
-            sample: true,
-            measurement: SamplePhotoGenerator.suggestedMeasurement,
-            tiltDeviation: ScreenshotMode.demoPhotoTiltDeviation   // nil outside Debug screenshot scenes
-        )
+    private func consumeHandoffOrDemo() {
+        if let payload = photoHandoff.consume() {
+            // In-app camera stills never consume the gallery-photo quota.
+            show(payload.image, origin: .camera(tiltDeviation: payload.tiltDeviation), measurement: .default)
+            return
+        }
+        if ScreenshotMode.scene == .photo, image == nil { loadSample() }
     }
 
-    private func show(_ newImage: UIImage, sample: Bool, measurement newMeasurement: AngleMeasurement, tiltDeviation: Double? = nil) {
+    private func loadSample() {
+        // The sample photo never consumes free quota (lets App Review test without Photos access).
+        show(SamplePhotoGenerator.make(), origin: .sample, measurement: SamplePhotoGenerator.suggestedMeasurement)
+    }
+
+    private func show(_ newImage: UIImage, origin newOrigin: PhotoOrigin, measurement newMeasurement: AngleMeasurement) {
         image = newImage
-        captureTiltDeviation = tiltDeviation
-        isSample = sample
+        origin = newOrigin
+        captureTiltDeviation = newOrigin.badgeDeviation(sampleDemoOverride: ScreenshotMode.demoPhotoTiltDeviation)
         measurement = newMeasurement
         completedThisPhoto = false
         mapper = CoordinateMapper(

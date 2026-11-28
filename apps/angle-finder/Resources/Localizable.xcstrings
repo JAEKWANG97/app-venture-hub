@@ -307,6 +307,22 @@
         }
       }
     },
+    "Measure in Photo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure in Photo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진에서 측정"
+          }
+        }
+      }
+    },
     "Measurement": {
       "localizations": {
         "ko": {

@@ -6,6 +6,7 @@ struct RootTabView: View {
 
     @Environment(PaywallCoordinator.self) private var paywall
     @Environment(OnboardingStore.self) private var onboarding
+    @Environment(CameraPhotoHandoff.self) private var photoHandoff
     @State private var selection: Tab = ScreenshotMode.initialTab
     @State private var showSettings = false
 
@@ -30,6 +31,12 @@ struct RootTabView: View {
         }
         .sheet(item: $paywall.presentedFeature) { feature in
             ProPaywallSheet(trigger: feature)
+        }
+        .onChange(of: photoHandoff.shouldSelectPhotoTab) { _, go in
+            if go {
+                selection = .photo
+                photoHandoff.shouldSelectPhotoTab = false
+            }
         }
         .task {
             if ScreenshotMode.scene == .paywall {

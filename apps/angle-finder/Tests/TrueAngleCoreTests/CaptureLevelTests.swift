@@ -85,3 +85,33 @@ final class CaptureLevelTests: XCTestCase {
         XCTAssertFalse(latch.isLevel)
     }
 }
+
+final class PhotoOriginTests: XCTestCase {
+    func testLibraryNeverShowsBadgeEvenWithDemoOverride() {
+        XCTAssertNil(PhotoOrigin.library.badgeDeviation())
+        XCTAssertNil(PhotoOrigin.library.badgeDeviation(sampleDemoOverride: 1.2))
+    }
+
+    func testSampleShowsBadgeOnlyWithDemoOverride() {
+        XCTAssertNil(PhotoOrigin.sample.badgeDeviation())
+        XCTAssertEqual(PhotoOrigin.sample.badgeDeviation(sampleDemoOverride: 1.2), 1.2)
+    }
+
+    func testCameraShowsRecordedTiltIncludingZero() {
+        XCTAssertEqual(PhotoOrigin.camera(tiltDeviation: 2.4).badgeDeviation(), 2.4)
+        XCTAssertEqual(PhotoOrigin.camera(tiltDeviation: 0).badgeDeviation(), 0)
+        XCTAssertEqual(PhotoOrigin.camera(tiltDeviation: 0).badgeDeviation(sampleDemoOverride: 9), 0)
+    }
+
+    func testCameraHidesBadgeWhenMotionWasUnavailable() {
+        XCTAssertNil(PhotoOrigin.camera(tiltDeviation: nil).badgeDeviation())
+        XCTAssertNil(PhotoOrigin.camera(tiltDeviation: nil).badgeDeviation(sampleDemoOverride: 1.2))
+    }
+
+    func testOnlyLibraryConsumesGalleryQuota() {
+        XCTAssertTrue(PhotoOrigin.library.consumesGalleryQuota)
+        XCTAssertFalse(PhotoOrigin.sample.consumesGalleryQuota)
+        XCTAssertFalse(PhotoOrigin.camera(tiltDeviation: 1.2).consumesGalleryQuota)
+        XCTAssertFalse(PhotoOrigin.camera(tiltDeviation: nil).consumesGalleryQuota)
+    }
+}
