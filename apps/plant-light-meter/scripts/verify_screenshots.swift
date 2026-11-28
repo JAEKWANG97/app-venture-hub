@@ -36,13 +36,14 @@ for language in ["en-US", "ko"] {
         print("\(language)/\(name).png — \(input.width)×\(input.height) | \(lines.joined(separator: " / "))")
         let forbidden = ["Plant Light Meter", "식물 조도계", "Try sample input", "예시 입력",
                          "Sample value, not a measurement", "예시 값이며 실측값이 아닙니다",
-                         "Example US pricing", "미국 가격 예시", "No purchase is made"]
+                         "Example US pricing", "미국 가격 예시", "No purchase is made",
+                         "Apogee", "Example coefficient source", "환산 계수 출처", "예시 계수"]
         let sceneChecks: [String]
         switch name {
         case "01-measurement": sceneChecks = ["SproutGauge", "185.2"]
-        case "02-presets-dli": sceneChecks = ["SproutGauge", "5400", "4.32"]
-        case "03-history": sceneChecks = ["SproutGauge"]
-        case "04-paywall": sceneChecks = ["SproutGauge Pro", language == "ko" ? "기기 내 기록" : "On-device history"]
+        case "02-presets-dli": sceneChecks = ["SproutGauge", "5400", "4.32", language == "ko" ? "Pro 구매 필요" : "Pro purchase required"]
+        case "03-history": sceneChecks = ["SproutGauge", language == "ko" ? "기록 저장은 Pro 구매 필요" : "Saving readings requires Pro"]
+        case "04-paywall": sceneChecks = ["SproutGauge Pro", "6.99", language == "ko" ? "기기 내 기록" : "On-device history"]
         default: sceneChecks = []
         }
         guard found.contains(expected), sceneChecks.allSatisfy({ found.contains(normalize($0)) }),

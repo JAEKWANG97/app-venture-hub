@@ -147,7 +147,9 @@ private struct MeterView: View {
 
             Section {
                 if !hasPro, let value = reading.ppfd {
-                    PPFDEstimateCard(value: MeterInput.format(value, locale: locale, fractionDigits: 1))
+                    LightEstimateCard(title: "Estimated PPFD", icon: "sun.max",
+                                      value: MeterInput.format(value, locale: locale, fractionDigits: 1),
+                                      unit: "µmol/m²/s", minimumHeight: 282, purchaseNote: nil)
                 } else {
                     LabeledContent("Estimated PPFD") {
                         if let value = reading.ppfd {
@@ -160,7 +162,7 @@ private struct MeterView: View {
                 }
                 if permittedSource.k == nil {
                     Text("PPFD and DLI are unavailable for unknown, mixed, LED or specialty sources.")
-                } else {
+                } else if !isScreenshot {
                     Text(localized(permittedSource.conditions)).foregroundStyle(.secondary)
                     if let url = permittedSource.source.flatMap(URL.init(string:)) { Link("Example coefficient source", destination: url) }
                 }
@@ -210,14 +212,24 @@ private struct MeterView: View {
     @ViewBuilder private var dliSection: some View {
         if hasPro {
             Section {
-                TextField("Light hours per day", text: $hoursText)
-                    .keyboardType(.decimalPad)
-                    .focused($focusedField, equals: .hours)
+                LabeledContent("Light hours per day") {
+                    TextField("Light hours per day", text: $hoursText)
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .focused($focusedField, equals: .hours)
+                }
                 if !hoursText.isEmpty && hours == nil { Text("Enter a number from 0 to 24 hours.") }
                 if let value = reading.projectedDLI {
-                    LabeledContent("Projected DLI") {
-                        Text("\(MeterInput.format(value, locale: locale, fractionDigits: 2)) mol/m²/day")
-                            .accessibilityLabel("\(MeterInput.format(value, locale: locale, fractionDigits: 2)) moles per square meter per day")
+                    if isScreenshot {
+                        LightEstimateCard(title: "Projected DLI", icon: "clock",
+                                          value: MeterInput.format(value, locale: locale, fractionDigits: 2),
+                                          unit: "mol/m²/day", minimumHeight: 242,
+                                          purchaseNote: "Pro purchase required")
+                    } else {
+                        LabeledContent("Projected DLI") {
+                            Text("\(MeterInput.format(value, locale: locale, fractionDigits: 2)) mol/m²/day")
+                                .accessibilityLabel("\(MeterInput.format(value, locale: locale, fractionDigits: 2)) moles per square meter per day")
+                        }
                     }
                 }
             } header: {
@@ -299,9 +311,15 @@ private func localized(_ key: String) -> String {
 private struct SavedReadingsView: View {
     @Environment(\.locale) private var locale
     let records: [MeasurementRecord]
+    var purchaseNote: LocalizedStringKey? = nil
 
     var body: some View {
-            List(records) { record in
+            List {
+            if let purchaseNote {
+                Label(purchaseNote, systemImage: "lock")
+                    .font(.subheadline.weight(.semibold))
+            }
+            ForEach(records) { record in
                 VStack(alignment: .leading, spacing: 6) {
                     Text(record.locationLabel.isEmpty ? localized("Unlabeled location") : record.locationLabel)
                         .font(.headline)
@@ -318,31 +336,43 @@ private struct SavedReadingsView: View {
                     }
                 }
             }
+        }
             .navigationTitle("SproutGauge · Saved readings")
             .navigationBarTitleDisplayMode(.inline)
     }
 }
 
-private struct PPFDEstimateCard: View {
+private struct LightEstimateCard: View {
+    let title: LocalizedStringKey
+    let icon: String
     let value: String
+    let unit: String
+    let minimumHeight: CGFloat
+    let purchaseNote: LocalizedStringKey?
     @ScaledMetric(relativeTo: .largeTitle) private var resultSize: CGFloat = 66
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("Estimated PPFD", systemImage: "sun.max")
-                .font(.headline)
+            Label(title, systemImage: icon).font(.headline)
+            if let purchaseNote {
+                Label(purchaseNote, systemImage: "lock")
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(.white.opacity(0.14), in: Capsule())
+            }
             Spacer(minLength: 20)
             Text(value)
                 .font(.system(size: resultSize, weight: .semibold, design: .rounded))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-            Text("µmol/m²/s")
+            Text(verbatim: unit)
                 .font(.title3.weight(.medium))
         }
         .foregroundStyle(.white)
         .padding(26)
-        .frame(maxWidth: .infinity, minHeight: 255, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: minimumHeight, alignment: .leading)
         .background {
             RoundedRectangle(cornerRadius: 24)
                 .fill(LinearGradient(colors: [
@@ -350,9 +380,7 @@ private struct PPFDEstimateCard: View {
                     Color(red: 0.15, green: 0.43, blue: 0.30),
                 ], startPoint: .topLeading, endPoint: .bottomTrailing))
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Estimated PPFD") + Text(verbatim: ", ") +
-                            Text("\(value) micromoles per square meter per second"))
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -363,13 +391,28 @@ private struct ProPurchaseOffer: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            Label("One-time purchase", systemImage: "leaf.fill")
-                .font(.headline)
+            VStack(alignment: .leading, spacing: 12) {
+                Image(systemName: "leaf.fill")
+                    .font(.system(size: 35, weight: .semibold))
+                    .accessibilityHidden(true)
+                Text("One-time purchase")
+                    .font(.title2.weight(.semibold))
+            }
+            .foregroundStyle(.white)
+            .padding(24)
+            .frame(maxWidth: .infinity, minHeight: 165, alignment: .leading)
+            .background {
+                RoundedRectangle(cornerRadius: 22)
+                    .fill(LinearGradient(colors: [
+                        Color(red: 0.06, green: 0.29, blue: 0.22),
+                        Color(red: 0.15, green: 0.43, blue: 0.30),
+                    ], startPoint: .topLeading, endPoint: .bottomTrailing))
+            }
             feature("More light presets", "Use supported sources beyond daylight.", icon: "lightbulb")
             feature("Projected DLI", "Estimate a daily light total from the hours you enter.", icon: "clock")
             feature("On-device history", "Save manual readings and compare them later.", icon: "list.bullet.rectangle")
         }
-        .padding(.vertical, 24)
+        .padding(.vertical, 20)
         Button { purchase() } label: {
             if let price {
                 Text("Unlock Pro") + Text(verbatim: " · \(price)")
@@ -378,7 +421,7 @@ private struct ProPurchaseOffer: View {
             }
         }
         .font(.headline)
-        .padding(.vertical, 8)
+        .padding(.vertical, 13)
         .disabled(disabled)
     }
 
@@ -419,11 +462,11 @@ private struct ScreenshotContent: View {
         case .measurement, .dli:
             MeterView(screenshot: scene)
         case .history:
-            SavedReadingsView(records: sampleRecords)
+            SavedReadingsView(records: sampleRecords, purchaseNote: "Saving readings requires Pro")
         case .paywall:
             Form {
                 Section {
-                    ProPurchaseOffer(price: nil, disabled: false, purchase: {})
+                    ProPurchaseOffer(price: korean ? "US$6.99" : "$6.99", disabled: false, purchase: {})
                     Button("Restore Purchases") {}
                 }
             }

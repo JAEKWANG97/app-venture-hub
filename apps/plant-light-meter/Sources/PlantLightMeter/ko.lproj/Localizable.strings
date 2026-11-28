@@ -40,3 +40,5 @@
 "On-device history" = "기기 내 기록";
 "Estimate a daily light total from the hours you enter." = "입력한 점등 시간으로 일일 누적광량을 추정하세요.";
 "Save manual readings and compare them later." = "수동 입력값을 저장하고 나중에 비교하세요.";
+"Pro purchase required" = "Pro 구매 필요";
+"Saving readings requires Pro" = "기록 저장은 Pro 구매 필요";
