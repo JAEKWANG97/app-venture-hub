@@ -1,0 +1,48 @@
+{
+  "identifier" : "7A3F2C91",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "Unlimited photo measurements, Zero Calibration, all units and clean exports. One-time purchase.",
+          "displayName" : "TrueAngle Pro",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "사진 측정 무제한, 영점 보정, 모든 단위, 워터마크 없는 내보내기. 1회 구매.",
+          "displayName" : "TrueAngle Pro",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.jaekwang.anglefinder.pro",
+      "referenceName" : "TrueAngle Pro (One-time)",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_askToBuyEnabled" : false,
+    "_billingGracePeriodEnabled" : false,
+    "_billingIssuesEnabled" : false,
+    "_disableDialogs" : false,
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ],
+    "_timeRate" : 0
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
