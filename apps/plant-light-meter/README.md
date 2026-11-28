@@ -16,4 +16,6 @@ Both app and XCTest link the local `LightMeterCore` Swift package. The app uses 
 - Manual lux: estimated PPFD using disclosed single-source example presets. Unknown, mixed, modern LED and specialty lights do not produce PPFD.
 - Projected DLI: enter 0–24 hours. DLI assumes constant light, not an integrated real-world daily reading.
 - Camera: rear wide-angle, relative comparison only after stable samples. No absolute values or shipped calibration profiles, no saved frames. Without a supported camera or permission, use manual entry.
-- Local history / purchases: not included at this checkpoint.
+- Local history: Pro can save and label manual readings as immutable JSON snapshots. Saved readings remain readable and erasable after entitlement loss. Camera comparisons are not saved.
+- Pro: verified StoreKit 2 non-consumable unlocks additional supported presets, projected DLI and saving history; no backend or subscription. Free manual daylight and relative camera modes are not blocked. The local StoreKit configuration is for development only. See [test runbook](appstore/StoreKit-checklist.md).
+- Before release: check the bundled privacy manifest, publish a privacy-policy URL, run StoreKit transaction QA, validate the physical camera against reference meters and confirm branding. Simulator tests do not establish camera accuracy or App Store purchase behavior.

@@ -21,6 +21,7 @@
     <BuildableProductRunnable runnableDebuggingMode="0">
       <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A1000000000000000000000B" BuildableName="PlantLightMeter.app" BlueprintName="PlantLightMeter" ReferencedContainer="container:PlantLightMeter.xcodeproj"/>
     </BuildableProductRunnable>
+    <StoreKitConfigurationFileReference identifier="../../PlantLightMeter.storekit"/>
   </LaunchAction>
   <AnalyzeAction buildConfiguration="Debug"/>
   <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>
