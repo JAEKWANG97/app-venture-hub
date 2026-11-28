@@ -64,6 +64,35 @@ jobs:
             -destination "id=$UDID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO | tail -n 200
 
+  angle-finder-screenshots:
+    name: TrueAngle App Store screenshots (6.9" simulator)
+    if: github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'grok/') || startsWith(github.head_ref, 'dots/'))
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check app exists on this branch
+        id: present
+        run: |
+          if [ -f apps/angle-finder/scripts/capture_screenshots.sh ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; else echo "No screenshot script on this branch, skipping"; fi
+      - name: Select latest stable Xcode
+        if: steps.present.outputs.yes == 'true'
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Capture screenshots (en + ko, demo scenes)
+        if: steps.present.outputs.yes == 'true'
+        working-directory: apps/angle-finder
+        run: scripts/capture_screenshots.sh screenshots-out
+      - name: Upload screenshots
+        if: steps.present.outputs.yes == 'true' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trueangle-screenshots
+          path: apps/angle-finder/screenshots-out
+          if-no-files-found: warn
+          retention-days: 30
+
   plant-light-meter:
     name: Plant Light Meter
     if: github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'grok/') || startsWith(github.head_ref, 'dots/'))

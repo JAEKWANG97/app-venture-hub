@@ -4,12 +4,22 @@ import TrueAngleCore
 @main
 struct AngleFinderApp: App {
     // Shared app-lifetime state, injected into the environment.
-    @State private var store = StoreManager()
-    @State private var calibration = CalibrationStore()
-    @State private var quota = FreeQuotaStore()
-    @State private var reviewPolicy = ReviewPromptPolicy(appVersion: AppInfo.version)
+    @State private var store: StoreManager
+    @State private var calibration: CalibrationStore
+    @State private var quota: FreeQuotaStore
+    @State private var reviewPolicy: ReviewPromptPolicy
     @State private var paywall = PaywallCoordinator()
-    @State private var onboarding = OnboardingStore()
+    @State private var onboarding: OnboardingStore
+
+    init() {
+        // Debug-only: reset persisted state for deterministic screenshot scenes (no-op otherwise).
+        ScreenshotMode.prepare()
+        _store = State(initialValue: StoreManager())
+        _calibration = State(initialValue: CalibrationStore())
+        _quota = State(initialValue: FreeQuotaStore())
+        _reviewPolicy = State(initialValue: ReviewPromptPolicy(appVersion: AppInfo.version))
+        _onboarding = State(initialValue: OnboardingStore())
+    }
 
     var body: some Scene {
         WindowGroup {

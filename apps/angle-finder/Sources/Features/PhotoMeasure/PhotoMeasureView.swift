@@ -48,6 +48,9 @@ struct PhotoMeasureView: View {
         }
         .navigationTitle("Photo")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            if ScreenshotMode.scene == .photo, image == nil { loadSample() }
+        }
         .toolbar {
             ToolbarItemGroup(placement: .topBarLeading) {
                 if image != nil { pickButton(compact: true) }

@@ -26,7 +26,10 @@ final class MotionEngine {
     private(set) var isFlat = false
     private(set) var isRunning = false
 
-    var isAvailable: Bool { manager.isDeviceMotionAvailable }
+    /// Screenshot/demo mode: fixed values, no CoreMotion (Debug scenes only).
+    private(set) var isDemo = false
+
+    var isAvailable: Bool { isDemo || manager.isDeviceMotionAvailable }
     var hapticsEnabled = true
 
     /// The headline angle: side tilt when upright, largest axis tilt when flat.
@@ -52,7 +55,7 @@ final class MotionEngine {
     }
 
     func start() {
-        guard !isRunning, manager.isDeviceMotionAvailable else { return }
+        guard !isDemo, !isRunning, manager.isDeviceMotionAvailable else { return }
         manager.deviceMotionUpdateInterval = Self.updateInterval
         haptic.prepare()
         isRunning = true
@@ -63,6 +66,15 @@ final class MotionEngine {
                 self.ingest(GravityVector(x: motion.gravity.x, y: motion.gravity.y, z: motion.gravity.z))
             }
         }
+    }
+
+    /// Replaces live sensor data with fixed values (used by `-screenshotScene`).
+    func enableDemo(roll: Double, pitch: Double, flat: Bool) {
+        isDemo = true
+        rawRoll = roll
+        rawPitch = pitch
+        isFlat = flat
+        recomputeCalibrated()
     }
 
     func stop() {

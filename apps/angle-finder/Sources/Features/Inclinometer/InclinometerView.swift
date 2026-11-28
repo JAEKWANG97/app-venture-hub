@@ -44,7 +44,11 @@ struct InclinometerView: View {
         .onAppear {
             engine.attach(calibration: calibration)
             engine.hapticsEnabled = hapticsEnabled
-            engine.start()
+            if let scene = ScreenshotMode.scene, let demo = ScreenshotMode.demoMotion(for: scene) {
+                engine.enableDemo(roll: demo.roll, pitch: demo.pitch, flat: demo.flat)
+            } else {
+                engine.start()
+            }
         }
         .onDisappear { engine.stop() }
         .onChange(of: hapticsEnabled) { _, value in engine.hapticsEnabled = value }
