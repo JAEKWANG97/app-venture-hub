@@ -115,3 +115,28 @@ final class PhotoOriginTests: XCTestCase {
         XCTAssertFalse(PhotoOrigin.camera(tiltDeviation: nil).consumesGalleryQuota)
     }
 }
+
+final class CaptureLevelDisplayTests: XCTestCase {
+    func testHorizonRotationIsOneToOneAndCounterRotates() {
+        XCTAssertEqual(CaptureLevelDisplay.horizonRotation(rollError: 0), 0)
+        XCTAssertEqual(CaptureLevelDisplay.horizonRotation(rollError: 6), -6)
+        XCTAssertEqual(CaptureLevelDisplay.horizonRotation(rollError: -3.5), 3.5)
+    }
+
+    func testHorizonRotationClampsAndTreatsNonFiniteAsZero() {
+        XCTAssertEqual(CaptureLevelDisplay.horizonRotation(rollError: 90), -45)
+        XCTAssertEqual(CaptureLevelDisplay.horizonRotation(rollError: -90), 45)
+        XCTAssertEqual(CaptureLevelDisplay.horizonRotation(rollError: .nan), 0)
+        XCTAssertEqual(CaptureLevelDisplay.horizonRotation(rollError: .infinity), -45)
+    }
+
+    func testHorizonLiftFractionMapsPitchAndClamps() {
+        XCTAssertEqual(CaptureLevelDisplay.horizonLiftFraction(pitchError: 0), 0)
+        XCTAssertEqual(CaptureLevelDisplay.horizonLiftFraction(pitchError: 7.5), 0.5, accuracy: 1e-12)
+        XCTAssertEqual(CaptureLevelDisplay.horizonLiftFraction(pitchError: -15), -1, accuracy: 1e-12)
+        XCTAssertEqual(CaptureLevelDisplay.horizonLiftFraction(pitchError: 40), 1)
+        XCTAssertEqual(CaptureLevelDisplay.horizonLiftFraction(pitchError: -40), -1)
+        XCTAssertEqual(CaptureLevelDisplay.horizonLiftFraction(pitchError: 5, fullScaleDegrees: 5), 1)
+        XCTAssertEqual(CaptureLevelDisplay.horizonLiftFraction(pitchError: .nan), 0)
+    }
+}

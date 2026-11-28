@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 OUT="${1:-screenshots-out}"
 DERIVED="DerivedData/screens"
 BUNDLE_ID="com.jaekwang.anglefinder"
-SCENES=("onboarding:01-onboarding" "photo:02-photo-measure" "level:03-level-tilt" "bubble:04-level-bubble" "paywall:05-paywall")
+SCENES=("onboarding:01-onboarding" "camera:02-camera-level" "photo:03-photo-measure" "level:04-level-tilt" "bubble:05-level-bubble" "paywall:06-paywall")
 LANGS=("en:en_US" "ko:ko_KR")
 
 command -v xcodegen >/dev/null || brew install xcodegen

@@ -147,3 +147,33 @@ public enum PhotoOrigin: Equatable, Sendable {
         return false
     }
 }
+
+/// Geometry helpers for the on-screen capture-level HUD (pure numbers; no UIKit).
+///
+/// The HUD is a fixed center reticle. When the phone is upright, a horizon line
+/// is counter-rotated by the roll error (so it stays world-horizontal) and lifted
+/// by the pitch error. When the phone is flat, `TiltMath.bubbleOffset` is used instead.
+public enum CaptureLevelDisplay {
+    /// Pitch (°) that maps to a full-radius horizon lift (or bubble travel).
+    public static let pitchFullScaleDegrees: Double = 15
+    /// Horizon rotation is 1:1 with roll, then clamped so a wild reading can't flip the line.
+    public static let maxHorizonRotationDegrees: Double = 45
+
+    /// SwiftUI/UIKit rotation (degrees, clockwise-positive) that keeps the horizon world-level.
+    /// Positive roll (right edge down) produces a counterclockwise (negative) rotation.
+    public static func horizonRotation(rollError: Double) -> Double {
+        let roll = rollError.isFinite ? rollError : 0
+        return max(-maxHorizonRotationDegrees, min(maxHorizonRotationDegrees, -roll))
+    }
+
+    /// Vertical lift of the horizon as a fraction of the reticle radius, in `-1...1`.
+    /// Positive pitch raises the line on screen (the caller applies `-fraction * radius` in SwiftUI).
+    public static func horizonLiftFraction(
+        pitchError: Double,
+        fullScaleDegrees: Double = CaptureLevelDisplay.pitchFullScaleDegrees
+    ) -> Double {
+        let scale = max(0.001, fullScaleDegrees)
+        let pitch = pitchError.isFinite ? pitchError : 0
+        return max(-1, min(1, pitch / scale))
+    }
+}

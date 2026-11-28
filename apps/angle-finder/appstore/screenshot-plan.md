@@ -1,12 +1,14 @@
 # Screenshot plan (6.9" iPhone, 1320x2868; reuse for 6.5" if required)
 
 Capture real, working flows only (no mock UI). Use the Simulator for the sample-photo, level,
-paywall and onboarding shots; the live-camera shot needs a real iPhone (Simulator has no camera).
+paywall, onboarding, and the camera-HUD demo (`-screenshotScene camera`: sample viewfinder +
+fixed tilt, since the Simulator has no camera or CoreMotion). A live-camera shot from a real
+iPhone can replace the demo frame for submission if desired.
 Each caption is a headline overlay; keep ko and en sets in the same order.
 
 | # | Screen | en caption | ko caption | Source |
 |---|---|---|---|---|
-| 1 | Live camera with protractor overlay frozen on a corner/shelf | Measure any angle with your camera | 카메라로 어떤 각도든 측정 | real device |
+| 1 | Live camera with centered level crosshair and protractor overlay | Measure any angle with your camera | 카메라로 어떤 각도든 측정 | Simulator demo (`02-camera-level`); real device preferred for the store |
 | 2 | Photo tab, 3 points placed, angle badge, loupe visible | Measure from any photo | 사진으로도 바로 측정 | Simulator (sample photo) |
 | 3 | Level tab, bubble centered, tilt readout | Built-in bubble level | 내장 기포 수평계 | real device (sensors) |
 | 4 | Zero Calibration / unit picker (rad, % slope) | Calibrate to any surface | 원하는 면을 0°로 보정 | real device |

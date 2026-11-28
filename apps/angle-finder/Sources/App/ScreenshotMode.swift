@@ -8,6 +8,7 @@ import TrueAngleCore
 /// In Release builds `scene` is always `nil`, so none of this can be triggered.
 enum ScreenshotScene: String {
     case onboarding
+    case camera    // live camera HUD (sample background + fixed tilt; Simulator-friendly)
     case photo
     case level     // upright side-tilt gauge
     case bubble    // flat bubble vial
@@ -26,6 +27,7 @@ enum ScreenshotMode {
     /// Fixed motion values shown instead of live CoreMotion data.
     static func demoMotion(for scene: ScreenshotScene) -> (roll: Double, pitch: Double, flat: Bool)? {
         switch scene {
+        case .camera: return (roll: 6.0, pitch: 1.2, flat: false)
         case .level: return (roll: 12.4, pitch: 0, flat: false)
         case .bubble: return (roll: 2.1, pitch: -3.4, flat: true)
         default: return nil
@@ -36,6 +38,9 @@ enum ScreenshotMode {
     static var demoPhotoTiltDeviation: Double? {
         scene == .photo ? 1.2 : nil
     }
+
+    /// Camera-tab screenshot: sample photo as the "viewfinder" and a live centered level HUD.
+    static var isCameraHUDDemo: Bool { scene == .camera }
 
     /// Resets persisted state so every capture starts from the same first-run state.
     /// Must run before the stores are created.
@@ -59,6 +64,7 @@ enum ScreenshotMode {
 
     static var initialTab: RootTabView.Tab {
         switch scene {
+        case .camera: return .camera
         case .photo, .paywall: return .photo
         case .level, .bubble: return .level
         default: return .camera

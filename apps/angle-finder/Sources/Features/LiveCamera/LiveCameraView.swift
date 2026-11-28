@@ -35,9 +35,9 @@ struct LiveCameraView: View {
                     label: readout(imageSize: size),
                     showReflex: showReflex
                 )
-                levelLayer
-                VStack {
-                    Spacer()
+                VStack(spacing: 0) {
+                    levelLayer
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                     controls(imageSize: size)
                 }
             }
@@ -45,18 +45,25 @@ struct LiveCameraView: View {
         .ignoresSafeArea(edges: .horizontal)
         .navigationTitle("Camera")
         .navigationBarTitleDisplayMode(.inline)
-        .task { await camera.start() }
+        .task {
+            if !ScreenshotMode.isCameraHUDDemo { await camera.start() }
+        }
         .onAppear {
             motion.attach(calibration: calibration)
             motion.hapticsEnabled = false          // no detent ticks here; level tick is below
             motion.detentHapticsEnabled = false
-            motion.start()
+            if let scene = ScreenshotMode.scene, let demo = ScreenshotMode.demoMotion(for: scene) {
+                motion.enableDemo(roll: demo.roll, pitch: demo.pitch, flat: demo.flat)
+            } else {
+                motion.start()
+            }
         }
         .onDisappear {
             camera.stop()
             motion.stop()
         }
         .onChange(of: scenePhase) { _, phase in
+            if ScreenshotMode.isCameraHUDDemo { return }
             if phase == .active {
                 Task { await camera.start() }
                 motion.start()
@@ -71,23 +78,31 @@ struct LiveCameraView: View {
         }
     }
 
-    /// Live level gauge while aiming; tilt badge (with warning) once the frame is frozen.
+    /// Live HUD is centered in the viewfinder (the area above the control bar).
+    /// Once frozen, a faint reticle stays put and the capture-time tilt badge sits at the top.
     @ViewBuilder
     private var levelLayer: some View {
-        VStack {
+        ZStack {
             if camera.isFrozen {
-                if let deviation = frozenTiltDeviation {
-                    TiltBadge(deviation: deviation)
+                CenterCrosshair(color: .white.opacity(0.35), armLength: 48, gap: 8, lineWidth: 1)
+                VStack {
+                    if let deviation = frozenTiltDeviation {
+                        TiltBadge(deviation: deviation)
+                            .padding(.top, 12)
+                            .padding(.horizontal, 12)
+                    }
+                    Spacer()
                 }
-            } else if camera.state == .running, motion.isAvailable {
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            } else if showsLiveHUD {
                 CaptureLevelHUD(tilt: motion.tilt, isLevel: motion.isLevelLatched)
             }
-            Spacer()
         }
-        .padding(.top, 12)
-        .padding(.horizontal, 12)
-        .frame(maxWidth: .infinity, alignment: .center)
         .allowsHitTesting(false)
+    }
+
+    private var showsLiveHUD: Bool {
+        !camera.isFrozen && motion.isAvailable && (camera.state == .running || ScreenshotMode.isCameraHUDDemo)
     }
 
     @ViewBuilder
@@ -98,6 +113,13 @@ struct LiveCameraView: View {
                 .scaledToFill()
                 .frame(width: size.width, height: size.height)
                 .clipped()
+        } else if ScreenshotMode.isCameraHUDDemo {
+            Image(uiImage: SamplePhotoGenerator.make())
+                .resizable()
+                .scaledToFill()
+                .frame(width: size.width, height: size.height)
+                .clipped()
+                .accessibilityLabel(Text("Sample photo"))
         } else {
             switch camera.state {
             case .denied, .unavailable:
