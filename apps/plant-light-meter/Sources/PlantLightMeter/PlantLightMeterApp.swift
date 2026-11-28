@@ -144,6 +144,13 @@ private struct MeterView: View {
             Button("Delete all readings", role: .destructive, action: deleteHistory)
         }
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink {
+                    MeterSettingsView()
+                } label: {
+                    Label("Settings", systemImage: "gearshape")
+                }
+            }
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
                 Button("Done") { focusedField = nil }
@@ -229,5 +236,27 @@ private struct MeterView: View {
             Button("Restore Purchases") { Task { await store.restore() } }.disabled(store.isBusy)
             if let message = store.message, !store.hasPro { Text(message) }
         }
+    }
+}
+
+private struct MeterSettingsView: View {
+    private let supportEmail = "zerome.dev@gmail.com"
+
+    var body: some View {
+        Form {
+            Section {
+                if let emailURL = URL(string: "mailto:\(supportEmail)") {
+                    Link("Contact support", destination: emailURL)
+                }
+                Text(supportEmail)
+                    .foregroundStyle(.secondary)
+                    .textSelection(.enabled)
+            } header: {
+                Text("Support")
+            } footer: {
+                Text("If no email app is configured, copy this address and use your preferred email service.")
+            }
+        }
+        .navigationTitle("Settings")
     }
 }

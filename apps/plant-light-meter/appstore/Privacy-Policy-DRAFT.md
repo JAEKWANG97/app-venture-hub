@@ -1,4 +1,4 @@
-# Privacy policy draft — not yet published
+# Privacy policy draft (repository reference)
 
 This app estimates plant lighting. It does not require a user account and does not send your entries, readings, or camera frames to the developer.
 
@@ -8,4 +8,6 @@ If you save a reading, the app stores your manual values, date, optional typed l
 
 Optional purchases and restoration use Apple's App Store services and are subject to Apple's privacy policy. The app checks your purchase entitlement through StoreKit and does not ask for payment card details. Opening a source link uses the system browser.
 
-**Before publication:** add the developer contact, public policy URL and effective date; verify privacy declarations against the final binary and Apple submission questionnaire. Draft is not an App Store submission.
+If you choose to email us, we receive your email address and any information you include so we can respond. The app does not attach readings or camera data automatically. For privacy questions or support, email [zerome.dev@gmail.com](mailto:zerome.dev@gmail.com).
+
+**Public policy:** [SproutGauge privacy policy](https://jaekwang97.github.io/app-venture-hub/sproutgauge/privacy/). Before submitting the app, verify privacy declarations against the final binary and Apple submission questionnaire.
