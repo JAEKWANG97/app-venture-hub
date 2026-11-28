@@ -1,0 +1,87 @@
+name: iOS CI
+
+on:
+  push:
+    branches: ['grok/**', 'dots/**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  angle-finder:
+    name: TrueAngle (angle-finder)
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check app exists on this branch
+        id: present
+        run: |
+          if [ -f apps/angle-finder/project.yml ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; else echo "App not on this branch, skipping"; fi
+      - name: Select latest stable Xcode
+        if: steps.present.outputs.yes == 'true'
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Versions
+        if: steps.present.outputs.yes == 'true'
+        run: xcodebuild -version && swift --version && xcrun simctl list devices available | head -30
+      - name: swift test (pure-Swift core)
+        if: steps.present.outputs.yes == 'true'
+        working-directory: apps/angle-finder
+        run: swift test
+      - name: Generate Xcode project (XcodeGen)
+        if: steps.present.outputs.yes == 'true'
+        working-directory: apps/angle-finder
+        run: brew install xcodegen && xcodegen generate
+      - name: xcodebuild build (iOS Simulator)
+        if: steps.present.outputs.yes == 'true'
+        working-directory: apps/angle-finder
+        run: |
+          set -o pipefail
+          xcodebuild build -project TrueAngle.xcodeproj -scheme TrueAngle \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO | tail -n 200
+      - name: xcodebuild test (iOS Simulator)
+        if: steps.present.outputs.yes == 'true'
+        working-directory: apps/angle-finder
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if 'iPhone' in x['name']))")
+          xcodebuild test -project TrueAngle.xcodeproj -scheme TrueAngle \
+            -destination "id=$UDID" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO | tail -n 200
+
+  plant-light-meter:
+    name: Plant Light Meter
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check app exists on this branch
+        id: present
+        run: |
+          if [ -d apps/plant-light-meter/PlantLightMeter.xcodeproj ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; else echo "App not on this branch, skipping"; fi
+      - name: Select latest stable Xcode
+        if: steps.present.outputs.yes == 'true'
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Versions
+        if: steps.present.outputs.yes == 'true'
+        run: xcodebuild -version && swift --version
+      - name: swift test (pure-Swift core)
+        if: steps.present.outputs.yes == 'true'
+        working-directory: apps/plant-light-meter
+        run: swift test
+      - name: xcodebuild build (iOS Simulator)
+        if: steps.present.outputs.yes == 'true'
+        working-directory: apps/plant-light-meter
+        run: |
+          set -o pipefail
+          xcodebuild build -project PlantLightMeter.xcodeproj -scheme PlantLightMeter \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO | tail -n 200
