@@ -153,10 +153,6 @@ struct PhotoMeasureView: View {
                     .position(x: rect.midX, y: rect.midY)
                     .accessibilityLabel(Text(isSample ? "Sample photo" : "Selected photo"))
 
-                CenterCrosshair(color: .white.opacity(0.32), armLength: 44, gap: 8, lineWidth: 1)
-                    .position(x: rect.midX, y: rect.midY)
-                    .allowsHitTesting(false)
-
                 ProtractorOverlayView(
                     measurement: $measurement,
                     mapper: mapper,

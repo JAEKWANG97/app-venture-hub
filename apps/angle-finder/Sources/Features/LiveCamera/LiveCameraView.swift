@@ -79,12 +79,11 @@ struct LiveCameraView: View {
     }
 
     /// Live HUD is centered in the viewfinder (the area above the control bar).
-    /// Once frozen, a faint reticle stays put and the capture-time tilt badge sits at the top.
+    /// Once frozen, only the capture-time tilt badge remains (no static crosshair).
     @ViewBuilder
     private var levelLayer: some View {
         ZStack {
             if camera.isFrozen {
-                CenterCrosshair(color: .white.opacity(0.35), armLength: 48, gap: 8, lineWidth: 1)
                 VStack {
                     if let deviation = frozenTiltDeviation {
                         TiltBadge(deviation: deviation)
