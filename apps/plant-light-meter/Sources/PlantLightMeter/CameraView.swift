@@ -48,7 +48,8 @@ struct CameraView: View {
                 }
             }
         }
-        .navigationTitle("Camera comparison")
+        .navigationTitle("SproutGauge · Camera comparison")
+        .navigationBarTitleDisplayMode(.inline)
         .onDisappear { model.stop() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { model.stop() }

@@ -130,13 +130,15 @@ private struct MeterView: View {
                         Text(localized(source.name)).tag(source)
                     }
                 }
-                Button("Try sample input (10,000 lux)") {
-                    luxText = "10000"
-                    source = .daylight
-                    sample = true
-                    focusedField = nil
+                if !isScreenshot {
+                    Button("Try sample input (10,000 lux)") {
+                        luxText = "10000"
+                        source = .daylight
+                        sample = true
+                        focusedField = nil
+                    }
+                    if sample { Text("Sample value, not a measurement.") }
                 }
-                if sample { Text("Sample value, not a measurement.") }
             } header: {
                 Text("Manual input")
             } footer: {
@@ -144,12 +146,16 @@ private struct MeterView: View {
             }
 
             Section {
-                LabeledContent("Estimated PPFD") {
-                    if let value = reading.ppfd {
-                        Text("\(MeterInput.format(value, locale: locale, fractionDigits: 1)) µmol/m²/s")
-                            .accessibilityLabel("\(MeterInput.format(value, locale: locale, fractionDigits: 1)) micromoles per square meter per second")
-                    } else {
-                        Text("Not available")
+                if !hasPro, let value = reading.ppfd {
+                    PPFDEstimateCard(value: MeterInput.format(value, locale: locale, fractionDigits: 1))
+                } else {
+                    LabeledContent("Estimated PPFD") {
+                        if let value = reading.ppfd {
+                            Text("\(MeterInput.format(value, locale: locale, fractionDigits: 1)) µmol/m²/s")
+                                .accessibilityLabel("\(MeterInput.format(value, locale: locale, fractionDigits: 1)) micromoles per square meter per second")
+                        } else {
+                            Text("Not available")
+                        }
                     }
                 }
                 if permittedSource.k == nil {
@@ -171,7 +177,7 @@ private struct MeterView: View {
                 }
             }
         }
-        .navigationTitle("Plant Light Meter")
+        .navigationTitle("SproutGauge")
         .task {
             guard !isScreenshot else { return }
             loadHistory()
@@ -244,7 +250,7 @@ private struct MeterView: View {
     }
 
     @ViewBuilder private var proSection: some View {
-        Section("Pro") {
+        Section("SproutGauge Pro") {
             if hasPro {
                 Text("Pro is unlocked.")
             } else if let product = store.product {
@@ -281,7 +287,8 @@ private struct MeterSettingsView: View {
                 Text("If no email app is configured, copy this address and use your preferred email service.")
             }
         }
-        .navigationTitle("Settings")
+        .navigationTitle("SproutGauge · Settings")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -311,21 +318,84 @@ private struct SavedReadingsView: View {
                     }
                 }
             }
-            .navigationTitle("Saved readings")
+            .navigationTitle("SproutGauge · Saved readings")
+    }
+}
+
+private struct PPFDEstimateCard: View {
+    let value: String
+    @ScaledMetric(relativeTo: .largeTitle) private var resultSize = 66.0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Estimated PPFD", systemImage: "sun.max")
+                .font(.headline)
+            Spacer(minLength: 20)
+            Text(value)
+                .font(.system(size: resultSize, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Text("µmol/m²/s")
+                .font(.title3.weight(.medium))
+        }
+        .foregroundStyle(.white)
+        .padding(26)
+        .frame(maxWidth: .infinity, minHeight: 255, alignment: .leading)
+        .background {
+            RoundedRectangle(cornerRadius: 24)
+                .fill(LinearGradient(colors: [
+                    Color(red: 0.06, green: 0.29, blue: 0.22),
+                    Color(red: 0.15, green: 0.43, blue: 0.30),
+                ], startPoint: .topLeading, endPoint: .bottomTrailing))
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Estimated PPFD") + Text(verbatim: ", ") +
+                            Text("\(value) micromoles per square meter per second"))
     }
 }
 
 private struct ProPurchaseOffer: View {
-    let price: String
+    let price: String?
     let disabled: Bool
     let purchase: @MainActor () -> Void
 
     var body: some View {
-        Text("Unlock the listed light presets, projected DLI, and on-device history with one purchase.")
-        Button { purchase() } label: {
-            Text("Unlock Pro") + Text(verbatim: " · \(price)")
+        VStack(alignment: .leading, spacing: 24) {
+            Label("One-time purchase", systemImage: "leaf.fill")
+                .font(.headline)
+                .foregroundStyle(Color(red: 0.10, green: 0.37, blue: 0.25))
+            feature("More light presets", "Use supported sources beyond daylight.", icon: "lightbulb")
+            feature("Projected DLI", "Estimate a daily light total from the hours you enter.", icon: "clock")
+            feature("On-device history", "Save manual readings and compare them later.", icon: "list.bullet.rectangle")
         }
+        .padding(.vertical, 24)
+        Button { purchase() } label: {
+            if let price {
+                Text("Unlock Pro") + Text(verbatim: " · \(price)")
+            } else {
+                Text("Unlock Pro")
+            }
+        }
+        .font(.headline)
+        .padding(.vertical, 8)
         .disabled(disabled)
+    }
+
+    private func feature(_ title: LocalizedStringKey, _ detail: LocalizedStringKey, icon: String) -> some View {
+        HStack(alignment: .top, spacing: 15) {
+            Image(systemName: icon)
+                .font(.title3)
+                .frame(width: 44, height: 44)
+                .foregroundStyle(Color(red: 0.10, green: 0.37, blue: 0.25))
+                .background(Color(red: 0.91, green: 0.96, blue: 0.92), in: RoundedRectangle(cornerRadius: 12))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(.title3.weight(.semibold))
+                Text(detail).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -352,15 +422,12 @@ private struct ScreenshotContent: View {
             SavedReadingsView(records: sampleRecords)
         case .paywall:
             Form {
-                Section("Pro") {
-                    ProPurchaseOffer(price: "$6.99", disabled: false, purchase: {})
+                Section {
+                    ProPurchaseOffer(price: nil, disabled: false, purchase: {})
                     Button("Restore Purchases") {}
                 }
-                Section {
-                    Text("Example US pricing. No purchase is made.")
-                }
             }
-            .navigationTitle("Pro")
+            .navigationTitle("SproutGauge Pro")
         }
     }
 

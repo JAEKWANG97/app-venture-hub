@@ -34,7 +34,19 @@ for language in ["en-US", "ko"] {
         let expected = normalize(language == "ko" ? ko : en)
         let found = normalize(lines.joined(separator: " "))
         print("\(language)/\(name).png — \(input.width)×\(input.height) | \(lines.joined(separator: " / "))")
-        guard found.contains(expected) else {
+        let forbidden = ["Plant Light Meter", "식물 조도계", "Try sample input", "예시 입력",
+                         "Sample value, not a measurement", "예시 값이며 실측값이 아닙니다",
+                         "Example US pricing", "미국 가격 예시", "No purchase is made"]
+        let sceneChecks: [String]
+        switch name {
+        case "01-measurement": sceneChecks = ["SproutGauge", "185.2"]
+        case "02-presets-dli": sceneChecks = ["SproutGauge", "5400", "4.32"]
+        case "03-history": sceneChecks = ["SproutGauge"]
+        case "04-paywall": sceneChecks = ["SproutGauge Pro", language == "ko" ? "기기 내 기록" : "On-device history"]
+        default: sceneChecks = []
+        }
+        guard found.contains(expected), sceneChecks.allSatisfy({ found.contains(normalize($0)) }),
+              !forbidden.contains(where: { found.contains(normalize($0)) }) else {
             throw InvalidCapture.mismatch("\(language)/\(name): expected \(expected), got \(found)")
         }
         // Export opaque RGB using the native frame dimensions, with no scaling or overlays.

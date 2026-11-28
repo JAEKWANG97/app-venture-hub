@@ -4,10 +4,10 @@
 
 | Order | Actual screen to capture | English caption |
 | --- | --- | --- |
-| 1 | Free manual input: daylight selected; use the app's labeled 10,000 lux sample and visible estimated PPFD result. Do not crop the sample label. | Estimate PPFD from a lux reading |
-| 2 | Pro-enabled DLI: manually enter 5400 lux, daylight and 12 hours. Keep the 4.32 result, hour input and “assumes constant light” qualifier visible. | Project daily light from your schedule |
+| 1 | Free manual input: daylight selected, fictional 10,000 lux and a large estimated PPFD result card. | Estimate PPFD from a lux reading |
+| 2 | Pro-enabled DLI: manually enter 5400 lux, daylight and 12 hours. Keep the 4.32 result, hour input and “assumes constant light” qualifier visible. No unrelated sample button. | Project daily light from your schedule |
 | 3 | Pro history: open Saved Readings with fictional manual records and keep the timestamp and manual data type visible. | Keep manual readings on your device |
-| 4 | Pro offer: show the actual offer copy and Restore Purchases. The visible US price is an example and the Debug purchase is a no-op. | Unlock Pro with a one-time purchase |
+| 4 | SproutGauge Pro: show the three feature rows and Restore Purchases. The Debug purchase is a no-op and does not show an example price. | Unlock Pro with a one-time purchase |
 
 Run `scripts/capture_screenshots.sh` on macOS with Xcode from this app directory. Locally it creates a disposable 6.9-inch simulator; on GitHub it can reuse a runner-provided 6.9-inch device. It installs the Debug app and captures actual simulator frames into `appstore/screenshots/{en-US,ko}/`. It checks each frame's dimensions, language and scene. GitHub Actions retains the same capture as a downloadable artifact.
 

@@ -1,4 +1,3 @@
-"Plant Light Meter" = "Plant Light Meter";
 "Lux" = "Lux";
 "Lux from your light meter" = "Lux from your light meter";
 "Enter a lux value from 0 to 200,000 without grouping separators." = "Enter a lux value from 0 to 200,000 without grouping separators.";
@@ -26,9 +25,18 @@
 "A single reading is not a measured daily total." = "A single reading is not a measured daily total.";
 "Saved readings" = "Saved readings";
 "Unlabeled location" = "Unlabeled location";
-"Unlock the listed light presets, projected DLI, and on-device history with one purchase." = "Unlock the listed light presets, projected DLI, and on-device history with one purchase.";
 "Unlock Pro" = "Unlock Pro";
 "Restore Purchases" = "Restore Purchases";
-"Example US pricing. No purchase is made." = "Example US pricing. No purchase is made.";
 "Settings" = "Settings";
 "Done" = "Done";
+"SproutGauge" = "SproutGauge";
+"SproutGauge Pro" = "SproutGauge Pro";
+"SproutGauge · Settings" = "SproutGauge · Settings";
+"SproutGauge · Saved readings" = "SproutGauge · Saved readings";
+"SproutGauge · Camera comparison" = "SproutGauge · Camera comparison";
+"One-time purchase" = "One-time purchase";
+"More light presets" = "More light presets";
+"Use supported sources beyond daylight." = "Use supported sources beyond daylight.";
+"On-device history" = "On-device history";
+"Estimate a daily light total from the hours you enter." = "Estimate a daily light total from the hours you enter.";
+"Save manual readings and compare them later." = "Save manual readings and compare them later.";
