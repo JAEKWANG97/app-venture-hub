@@ -319,12 +319,13 @@ private struct SavedReadingsView: View {
                 }
             }
             .navigationTitle("SproutGauge · Saved readings")
+            .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 private struct PPFDEstimateCard: View {
     let value: String
-    @ScaledMetric(relativeTo: .largeTitle) private var resultSize = 66.0
+    @ScaledMetric(relativeTo: .largeTitle) private var resultSize: CGFloat = 66
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -364,7 +365,6 @@ private struct ProPurchaseOffer: View {
         VStack(alignment: .leading, spacing: 24) {
             Label("One-time purchase", systemImage: "leaf.fill")
                 .font(.headline)
-                .foregroundStyle(Color(red: 0.10, green: 0.37, blue: 0.25))
             feature("More light presets", "Use supported sources beyond daylight.", icon: "lightbulb")
             feature("Projected DLI", "Estimate a daily light total from the hours you enter.", icon: "clock")
             feature("On-device history", "Save manual readings and compare them later.", icon: "list.bullet.rectangle")
