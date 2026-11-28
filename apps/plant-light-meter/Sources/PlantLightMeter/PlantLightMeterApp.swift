@@ -1,3 +1,4 @@
+import LightMeterCore
 import SwiftUI
 
 @main
@@ -16,7 +17,7 @@ private struct MeterView: View {
 
     private var ppfd: Double? {
         lux.flatMap {
-            LightMath.ppfd(lux: $0, luxPerPPFD: LightMath.daylightLuxPerPPFD)
+            LightMath.ppfd(lux: $0, k: LightMath.daylightK)
         }
     }
 

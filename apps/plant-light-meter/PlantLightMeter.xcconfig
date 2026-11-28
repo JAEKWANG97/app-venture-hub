@@ -1,11 +1,12 @@
 GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_NSCameraUsageDescription = The camera estimates light levels for your plants. Photos and video are not saved or uploaded.
 INFOPLIST_KEY_CFBundleDisplayName = Plant Light Meter
 INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
 INFOPLIST_KEY_UILaunchScreen_Generation = YES
 IPHONEOS_DEPLOYMENT_TARGET = 17.0
 MARKETING_VERSION = 0.1.0
 CURRENT_PROJECT_VERSION = 1
-PRODUCT_BUNDLE_IDENTIFIER = com.example.plantlightmeter
+PRODUCT_BUNDLE_IDENTIFIER = com.jaekwang.plantlightmeter
 PRODUCT_NAME = $(TARGET_NAME)
 SUPPORTED_PLATFORMS = iphoneos iphonesimulator
 SWIFT_VERSION = 5.0

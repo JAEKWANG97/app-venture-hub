@@ -5,14 +5,14 @@
     objectVersion = 56;
     objects = {
         A10000000000000000000001 = {isa = PBXBuildFile; fileRef = A10000000000000000000003; };
-        A10000000000000000000002 = {isa = PBXBuildFile; fileRef = A10000000000000000000004; };
+        A10000000000000000000002 = {isa = PBXBuildFile; productRef = A10000000000000000000015; };
         A10000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/PlantLightMeter/PlantLightMeterApp.swift; sourceTree = "<group>"; };
-        A10000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/LightMeterCore/LightMath.swift; sourceTree = "<group>"; };
+        A10000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/LightMeterCoreTests/LightMathTests.swift; sourceTree = "<group>"; };
         A10000000000000000000005 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PlantLightMeter.app; sourceTree = BUILT_PRODUCTS_DIR; };
         A10000000000000000000006 = {isa = PBXGroup; children = (A10000000000000000000003, A10000000000000000000004, A10000000000000000000013, A10000000000000000000007,); sourceTree = "<group>"; };
-        A10000000000000000000007 = {isa = PBXGroup; children = (A10000000000000000000005,); name = Products; sourceTree = "<group>"; };
-        A10000000000000000000008 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001, A10000000000000000000002,); runOnlyForDeploymentPostprocessing = 0; };
-        A10000000000000000000009 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        A10000000000000000000007 = {isa = PBXGroup; children = (A10000000000000000000005, A10000000000000000000017,); name = Products; sourceTree = "<group>"; };
+        A10000000000000000000008 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001,); runOnlyForDeploymentPostprocessing = 0; };
+        A10000000000000000000009 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000002,); runOnlyForDeploymentPostprocessing = 0; };
         A1000000000000000000000A = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
         A1000000000000000000000B = {
             isa = PBXNativeTarget;
@@ -21,6 +21,7 @@
             buildRules = ();
             dependencies = ();
             name = PlantLightMeter;
+            packageProductDependencies = (A10000000000000000000015,);
             productName = PlantLightMeter;
             productReference = A10000000000000000000005;
             productType = "com.apple.product-type.application";
@@ -37,7 +38,8 @@
             productRefGroup = A10000000000000000000007;
             projectDirPath = "";
             projectRoot = "";
-            targets = (A1000000000000000000000B,);
+            packageReferences = (A10000000000000000000014,);
+            targets = (A1000000000000000000000B, A10000000000000000000016,);
         };
         A1000000000000000000000D = {isa = XCBuildConfiguration; baseConfigurationReference = A10000000000000000000013; buildSettings = {SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
         A1000000000000000000000E = {isa = XCBuildConfiguration; baseConfigurationReference = A10000000000000000000013; buildSettings = {SWIFT_COMPILATION_MODE = wholemodule; }; name = Release; };
@@ -46,6 +48,19 @@
         A10000000000000000000011 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; }; name = Debug; };
         A10000000000000000000012 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; }; name = Release; };
         A10000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = PlantLightMeter.xcconfig; sourceTree = "<group>"; };
+        A10000000000000000000014 = {isa = XCLocalSwiftPackageReference; relativePath = "."; };
+        A10000000000000000000015 = {isa = XCSwiftPackageProductDependency; productName = LightMeterCore; };
+        A10000000000000000000016 = {isa = PBXNativeTarget; buildConfigurationList = A1000000000000000000001D; buildPhases = (A10000000000000000000019, A1000000000000000000001A, A1000000000000000000001B,); buildRules = (); dependencies = (); name = LightMeterCoreTests; packageProductDependencies = (A10000000000000000000020,); productName = LightMeterCoreTests; productReference = A10000000000000000000017; productType = "com.apple.product-type.bundle.unit-test"; };
+        A10000000000000000000017 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LightMeterCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+        A10000000000000000000018 = {isa = PBXBuildFile; fileRef = A10000000000000000000004; };
+        A10000000000000000000019 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000018,); runOnlyForDeploymentPostprocessing = 0; };
+        A1000000000000000000001A = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A1000000000000000000001C,); runOnlyForDeploymentPostprocessing = 0; };
+        A1000000000000000000001B = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        A1000000000000000000001C = {isa = PBXBuildFile; productRef = A10000000000000000000020; };
+        A1000000000000000000001D = {isa = XCConfigurationList; buildConfigurations = (A1000000000000000000001E, A1000000000000000000001F,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+        A1000000000000000000001E = {isa = XCBuildConfiguration; buildSettings = { GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.jaekwang.plantlightmeter.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+        A1000000000000000000001F = {isa = XCBuildConfiguration; buildSettings = { GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.jaekwang.plantlightmeter.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+        A10000000000000000000020 = {isa = XCSwiftPackageProductDependency; productName = LightMeterCore; };
     };
     rootObject = A1000000000000000000000C;
 }

@@ -1,12 +1,12 @@
 public enum LightMath {
-    /// Example daylight conversion only. This is not a lamp profile.
-    public static let daylightLuxPerPPFD = 54.0
+    /// Daylight example in µmol·m⁻²·s⁻¹/lx (rounded: 0.0185).
+    public static let daylightK = 1.0 / 54.0
 
-    public static func ppfd(lux: Double, luxPerPPFD: Double) -> Double? {
-        guard lux.isFinite, lux >= 0, luxPerPPFD.isFinite, luxPerPPFD > 0 else {
+    public static func ppfd(lux: Double, k: Double) -> Double? {
+        guard lux.isFinite, lux >= 0, k.isFinite, k > 0 else {
             return nil
         }
-        let value = lux / luxPerPPFD
+        let value = lux * k
         return value.isFinite ? value : nil
     }
 
