@@ -7,9 +7,14 @@ struct LiveCameraView: View {
     @Environment(StoreManager.self) private var store
     @Environment(ReviewPromptPolicy.self) private var reviewPolicy
     @Environment(\.requestReview) private var requestReview
+    @Environment(CalibrationStore.self) private var calibration
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var camera = CameraSessionManager()
+    @State private var motion = MotionEngine()
+    /// Deviation from level (°) at the moment the frame was frozen.
+    @State private var frozenTiltDeviation: Double?
+    @AppStorage(Preferences.hapticsKey) private var hapticsEnabled = true
     @State private var measurement = AngleMeasurement.default
     @AppStorage(Preferences.unitKey) private var preferredUnit: AngleUnit = .degrees
     @AppStorage(Preferences.reflexKey) private var preferReflex = false
@@ -29,6 +34,7 @@ struct LiveCameraView: View {
                     label: readout(imageSize: size),
                     showReflex: showReflex
                 )
+                levelLayer
                 VStack {
                     Spacer()
                     controls(imageSize: size)
@@ -39,10 +45,48 @@ struct LiveCameraView: View {
         .navigationTitle("Camera")
         .navigationBarTitleDisplayMode(.inline)
         .task { await camera.start() }
-        .onDisappear { camera.stop() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await camera.start() } } else if phase == .background { camera.stop() }
+        .onAppear {
+            motion.attach(calibration: calibration)
+            motion.hapticsEnabled = false          // no detent ticks here; level tick is below
+            motion.detentHapticsEnabled = false
+            motion.start()
         }
+        .onDisappear {
+            camera.stop()
+            motion.stop()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task { await camera.start() }
+                motion.start()
+            } else if phase == .background {
+                camera.stop()
+                motion.stop()
+            }
+        }
+        .sensoryFeedback(trigger: motion.isLevelLatched) { _, isLevel in
+            // One light tick when the phone settles level (never while frozen or when haptics are off).
+            (isLevel && hapticsEnabled && !camera.isFrozen) ? .impact(weight: .light) : nil
+        }
+    }
+
+    /// Live level gauge while aiming; tilt badge (with warning) once the frame is frozen.
+    @ViewBuilder
+    private var levelLayer: some View {
+        VStack {
+            if camera.isFrozen {
+                if let deviation = frozenTiltDeviation {
+                    TiltBadge(deviation: deviation)
+                }
+            } else if camera.state == .running, motion.isAvailable {
+                CaptureLevelHUD(tilt: motion.tilt, isLevel: motion.isLevelLatched)
+            }
+            Spacer()
+        }
+        .padding(.top, 12)
+        .padding(.horizontal, 12)
+        .frame(maxWidth: .infinity, alignment: .center)
+        .allowsHitTesting(false)
     }
 
     @ViewBuilder
@@ -102,7 +146,10 @@ struct LiveCameraView: View {
     private func toggleFreeze() {
         if camera.isFrozen {
             camera.unfreeze()
+            frozenTiltDeviation = nil
         } else {
+            // Record how level the phone was at the moment of capture.
+            frozenTiltDeviation = motion.isAvailable ? motion.tilt.total : nil
             camera.freeze()
             // A frozen reading counts as a completed measurement for the review prompt.
             if reviewPolicy.recordMeasurementAndCheckEligibility() {

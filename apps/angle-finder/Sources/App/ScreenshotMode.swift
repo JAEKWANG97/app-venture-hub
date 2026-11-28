@@ -32,6 +32,11 @@ enum ScreenshotMode {
         }
     }
 
+    /// Fake "tilt at capture" (°) shown as the badge on the sample photo in the `photo` scene.
+    static var demoPhotoTiltDeviation: Double? {
+        scene == .photo ? 1.2 : nil
+    }
+
     /// Resets persisted state so every capture starts from the same first-run state.
     /// Must run before the stores are created.
     static func prepare() {

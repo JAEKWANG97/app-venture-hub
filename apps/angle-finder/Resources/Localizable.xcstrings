@@ -267,6 +267,16 @@
         }
       }
     },
+    "Level indicator": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수평 표시"
+          }
+        }
+      }
+    },
     "Measure any angle": {
       "localizations": {
         "ko": {
@@ -423,6 +433,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "설정 열기"
+          }
+        }
+      }
+    },
+    "Phone was tilted — angles may be skewed.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "촬영할 때 폰이 기울어져 있어서 각도가 틀어졌을 수 있어요."
           }
         }
       }
@@ -843,6 +863,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 사진을 열 수 없어요. 다른 사진을 선택해 주세요."
+          }
+        }
+      }
+    },
+    "Tilt %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilt %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기울기 %@"
           }
         }
       }

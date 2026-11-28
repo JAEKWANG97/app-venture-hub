@@ -31,6 +31,7 @@ let package = Package(
             sources: [
                 "Geometry",
                 "Sensors/CalibrationStore.swift",
+                "Sensors/CaptureLevel.swift",
                 "Sensors/MotionMath.swift",
                 "Onboarding",
                 "Store/ProFeature.swift",

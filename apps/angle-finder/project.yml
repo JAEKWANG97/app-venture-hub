@@ -33,6 +33,7 @@ targets:
       - path: Sources/Core/Geometry
       - path: Sources/Core/Sensors/CalibrationStore.swift
       - path: Sources/Core/Sensors/MotionMath.swift
+      - path: Sources/Core/Sensors/CaptureLevel.swift
       - path: Sources/Core/Onboarding
       - path: Sources/Core/Store/ProFeature.swift
       - path: Sources/Core/Store/FreeQuotaStore.swift
@@ -56,6 +57,7 @@ targets:
           - "Core/Geometry/**"
           - "Core/Sensors/CalibrationStore.swift"
           - "Core/Sensors/MotionMath.swift"
+          - "Core/Sensors/CaptureLevel.swift"
           - "Core/Onboarding/**"
           - "Core/Store/ProFeature.swift"
           - "Core/Store/FreeQuotaStore.swift"

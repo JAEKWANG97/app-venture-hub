@@ -25,12 +25,19 @@ final class MotionEngine {
     /// `true` when the device lies (mostly) flat → bubble-level UI.
     private(set) var isFlat = false
     private(set) var isRunning = false
+    /// Latched "phone is level" state (enter ≤ 0.5°, leave > 0.8°) for the capture-time level HUD.
+    private(set) var isLevelLatched = false
 
     /// Screenshot/demo mode: fixed values, no CoreMotion (Debug scenes only).
     private(set) var isDemo = false
 
     var isAvailable: Bool { isDemo || manager.isDeviceMotionAvailable }
     var hapticsEnabled = true
+    /// When `false` the 0°/45°/90° detent ticks are skipped (the camera uses a level-only haptic).
+    var detentHapticsEnabled = true
+
+    /// Deviation from level (roll folded to the nearest 90° when upright, raw tilt when flat).
+    var tilt: DeviceTilt { CaptureLevel.tilt(roll: roll, pitch: pitch, isFlat: isFlat) }
 
     /// The headline angle: side tilt when upright, largest axis tilt when flat.
     var primaryAngle: Double {
@@ -44,6 +51,7 @@ final class MotionEngine {
     @ObservationIgnored private let haptic = UIImpactFeedbackGenerator(style: .light)
     @ObservationIgnored private weak var calibration: CalibrationStore?
     @ObservationIgnored private var lastFlatState: Bool?
+    @ObservationIgnored private var levelLatch = LevelLatch()
 
     init(calibration: CalibrationStore? = nil) {
         self.calibration = calibration
@@ -111,7 +119,7 @@ final class MotionEngine {
         isFlat = flat
         recomputeCalibrated()
 
-        if hapticsEnabled, detents.update(primaryAngle) != nil {
+        if hapticsEnabled, detentHapticsEnabled, detents.update(primaryAngle) != nil {
             haptic.impactOccurred()
             haptic.prepare()
         }
@@ -126,5 +134,7 @@ final class MotionEngine {
             roll = rawRoll
             pitch = rawPitch
         }
+        levelLatch.update(deviation: tilt.total)
+        isLevelLatched = levelLatch.isLevel
     }
 }

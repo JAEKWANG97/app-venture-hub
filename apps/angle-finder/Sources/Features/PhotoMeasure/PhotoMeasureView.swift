@@ -21,6 +21,8 @@ struct PhotoMeasureView: View {
     @State private var pickerItem: PhotosPickerItem?
     @State private var isLoading = false
     @State private var completedThisPhoto = false
+    /// Deviation from level (°) recorded when the photo was captured; `nil` for library photos.
+    @State private var captureTiltDeviation: Double?
 
     // Gestures
     @State private var zoomAtGestureStart: Double?
@@ -171,6 +173,13 @@ struct PhotoMeasureView: View {
                     )
                     .position(MagnifierLoupeView.center(for: fingerPoint, in: geo.size))
                     .transition(.opacity)
+                }
+
+                if let deviation = captureTiltDeviation {
+                    TiltBadge(deviation: deviation)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .padding(10)
+                        .allowsHitTesting(false)
                 }
 
                 if mapper.zoom > 1.01 {
@@ -364,11 +373,17 @@ struct PhotoMeasureView: View {
 
     private func loadSample() {
         // The sample photo never consumes free quota (lets App Review test without Photos access).
-        show(SamplePhotoGenerator.make(), sample: true, measurement: SamplePhotoGenerator.suggestedMeasurement)
+        show(
+            SamplePhotoGenerator.make(),
+            sample: true,
+            measurement: SamplePhotoGenerator.suggestedMeasurement,
+            tiltDeviation: ScreenshotMode.demoPhotoTiltDeviation   // nil outside Debug screenshot scenes
+        )
     }
 
-    private func show(_ newImage: UIImage, sample: Bool, measurement newMeasurement: AngleMeasurement) {
+    private func show(_ newImage: UIImage, sample: Bool, measurement newMeasurement: AngleMeasurement, tiltDeviation: Double? = nil) {
         image = newImage
+        captureTiltDeviation = tiltDeviation
         isSample = sample
         measurement = newMeasurement
         completedThisPhoto = false

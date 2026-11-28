@@ -1,0 +1,117 @@
+import Foundation
+
+/// How far the phone is from level, expressed as a single deviation plus its components.
+///
+/// "Level" depends on how the phone is held:
+/// - **Upright** (camera aimed at a wall / object): the in-plane roll should be a multiple of 90°
+///   (portrait or landscape) and the screen should be vertical (pitch 0°).
+/// - **Flat** (camera aimed straight down at a table / floor): both axis tilts should be 0°.
+public struct DeviceTilt: Equatable, Sendable {
+    /// Roll error in degrees, relative to the nearest 90° orientation (−45…45).
+    public let rollError: Double
+    /// Pitch error in degrees (forward/back lean when upright, X-axis tilt when flat).
+    public let pitchError: Double
+    public let isFlat: Bool
+
+    public init(rollError: Double, pitchError: Double, isFlat: Bool) {
+        self.rollError = rollError
+        self.pitchError = pitchError
+        self.isFlat = isFlat
+    }
+
+    /// Combined deviation from level in degrees (always ≥ 0).
+    public var total: Double { (rollError * rollError + pitchError * pitchError).squareRoot() }
+
+    public var status: LevelStatus { LevelStatus(deviation: total) }
+}
+
+public enum LevelStatus: Equatable, Sendable {
+    /// Within `CaptureLevel.levelThreshold` of level (green).
+    case level
+    /// Slightly off, but measurements are still trustworthy (yellow).
+    case slight
+    /// Beyond `CaptureLevel.warningThreshold`: measured angles may be skewed (orange/red).
+    case skewed
+
+    public init(deviation: Double) {
+        if deviation <= CaptureLevel.levelThreshold {
+            self = .level
+        } else if deviation <= CaptureLevel.warningThreshold {
+            self = .slight
+        } else {
+            self = .skewed
+        }
+    }
+}
+
+/// Pure logic behind the capture-time level indicator and the tilt badge.
+public enum CaptureLevel {
+    /// Deviation (°) at or below which the phone counts as level (indicator turns green).
+    public static let levelThreshold: Double = 0.5
+    /// Deviation (°) above which a measurement may be skewed (warning shown).
+    public static let warningThreshold: Double = 2.0
+    /// Once level, the indicator only leaves "level" beyond this deviation (prevents flicker).
+    public static let releaseThreshold: Double = 0.8
+
+    /// Builds a `DeviceTilt` from (calibrated) roll/pitch as produced by `TiltMath.rollPitch`.
+    public static func tilt(roll: Double, pitch: Double, isFlat: Bool) -> DeviceTilt {
+        let safeRoll = roll.isFinite ? roll : 0
+        let safePitch = pitch.isFinite ? pitch : 0
+        let rollError: Double
+        if isFlat {
+            rollError = safeRoll
+        } else {
+            // Portrait (0°), landscape (±90°) and upside-down (180°) are all valid "level" holds.
+            let folded = safeRoll - 90 * (safeRoll / 90).rounded()
+            rollError = folded
+        }
+        return DeviceTilt(rollError: rollError, pitchError: safePitch, isFlat: isFlat)
+    }
+
+    /// Whether a measurement taken at this tilt may be skewed.
+    public static func shouldWarn(deviation: Double) -> Bool {
+        deviation.isFinite && deviation > warningThreshold
+    }
+
+    /// Short tilt text such as `1.2°` (one decimal, never `-0.0°`).
+    public static func formatDegrees(_ value: Double) -> String {
+        let magnitude = abs(value.isFinite ? value : 0)
+        let rounded = (magnitude * 10).rounded() / 10
+        return String(format: "%.1f°", rounded)
+    }
+
+    /// Signed variant for per-axis readouts, e.g. `+1.2°`, `−0.4°`, `0.0°`.
+    public static func formatSigned(_ value: Double) -> String {
+        let v = value.isFinite ? value : 0
+        let rounded = (abs(v) * 10).rounded() / 10
+        if rounded == 0 { return "0.0°" }
+        return (v < 0 ? "−" : "+") + String(format: "%.1f°", rounded)
+    }
+}
+
+/// Latches "level" with hysteresis: enters at ≤ 0.5°, leaves only beyond 0.8°.
+/// `update` returns `true` exactly when the state *changes to level* (for a single haptic tick).
+public struct LevelLatch: Equatable, Sendable {
+    public private(set) var isLevel = false
+
+    public init() {}
+
+    @discardableResult
+    public mutating func update(deviation: Double) -> Bool {
+        guard deviation.isFinite else {
+            isLevel = false
+            return false
+        }
+        if isLevel {
+            if deviation > CaptureLevel.releaseThreshold { isLevel = false }
+            return false
+        }
+        if deviation <= CaptureLevel.levelThreshold {
+            isLevel = true
+            return true
+        }
+        return false
+    }
+
+    public mutating func reset() { isLevel = false }
+}
