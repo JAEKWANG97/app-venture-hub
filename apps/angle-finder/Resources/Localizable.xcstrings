@@ -1,0 +1,1090 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld of %lld free photo measurements left": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld free photo measurements left"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 사진 측정 %2$lld회 중 %1$lld회 남음"
+          }
+        }
+      }
+    },
+    "100% Offline": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100% 오프라인"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정보"
+          }
+        }
+      }
+    },
+    "Allow camera access in Settings to measure angles live. You can still use the protractor on this grid or measure a photo.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실시간 각도 측정을 하려면 설정에서 카메라 접근을 허용해 주세요. 그동안에도 이 격자 위에서 각도기를 쓰거나 사진으로 측정할 수 있어요."
+          }
+        }
+      }
+    },
+    "Angle": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "각도"
+          }
+        }
+      }
+    },
+    "Angle unit": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "각도 단위"
+          }
+        }
+      }
+    },
+    "Bubble level": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기포 수평계"
+          }
+        }
+      }
+    },
+    "Calibrate to any reference surface; switch between °, rad, and % slope.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원하는 기준면으로 영점을 맞추고 °, rad, % 경사를 자유롭게 전환하세요."
+          }
+        }
+      }
+    },
+    "Calibrated": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보정됨"
+          }
+        }
+      }
+    },
+    "Calibration": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보정"
+          }
+        }
+      }
+    },
+    "Camera": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라"
+          }
+        }
+      }
+    },
+    "Camera access is off": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라 접근이 꺼져 있어요"
+          }
+        }
+      }
+    },
+    "Camera unavailable": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라를 사용할 수 없어요"
+          }
+        }
+      }
+    },
+    "Choose Photo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진 선택"
+          }
+        }
+      }
+    },
+    "Clean Annotated Exports": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "깔끔한 주석 이미지 내보내기"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
+          }
+        }
+      }
+    },
+    "Data Not Collected": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "데이터 수집 안 함"
+          }
+        }
+      }
+    },
+    "Degrees (°)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "도 (°)"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료"
+          }
+        }
+      }
+    },
+    "Factory zero": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 영점"
+          }
+        }
+      }
+    },
+    "First arm handle": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "첫 번째 변 핸들"
+          }
+        }
+      }
+    },
+    "Freeze": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정지"
+          }
+        }
+      }
+    },
+    "Get Started": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작하기"
+          }
+        }
+      }
+    },
+    "Haptic feedback": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "햅틱 피드백"
+          }
+        }
+      }
+    },
+    "Import any photo and measure exact angles with precision zoom.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어떤 사진이든 불러와 정밀 확대로 정확한 각도를 측정하세요."
+          }
+        }
+      }
+    },
+    "Level": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수평계"
+          }
+        }
+      }
+    },
+    "Level indicator": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수평 표시"
+          }
+        }
+      }
+    },
+    "Measure any angle": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어떤 각도든 측정하세요"
+          }
+        }
+      }
+    },
+    "Measure any angle in a photo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진 속 어떤 각도든 측정하세요"
+          }
+        }
+      }
+    },
+    "Measure from a photo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진으로 측정하세요"
+          }
+        }
+      }
+    },
+    "Measure in Photo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure in Photo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진에서 측정"
+          }
+        }
+      }
+    },
+    "Measurement": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "측정"
+          }
+        }
+      }
+    },
+    "Motion sensors unavailable": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모션 센서를 사용할 수 없어요"
+          }
+        }
+      }
+    },
+    "Network": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네트워크"
+          }
+        }
+      }
+    },
+    "New Photo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 사진"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음"
+          }
+        }
+      }
+    },
+    "No Ads": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고 없음"
+          }
+        }
+      }
+    },
+    "No camera was found (for example in the Simulator). The protractor still works on this grid.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라를 찾을 수 없어요(예: 시뮬레이터). 이 격자 위에서 각도기는 계속 사용할 수 있어요."
+          }
+        }
+      }
+    },
+    "No previous purchase was found for this Apple ID.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 Apple ID로 구매한 내역을 찾을 수 없어요."
+          }
+        }
+      }
+    },
+    "No weekly fees. No subscriptions. Just a precision tool that stays yours.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주간 요금도, 구독도 없어요. 계속 내 것으로 남는 정밀 도구예요."
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인"
+          }
+        }
+      }
+    },
+    "One-time %@ · No recurring charges": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1회 %@ · 반복 결제 없음"
+          }
+        }
+      }
+    },
+    "One-time · No Subscription · 100% Offline": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1회 결제 · 구독 없음 · 100% 오프라인"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 열기"
+          }
+        }
+      }
+    },
+    "Phone was tilted — angles may be skewed.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "촬영할 때 폰이 기울어져 있어서 각도가 틀어졌을 수 있어요."
+          }
+        }
+      }
+    },
+    "Photo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진"
+          }
+        }
+      }
+    },
+    "Pick a photo, drag three points and get the angle with a magnifier for precise placement. Your first 3 photo measurements are free, and the built-in sample photo never counts.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진을 고르고 점 세 개를 끌어 놓으면 각도가 나옵니다. 돋보기로 정확한 위치를 잡을 수 있어요. 처음 3번의 사진 측정은 무료이며, 내장 샘플 사진은 횟수에 포함되지 않습니다."
+          }
+        }
+      }
+    },
+    "Pick a photo, then drag the three handles onto the corner you want to measure. A magnifier appears while you drag.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진을 고른 뒤 세 개의 핸들을 측정할 모서리로 끌어다 놓으세요. 드래그하는 동안 돋보기가 나타나요."
+          }
+        }
+      }
+    },
+    "Point the camera at a corner, a roof or a piece of furniture. Rotate the protractor overlay, tap to freeze the frame, and read the angle in degrees. Free, always.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모서리, 지붕, 가구에 카메라를 대 보세요. 각도기 오버레이를 돌리고 탭하여 화면을 고정한 뒤 각도를 도(°) 단위로 읽으세요. 항상 무료입니다."
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인정보"
+          }
+        }
+      }
+    },
+    "Private by design": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인정보 보호 중심 설계"
+          }
+        }
+      }
+    },
+    "Pro restored. Thank you!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro가 복원되었어요. 감사합니다!"
+          }
+        }
+      }
+    },
+    "Pro · Unlimited photos": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro · 사진 무제한"
+          }
+        }
+      }
+    },
+    "Purchase pending approval. Pro unlocks automatically once approved.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매 승인 대기 중이에요. 승인되면 Pro가 자동으로 잠금 해제돼요."
+          }
+        }
+      }
+    },
+    "Purchases": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매"
+          }
+        }
+      }
+    },
+    "Radians (rad)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라디안 (rad)"
+          }
+        }
+      }
+    },
+    "Radians (rad) · Pro": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라디안 (rad) · Pro"
+          }
+        }
+      }
+    },
+    "Radians and slope (%) are Pro features.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라디안과 경사(%)는 Pro 기능이에요."
+          }
+        }
+      }
+    },
+    "Reflex angle": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우각(반사각)"
+          }
+        }
+      }
+    },
+    "Reflex angle (360° − θ)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우각 (360° − θ)"
+          }
+        }
+      }
+    },
+    "Reflex angle is a Pro feature.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우각은 Pro 기능이에요."
+          }
+        }
+      }
+    },
+    "Reset": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초기화"
+          }
+        }
+      }
+    },
+    "Reset Calibration": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보정 초기화"
+          }
+        }
+      }
+    },
+    "Restore Purchase": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매 복원"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재개"
+          }
+        }
+      }
+    },
+    "Run TrueAngle on an iPhone to use the level. The Simulator has no motion sensors.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수평계는 iPhone에서 실행해 주세요. 시뮬레이터에는 모션 센서가 없어요."
+          }
+        }
+      }
+    },
+    "Sample photo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "샘플 사진"
+          }
+        }
+      }
+    },
+    "Save and share high-res angle images with zero watermarks.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "워터마크 없는 고해상도 각도 이미지를 저장하고 공유하세요."
+          }
+        }
+      }
+    },
+    "Save to Photos": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진에 저장"
+          }
+        }
+      }
+    },
+    "Saved to Photos.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진에 저장했어요."
+          }
+        }
+      }
+    },
+    "Saving and sharing images is a Pro feature.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미지 저장·공유는 Pro 기능이에요."
+          }
+        }
+      }
+    },
+    "Second arm handle": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 번째 변 핸들"
+          }
+        }
+      }
+    },
+    "Selected photo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 사진"
+          }
+        }
+      }
+    },
+    "Send Feedback": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "피드백 보내기"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공유"
+          }
+        }
+      }
+    },
+    "Show Welcome Tour": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작 안내 다시 보기"
+          }
+        }
+      }
+    },
+    "Show reflex angle (360° − θ)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우각 표시 (360° − θ)"
+          }
+        }
+      }
+    },
+    "Show reflex angle (360° − θ) · Pro": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "우각 표시 (360° − θ) · Pro"
+          }
+        }
+      }
+    },
+    "Side tilt": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "측면 기울기"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건너뛰기"
+          }
+        }
+      }
+    },
+    "Slope (%)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "경사 (%)"
+          }
+        }
+      }
+    },
+    "Slope (%) · Pro": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "경사 (%) · Pro"
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상태"
+          }
+        }
+      }
+    },
+    "Support": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원"
+          }
+        }
+      }
+    },
+    "The App Store is unavailable. Please try again later.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store에 연결할 수 없어요. 잠시 후 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "This photo couldn't be opened. Please try another one.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 사진을 열 수 없어요. 다른 사진을 선택해 주세요."
+          }
+        }
+      }
+    },
+    "Tilt %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilt %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기울기 %@"
+          }
+        }
+      }
+    },
+    "TrueAngle Pro is unlocked. Thank you!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrueAngle Pro가 잠금 해제되었어요. 감사합니다!"
+          }
+        }
+      }
+    },
+    "TrueAngle has no accounts, ads or analytics, and works fully offline. Camera frames and photos stay on your iPhone. The camera is only used while you measure.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrueAngle에는 계정, 광고, 분석이 없고 완전히 오프라인으로 동작합니다. 카메라 화면과 사진은 iPhone 밖으로 나가지 않으며, 카메라는 측정하는 동안에만 사용됩니다."
+          }
+        }
+      }
+    },
+    "TrueAngle has no accounts, ads, analytics or servers. Measurements never leave your iPhone.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrueAngle에는 계정, 광고, 분석, 서버가 없어요. 측정 데이터는 iPhone 밖으로 나가지 않아요."
+          }
+        }
+      }
+    },
+    "TrueAngle measurement": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrueAngle 측정 결과"
+          }
+        }
+      }
+    },
+    "TrueAngle needs permission to add photos. You can enable it in Settings.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrueAngle이 사진을 추가하려면 권한이 필요해요. 설정에서 허용할 수 있어요."
+          }
+        }
+      }
+    },
+    "Try the Sample Photo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "샘플 사진으로 체험하기"
+          }
+        }
+      }
+    },
+    "Unlimited Photo Measurements": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진 측정 무제한"
+          }
+        }
+      }
+    },
+    "Unlock Pro Forever — %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro 평생 잠금 해제 — %@"
+          }
+        }
+      }
+    },
+    "Unlock Pro — Pay Once, Own Forever": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro 잠금 해제 — 한 번 결제로 평생 소장"
+          }
+        }
+      }
+    },
+    "Use Zero Calibration on the Level tab to treat any reference surface as 0°.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수평계 탭의 영점 보정으로 원하는 기준면을 0°로 설정할 수 있어요."
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "버전"
+          }
+        }
+      }
+    },
+    "Vertex handle": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꼭짓점 핸들"
+          }
+        }
+      }
+    },
+    "X %@   Y %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X %1$@   Y %2$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X %1$@   Y %2$@"
+          }
+        }
+      }
+    },
+    "You've used your 3 free photo measurements.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 사진 측정 3회를 모두 사용했어요."
+          }
+        }
+      }
+    },
+    "Zero Calibration": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영점 보정"
+          }
+        }
+      }
+    },
+    "Zero Calibration & All Units": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영점 보정 & 모든 단위"
+          }
+        }
+      }
+    },
+    "Zero Calibration (Pro)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영점 보정 (Pro)"
+          }
+        }
+      }
+    },
+    "Zero Calibration is a Pro feature.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영점 보정은 Pro 기능이에요."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
