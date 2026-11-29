@@ -15,7 +15,7 @@ final class LibraryStore {
     @ObservationIgnored private let fileURL: URL
     @ObservationIgnored private let imagesFolder: URL
 
-    static var defaultFolder: URL {
+    nonisolated static var defaultFolder: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         return base.appendingPathComponent("TradeInvoice", isDirectory: true)
     }
@@ -137,7 +137,7 @@ final class LibraryStore {
     }
 
     /// Temporary file for sharing (PDF / CSV). Old exports are cleared each time.
-    static func exportURL(fileName: String) -> URL {
+    nonisolated static func exportURL(fileName: String) -> URL {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Exports", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent(fileName)
