@@ -47,12 +47,13 @@ public enum PDFPagination {
 
 /// Builds the attachment file name, e.g. "INV-0007 Johnson Residence.pdf", safe for Mail/Files.
 public enum DocumentFileName {
-    public static func make(number: String, clientName: String?, ext: String = "pdf") -> String {
+    public static func make(number: String, clientName: String?, ext: String = "pdf", signed: Bool = false) -> String {
         let bad = CharacterSet(charactersIn: "/\\:?%*|\"<>\n\r\t")
         var name = number
         if let c = clientName?.trimmingCharacters(in: .whitespacesAndNewlines), !c.isEmpty {
             name += " " + c
         }
+        if signed { name += " signed" }
         let cleaned = name.components(separatedBy: bad).joined(separator: "-")
         let trimmed = String(cleaned.prefix(80)).trimmingCharacters(in: .whitespaces)
         return (trimmed.isEmpty ? "document" : trimmed) + "." + ext

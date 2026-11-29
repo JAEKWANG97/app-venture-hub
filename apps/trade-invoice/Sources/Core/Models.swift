@@ -12,7 +12,8 @@ public enum DocumentStatus: String, Codable, CaseIterable, Sendable {
     case draft
     case sent
     case accepted   // estimates only
-    case paid       // invoices only
+    case partial    // derived or stored: some (not all) of the total has been received
+    case paid       // invoices only (also derived when payments cover the total)
     case overdue    // derived, invoices only
 }
 
@@ -119,6 +120,11 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
     public var currencyCode: String
     /// Job-site photos (original + optional markup, caption). Files live next to the library.
     public var photos: [JobPhoto]
+    public var payments: [PaymentRecord]
+    public var signature: DocumentSignature?
+    public var revisionOf: UUID?
+    public var revisionNumber: Int
+    public var successorID: UUID?
     public var sourceEstimateID: UUID?
     public var convertedInvoiceID: UUID?
     public var sentDate: Date?
@@ -127,7 +133,9 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
     public init(id: UUID = UUID(), kind: DocumentKind, number: String, clientID: UUID? = nil, title: String = "",
                 issueDate: Date, dueDate: Date? = nil, items: [LineItem] = [], discount: Discount = .none,
                 taxes: [TaxLine] = [], notes: String = "", status: DocumentStatus = .draft, currencyCode: String,
-                photos: [JobPhoto] = [], sourceEstimateID: UUID? = nil, convertedInvoiceID: UUID? = nil,
+                photos: [JobPhoto] = [], payments: [PaymentRecord] = [], signature: DocumentSignature? = nil,
+                revisionOf: UUID? = nil, revisionNumber: Int = 1, successorID: UUID? = nil,
+                sourceEstimateID: UUID? = nil, convertedInvoiceID: UUID? = nil,
                 sentDate: Date? = nil, paidDate: Date? = nil) {
         self.id = id
         self.kind = kind
@@ -143,6 +151,11 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
         self.status = status
         self.currencyCode = currencyCode
         self.photos = photos
+        self.payments = payments
+        self.signature = signature
+        self.revisionOf = revisionOf
+        self.revisionNumber = revisionNumber
+        self.successorID = successorID
         self.sourceEstimateID = sourceEstimateID
         self.convertedInvoiceID = convertedInvoiceID
         self.sentDate = sentDate
@@ -151,14 +164,47 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
 
     public var totals: DocumentTotals { DocumentTotals(document: self) }
 
-    /// `overdue` when a sent invoice is past its due date (end of that day) and unpaid.
-    public func effectiveStatus(asOf now: Date, calendar: Calendar = .current) -> DocumentStatus {
-        guard kind == .invoice, status == .sent, let due = dueDate else { return status }
-        let startOfDueNextDay = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: due)) ?? due
-        return now >= startOfDueNextDay ? .overdue : .sent
+    public var paymentSummary: PaymentSummary {
+        PaymentSummary(total: totals.total, payments: payments, currencyCode: currencyCode)
     }
 
-    /// Allowed manual transitions shown in the UI.
+    public var amountPaid: Decimal { paymentSummary.amountPaid }
+    public var balanceDue: Decimal { paymentSummary.balanceDue }
+
+    /// A signed document's line items, discount, taxes and currency cannot be edited in place.
+    public var isAmountsLocked: Bool { signature != nil }
+
+    /// Every image file this document references (photos, markups and the signature).
+    public var allFileNames: [String] {
+        photos.flatMap(\.fileNames) + [signature?.imageFileName].compactMap { $0 }
+    }
+
+    /// Backwards-compatible alias used by older call sites.
+    public var allPhotoFileNames: [String] { allFileNames }
+
+    /// `paid` when recorded payments cover the total; `partial` when some (not all) has been
+    /// received; `overdue` when a sent/partial invoice is past its due date and still has a balance.
+    /// Payments never change the document number or the line/tax totals.
+    public func effectiveStatus(asOf now: Date, calendar: Calendar = .current) -> DocumentStatus {
+        let summary = paymentSummary
+        if summary.total > 0, summary.amountPaid >= summary.total { return .paid }
+        // Manually marked paid (no payment rows) stays paid, even past the due date.
+        if status == .paid, summary.amountPaid == 0 { return .paid }
+        let hasBalance = summary.balanceDue > 0
+        let pastDue: Bool = {
+            guard kind == .invoice, let due = dueDate else { return false }
+            let startOfDueNextDay = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: due)) ?? due
+            return now >= startOfDueNextDay
+        }()
+        let wasSent = status == .sent || status == .partial || status == .overdue || sentDate != nil
+        // Still overdue with a $0 total (empty invoice) so a sent past-due invoice is never "paid by default".
+        if kind == .invoice, wasSent, pastDue { return .overdue }
+        if summary.amountPaid > 0, hasBalance { return .partial }
+        if status == .partial || status == .overdue { return .sent }
+        return status
+    }
+
+    /// Allowed manual transitions shown in the UI. Partial is derived from payments, not picked.
     public var availableStatuses: [DocumentStatus] {
         kind == .estimate ? [.draft, .sent, .accepted] : [.draft, .sent, .paid]
     }
@@ -167,20 +213,53 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
         guard availableStatuses.contains(new) else { return }
         status = new
         switch new {
-        case .sent: if sentDate == nil { sentDate = date }; paidDate = nil
+        case .sent: if sentDate == nil { sentDate = date }; if !(paymentSummary.total > 0 && amountPaid >= paymentSummary.total) { paidDate = nil }
         case .paid: paidDate = date; if sentDate == nil { sentDate = date }
         case .draft: sentDate = nil; paidDate = nil
         case .accepted: if sentDate == nil { sentDate = date }
-        case .overdue: break
+        case .partial, .overdue: break
         }
     }
 
-    /// Every image file this document references (originals and markups).
-    public var allPhotoFileNames: [String] { photos.flatMap(\.fileNames) }
+    /// Appends a deposit or payment. Rejects a non-positive amount and anything that would
+    /// make the sum of payments exceed the document total. The line-item total is unchanged.
+    @discardableResult
+    public mutating func addPayment(_ payment: PaymentRecord) throws -> PaymentRecord {
+        var rec = payment
+        rec.amount = Money.round(rec.amount, currencyCode: currencyCode)
+        if let error = paymentSummary.validate(rec.amount) { throw error }
+        payments.append(rec)
+        applyPaymentStatus(on: rec.date)
+        return rec
+    }
+
+    public mutating func removePayment(_ id: UUID) {
+        payments.removeAll { $0.id == id }
+        applyPaymentStatus(on: Date())
+    }
+
+    public mutating func applySignature(_ signature: DocumentSignature) {
+        self.signature = signature
+        if kind == .estimate, status == .draft || status == .sent {
+            setStatus(.accepted, on: signature.signedAt)
+        }
+    }
+
+    private mutating func applyPaymentStatus(on date: Date) {
+        let summary = paymentSummary
+        if summary.total > 0, summary.amountPaid >= summary.total {
+            status = .paid
+            paidDate = date
+            if sentDate == nil { sentDate = date }
+        } else if status == .paid {
+            paidDate = nil
+            status = kind == .invoice ? (sentDate == nil ? .draft : .sent) : (sentDate == nil ? .draft : .accepted)
+        }
+    }
 
     private enum CodingKeys: String, CodingKey {
         case id, kind, number, clientID, title, issueDate, dueDate, items, discount, taxes, notes, status, currencyCode
-        case photos, photoFileNames, sourceEstimateID, convertedInvoiceID, sentDate, paidDate
+        case photos, photoFileNames, payments, signature, revisionOf, revisionNumber, successorID, sourceEstimateID, convertedInvoiceID, sentDate, paidDate
     }
 
     public init(from decoder: Decoder) throws {
@@ -205,6 +284,11 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
         } else {
             photos = []
         }
+        payments = try c.decodeIfPresent([PaymentRecord].self, forKey: .payments) ?? []
+        signature = try c.decodeIfPresent(DocumentSignature.self, forKey: .signature)
+        revisionOf = try c.decodeIfPresent(UUID.self, forKey: .revisionOf)
+        revisionNumber = try c.decodeIfPresent(Int.self, forKey: .revisionNumber) ?? 1
+        successorID = try c.decodeIfPresent(UUID.self, forKey: .successorID)
         sourceEstimateID = try c.decodeIfPresent(UUID.self, forKey: .sourceEstimateID)
         convertedInvoiceID = try c.decodeIfPresent(UUID.self, forKey: .convertedInvoiceID)
         sentDate = try c.decodeIfPresent(Date.self, forKey: .sentDate)
@@ -227,6 +311,11 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
         try c.encode(status, forKey: .status)
         try c.encode(currencyCode, forKey: .currencyCode)
         try c.encode(photos, forKey: .photos)
+        try c.encode(payments, forKey: .payments)
+        try c.encodeIfPresent(signature, forKey: .signature)
+        try c.encodeIfPresent(revisionOf, forKey: .revisionOf)
+        try c.encode(revisionNumber, forKey: .revisionNumber)
+        try c.encodeIfPresent(successorID, forKey: .successorID)
         try c.encodeIfPresent(sourceEstimateID, forKey: .sourceEstimateID)
         try c.encodeIfPresent(convertedInvoiceID, forKey: .convertedInvoiceID)
         try c.encodeIfPresent(sentDate, forKey: .sentDate)
@@ -251,12 +340,14 @@ public struct BusinessProfile: Codable, Equatable, Sendable {
     public var estimateValidDays: Int
     public var defaultTaxes: [TaxLine]
     public var trade: Trade
+    public var paymentMethods: [SavedPaymentMethod]
 
     public init(businessName: String = "", ownerName: String = "", phone: String = "", email: String = "",
                 address: String = "", website: String = "", registrationNumber: String = "",
                 paymentInstructions: String = "", defaultNotes: String = "", logoFileName: String? = nil,
                 currencyCode: String = "USD", paymentTermsDays: Int = 14, estimateValidDays: Int = 30,
-                defaultTaxes: [TaxLine] = [], trade: Trade = .handyman) {
+                defaultTaxes: [TaxLine] = [], trade: Trade = .handyman,
+                paymentMethods: [SavedPaymentMethod] = []) {
         self.businessName = businessName
         self.ownerName = ownerName
         self.phone = phone
@@ -272,6 +363,33 @@ public struct BusinessProfile: Codable, Equatable, Sendable {
         self.estimateValidDays = estimateValidDays
         self.defaultTaxes = defaultTaxes
         self.trade = trade
+        self.paymentMethods = paymentMethods
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case businessName, ownerName, phone, email, address, website, registrationNumber
+        case paymentInstructions, defaultNotes, logoFileName, currencyCode, paymentTermsDays
+        case estimateValidDays, defaultTaxes, trade, paymentMethods
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        businessName = try c.decodeIfPresent(String.self, forKey: .businessName) ?? ""
+        ownerName = try c.decodeIfPresent(String.self, forKey: .ownerName) ?? ""
+        phone = try c.decodeIfPresent(String.self, forKey: .phone) ?? ""
+        email = try c.decodeIfPresent(String.self, forKey: .email) ?? ""
+        address = try c.decodeIfPresent(String.self, forKey: .address) ?? ""
+        website = try c.decodeIfPresent(String.self, forKey: .website) ?? ""
+        registrationNumber = try c.decodeIfPresent(String.self, forKey: .registrationNumber) ?? ""
+        paymentInstructions = try c.decodeIfPresent(String.self, forKey: .paymentInstructions) ?? ""
+        defaultNotes = try c.decodeIfPresent(String.self, forKey: .defaultNotes) ?? ""
+        logoFileName = try c.decodeIfPresent(String.self, forKey: .logoFileName)
+        currencyCode = try c.decodeIfPresent(String.self, forKey: .currencyCode) ?? "USD"
+        paymentTermsDays = try c.decodeIfPresent(Int.self, forKey: .paymentTermsDays) ?? 14
+        estimateValidDays = try c.decodeIfPresent(Int.self, forKey: .estimateValidDays) ?? 30
+        defaultTaxes = try c.decodeIfPresent([TaxLine].self, forKey: .defaultTaxes) ?? []
+        trade = try c.decodeIfPresent(Trade.self, forKey: .trade) ?? .handyman
+        paymentMethods = try c.decodeIfPresent([SavedPaymentMethod].self, forKey: .paymentMethods) ?? []
     }
 
     /// Sensible first-run defaults for the device region (currency + tax rows).

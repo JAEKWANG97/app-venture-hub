@@ -27,6 +27,9 @@ public struct Library: Codable, Equatable, Sendable {
         case quotaReached
         case notFound
         case notAnEstimate
+        case notSigned
+        case alreadyRevised
+        case payment(PaymentError)
     }
 
     public var quota: FreeQuota { FreeQuota(used: freeDocumentsUsed) }
@@ -87,7 +90,11 @@ public struct Library: Codable, Equatable, Sendable {
                                photos: estimate.photos.map {
                                    JobPhoto(originalFileName: $0.originalFileName, markedUpFileName: $0.markedUpFileName,
                                             caption: $0.caption, marks: $0.marks)
-                               }, sourceEstimateID: estimate.id)
+                               },
+                               payments: estimate.payments.map {
+                                   PaymentRecord(date: $0.date, amount: $0.amount, method: $0.method, note: $0.note, isDeposit: $0.isDeposit)
+                               },
+                               sourceEstimateID: estimate.id)
         documents[i].convertedInvoiceID = invoice.id
         documents[i].setStatus(.accepted, on: date)
         documents.insert(invoice, at: 0)
@@ -95,7 +102,71 @@ public struct Library: Codable, Equatable, Sendable {
     }
 
     public mutating func update(_ doc: Document) {
-        if let i = documents.firstIndex(where: { $0.id == doc.id }) { documents[i] = doc }
+        guard let i = documents.firstIndex(where: { $0.id == doc.id }) else { return }
+        let existing = documents[i]
+        var safe = doc
+        if existing.isAmountsLocked, amountsDiffer(existing, safe) {
+            // Signed documents keep their line items, discount, taxes and currency.
+            safe.items = existing.items
+            safe.discount = existing.discount
+            safe.taxes = existing.taxes
+            safe.currencyCode = existing.currencyCode
+        }
+        documents[i] = safe
+    }
+
+    private func amountsDiffer(_ a: Document, _ b: Document) -> Bool {
+        a.items != b.items || a.discount != b.discount || a.taxes != b.taxes || a.currencyCode != b.currencyCode
+    }
+
+    /// Records a deposit or partial payment. The document number and line/tax totals are unchanged.
+    public mutating func addPayment(to id: UUID, _ payment: PaymentRecord) throws {
+        guard let i = documents.firstIndex(where: { $0.id == id }) else { throw LibraryError.notFound }
+        do {
+            try documents[i].addPayment(payment)
+        } catch let error as PaymentError {
+            throw LibraryError.payment(error)
+        }
+    }
+
+    public mutating func removePayment(_ paymentID: UUID, from id: UUID) throws {
+        guard let i = documents.firstIndex(where: { $0.id == id }) else { throw LibraryError.notFound }
+        documents[i].removePayment(paymentID)
+    }
+
+    public mutating func applySignature(to id: UUID, _ signature: DocumentSignature) throws {
+        guard let i = documents.firstIndex(where: { $0.id == id }) else { throw LibraryError.notFound }
+        documents[i].applySignature(signature)
+    }
+
+    /// Makes a new numbered revision of a signed document (`EST-0007` → `EST-0007-R2`).
+    /// Copies lines, taxes, photos and payments, clears the signature, and does not consume
+    /// a free-document slot or advance the main EST/INV counters.
+    public mutating func revise(_ id: UUID, on date: Date) throws -> Document {
+        guard let i = documents.firstIndex(where: { $0.id == id }) else { throw LibraryError.notFound }
+        let original = documents[i]
+        guard original.isAmountsLocked else { throw LibraryError.notSigned }
+        if let existing = original.successorID, let found = document(existing) { return found }
+        let nextRev = original.revisionNumber + 1
+        var copy = original
+        copy.id = UUID()
+        copy.number = DocumentCounters.revision(of: original.number, nextRevision: nextRev)
+        copy.revisionOf = original.id
+        copy.revisionNumber = nextRev
+        copy.successorID = nil
+        copy.signature = nil
+        copy.status = .draft
+        copy.sentDate = nil
+        copy.paidDate = nil
+        copy.issueDate = date
+        copy.convertedInvoiceID = nil
+        copy.payments = original.payments.map {
+            PaymentRecord(date: $0.date, amount: $0.amount, method: $0.method, note: $0.note, isDeposit: $0.isDeposit)
+        }
+        copy.photos = original.photos // same file names; images stay shared
+        documents[i].successorID = copy.id
+        documents.insert(copy, at: 0)
+        return copy
     }
 
     /// Removes a document. Returns photo file names no other document references (safe to delete).
@@ -106,9 +177,11 @@ public struct Library: Codable, Equatable, Sendable {
         for i in documents.indices {
             if documents[i].convertedInvoiceID == id { documents[i].convertedInvoiceID = nil }
             if documents[i].sourceEstimateID == id { documents[i].sourceEstimateID = nil }
+            if documents[i].successorID == id { documents[i].successorID = nil }
+            if documents[i].revisionOf == id { documents[i].revisionOf = nil }
         }
-        let stillUsed = Set(documents.flatMap(\.allPhotoFileNames))
-        return doc.allPhotoFileNames.filter { !stillUsed.contains($0) }
+        let stillUsed = Set(documents.flatMap(\.allFileNames))
+        return doc.allFileNames.filter { !stillUsed.contains($0) }
     }
 
     // MARK: Summary
@@ -118,9 +191,9 @@ public struct Library: Codable, Equatable, Sendable {
         var result: [String: (open: Decimal, overdue: Decimal)] = [:]
         for d in documents where d.kind == .invoice {
             let s = d.effectiveStatus(asOf: now, calendar: calendar)
-            guard s == .sent || s == .overdue else { continue }
+            guard s == .sent || s == .overdue || s == .partial else { continue }
             var entry = result[d.currencyCode] ?? (0, 0)
-            if s == .overdue { entry.overdue += d.totals.total } else { entry.open += d.totals.total }
+            if s == .overdue { entry.overdue += d.balanceDue } else { entry.open += d.balanceDue }
             result[d.currencyCode] = entry
         }
         return result

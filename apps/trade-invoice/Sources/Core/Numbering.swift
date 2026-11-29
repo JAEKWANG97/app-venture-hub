@@ -29,4 +29,16 @@ public struct DocumentCounters: Codable, Equatable, Sendable {
             if !existing.contains(s) { return s }
         }
     }
+
+    /// Base number with any `-R{n}` suffix stripped (`EST-0007-R2` → `EST-0007`).
+    public static func baseNumber(of number: String) -> String {
+        guard let range = number.range(of: #"-R[0-9]+$"#, options: .regularExpression) else { return number }
+        return String(number[..<range.lowerBound])
+    }
+
+    /// Next revision label: `EST-0007` → `EST-0007-R2`, `EST-0007-R2` → `EST-0007-R3`.
+    /// Does not advance the main EST/INV counters.
+    public static func revision(of number: String, nextRevision: Int) -> String {
+        "\(baseNumber(of: number))-R\(nextRevision)"
+    }
 }

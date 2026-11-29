@@ -107,6 +107,7 @@ final class PersistenceAndExportTests: XCTestCase {
         XCTAssertEqual(DocumentFileName.make(number: "EST-0001", clientName: "A/B: \"C\""), "EST-0001 A-B- -C-.pdf")
         XCTAssertEqual(DocumentFileName.make(number: "INV-0001", clientName: "  "), "INV-0001.pdf")
         XCTAssertEqual(DocumentFileName.make(number: "", clientName: nil, ext: "csv"), "document.csv")
+        XCTAssertEqual(DocumentFileName.make(number: "INV-0006", clientName: "Johnson Residence", signed: true), "INV-0006 Johnson Residence signed.pdf")
     }
 
     func testTradePresetsCoverFiveTrades() {
