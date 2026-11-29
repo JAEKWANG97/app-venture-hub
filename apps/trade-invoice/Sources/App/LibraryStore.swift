@@ -107,7 +107,7 @@ final class LibraryStore {
         do {
             try library.applySignature(to: id, DocumentSignature(imageFileName: name, printedName: printedName, signedAt: signedAt))
             save()
-            if let existing, existing != name, !library.library.documents.contains(where: { $0.allFileNames.contains(existing) }) {
+            if let existing, existing != name, !library.documents.contains(where: { $0.allFileNames.contains(existing) }) {
                 deleteImage(named: existing)
             }
         } catch {
