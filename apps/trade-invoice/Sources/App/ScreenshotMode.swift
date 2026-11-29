@@ -173,15 +173,18 @@ enum ScreenshotMode {
         }
         docs.append(signedEstimate)
 
-        let paid = Document(kind: .invoice, number: "INV-0004", clientID: clients[3].id, title: String(localized: "Unit 4B leak repair"),
+        var paid = Document(kind: .invoice, number: "INV-0004", clientID: clients[3].id, title: String(localized: "Unit 4B leak repair"),
                              issueDate: day(-12), dueDate: day(2),
                              items: [line("Toilet repair", "1", "ea", "180", "120000"), line("Labor", "1", "hr", "110", "60000", taxable: false)],
-                             taxes: [tax], status: .paid, currencyCode: currency, sentDate: day(-12), paidDate: day(-4))
+                             taxes: [tax], status: .sent, currencyCode: currency, sentDate: day(-12))
+        try? paid.addPayment(PaymentRecord(date: day(-4), amount: paid.totals.total, method: "Zelle"))
         docs.append(paid)
-        docs.append(Document(kind: .invoice, number: "INV-0003", clientID: clients[5].id, title: String(localized: "Toilet repair"),
+        var paidOlder = Document(kind: .invoice, number: "INV-0003", clientID: clients[5].id, title: String(localized: "Toilet repair"),
                              issueDate: day(-21), dueDate: day(-7),
                              items: [line("Toilet repair", "1", "ea", "180", "120000")],
-                             taxes: [tax], status: .paid, currencyCode: currency, sentDate: day(-21), paidDate: day(-15)))
+                             taxes: [tax], status: .sent, currencyCode: currency, sentDate: day(-21))
+        try? paidOlder.addPayment(PaymentRecord(date: day(-15), amount: paidOlder.totals.total, method: "Zelle"))
+        docs.append(paidOlder)
 
         let draftInvoice = Document(kind: .invoice, number: "INV-0007", clientID: clients[1].id, title: String(localized: "Water heater replacement"),
                                     issueDate: day(0), dueDate: day(14),

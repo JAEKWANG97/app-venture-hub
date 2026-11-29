@@ -9,11 +9,11 @@ struct PaywallView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
+                VStack(spacing: 16) {
                     Image(systemName: "doc.text.fill")
-                        .font(.system(size: 58))
+                        .font(.system(size: 52))
                         .foregroundStyle(.white)
-                        .frame(width: 110, height: 110)
+                        .frame(width: 96, height: 96)
                         .background(LinearGradient(colors: [Color.brand, Color.brand.opacity(0.75)], startPoint: .top, endPoint: .bottom),
                                     in: RoundedRectangle(cornerRadius: 26))
                         .padding(.top, 8)
@@ -56,7 +56,7 @@ struct PaywallView: View {
                         .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
                 .padding(.horizontal, 22)
-                .padding(.bottom, 24)
+                .padding(.bottom, 28)
             }
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 10) {

@@ -34,6 +34,7 @@ struct BackupView: View {
         }
         .navigationTitle("Backup")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .sheet(item: $share) { item in ActivityView(items: item.urls).ignoresSafeArea() }
         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.zip, .data], allowsMultipleSelection: false) { result in
             if case .success(let urls) = result, let url = urls.first {

@@ -36,6 +36,7 @@ struct PaymentMethodsView: View {
         }
         .navigationTitle("Payment Methods")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .onAppear {
             if !loaded { methods = library.profile.paymentMethods; loaded = true }
         }

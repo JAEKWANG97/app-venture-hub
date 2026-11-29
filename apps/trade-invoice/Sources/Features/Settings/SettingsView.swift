@@ -225,6 +225,7 @@ struct BusinessProfileView: View {
         }
         .navigationTitle("Business Profile")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .onAppear {
             if !loaded { profile = library.profile; loaded = true }
         }
