@@ -168,7 +168,7 @@ struct SignatureCanvas: View {
         let pts = points
         guard let first = pts.first else { return path }
         if pts.count < 3 {
-            path.addLines(between: pts)
+            path.addLines(pts)
             return path
         }
         path.move(to: first)

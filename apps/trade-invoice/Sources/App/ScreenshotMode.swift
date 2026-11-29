@@ -229,7 +229,23 @@ enum ScreenshotMode {
         return SignatureCanvas.render(strokes: strokes, size: size) ?? UIImage()
     }
 
-    /// A stylised    /// A stylised "under the sink" photo: tiled wall, copper and PVC pipes, a shut-off valve.
+    private static func demoLogo() -> UIImage {
+        let size = CGSize(width: 360, height: 360)
+        return UIGraphicsImageRenderer(size: size).image { ctx in
+            UIColor(red: 0.13, green: 0.17, blue: 0.24, alpha: 1).setFill()
+            UIBezierPath(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 80).fill()
+            UIColor(red: 0.93, green: 0.42, blue: 0.10, alpha: 1).setFill()
+            UIBezierPath(ovalIn: CGRect(x: 60, y: 60, width: 240, height: 240)).fill()
+            let config = UIImage.SymbolConfiguration(pointSize: 150, weight: .bold)
+            if let wrench = UIImage(systemName: "wrench.adjustable.fill", withConfiguration: config)?.withTintColor(.white, renderingMode: .alwaysOriginal) {
+                let s = wrench.size
+                wrench.draw(in: CGRect(x: (size.width - s.width) / 2, y: (size.height - s.height) / 2, width: s.width, height: s.height))
+            }
+            _ = ctx
+        }
+    }
+
+    /// A stylised "under the sink" photo: tiled wall, copper and PVC pipes, a shut-off valve.
     private static func demoJobPhoto(variant: Int) -> UIImage {
         let size = CGSize(width: 1200, height: 900)
         return UIGraphicsImageRenderer(size: size).image { ctx in
