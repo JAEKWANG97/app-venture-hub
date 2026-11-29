@@ -21,6 +21,10 @@ limits are enforced by `scripts/check_release_metadata.py` (runs in CI). **Nothi
 - Trade keywords (handyman / plumber / landscaping / cleaning invoice) rank apps with 0–13 ratings in the top 3, so title words matter most. "contractor estimate & invoice" and "estimate maker for contractors" are first-level autocomplete hints with mid-size incumbents.
 - Bundle id is brand-neutral (`com.jaekwang.tradeinvoice`) so the store name can change.
 
+## Differentiators (v1.1 of the MVP)
+- Photo markup is **free**. Voice entry is included on the free plan; items are saved on a document (the 5-document quota applies as usual). Both run fully on-device.
+- Keyword check notes: `/workspace/venture-hub-notes/invoice/keyword-check.md`. "voice", "dictate", "markup", "annotate", "photo" added to the US keyword field; title still carries Contractor + Invoice.
+
 ## Before submitting
 1. ASA keyword popularity check once the developer account is approved (kill criterion: fewer than 5 of 10 trade keywords at popularity ≥ 20 → rethink).
 2. Publish the privacy + support pages on GitHub Pages (`gh-pages` branch) at the URLs above.

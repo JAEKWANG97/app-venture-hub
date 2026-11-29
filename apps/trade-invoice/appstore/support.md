@@ -13,6 +13,12 @@ No. Converting is always free.
 **Where is my data stored? Can I use it on two iPhones?**
 Everything is stored only on your iPhone, with no account or server, so data does not sync between devices. Your data is included in your normal iPhone backup. Export CSV (Pro) for your records.
 
+**How do I mark up a job-site photo?**
+Open an estimate or invoice, add a photo, then tap it. You can draw arrows, circles and freehand lines, and add a text label, with undo. Save keeps the original and stores a marked-up copy. The marked-up photo and its caption are printed on the PDF. Markup is free.
+
+**How does Add by Voice work?**
+In the estimate or invoice editor, tap Add by Voice and speak something like “water heater install fourteen fifty, labor three hours at one ten.” Recognition runs on your iPhone (English or Korean) and never leaves the device. A review sheet appears so you can fix anything before the items are added. Voice entry is included on the free plan; the items are saved on a document like any other (the first 5 documents are free). If on-device speech isn't available, type the same sentence into the text field on that screen.
+
 **How do I send an invoice?**
 Open the document, tap Preview & Send PDF, then Send PDF and choose Mail, Messages, WhatsApp or another app. When the share finishes, a draft is marked as Sent.
 

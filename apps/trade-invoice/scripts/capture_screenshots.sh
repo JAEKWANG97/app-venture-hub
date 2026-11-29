@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 OUT="${1:-screenshots-out}"
 DERIVED="DerivedData/screens"
 BUNDLE_ID="com.jaekwang.tradeinvoice"
-SCENES=("documents:01-documents" "estimate:02-estimate" "presets:03-presets" "pdf:04-pdf" "paywall:05-paywall")
+SCENES=("documents:01-documents" "estimate:02-estimate" "voice:03-voice-review" "markup:04-markup" "pdf:05-pdf" "paywall:06-paywall")
 LANGS=("en:en_US" "ko:ko_KR")
 
 command -v xcodegen >/dev/null || brew install xcodegen
@@ -60,7 +60,7 @@ for lang in "${LANGS[@]}"; do
     xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>/dev/null || true
     xcrun simctl launch "$UDID" "$BUNDLE_ID" -screenshotScene "$name" \
       -AppleLanguages "($code)" -AppleLocale "$locale" >/dev/null
-    sleep 9
+    sleep 10
     xcrun simctl io "$UDID" screenshot --type=png "$OUT/$code/$file.png" >/dev/null
     echo "captured $OUT/$code/$file.png"
   done

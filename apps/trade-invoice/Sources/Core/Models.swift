@@ -117,8 +117,8 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
     public var notes: String
     public var status: DocumentStatus
     public var currencyCode: String
-    /// File names of job-site photos stored next to the library (not paths).
-    public var photoFileNames: [String]
+    /// Job-site photos (original + optional markup, caption). Files live next to the library.
+    public var photos: [JobPhoto]
     public var sourceEstimateID: UUID?
     public var convertedInvoiceID: UUID?
     public var sentDate: Date?
@@ -127,7 +127,7 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
     public init(id: UUID = UUID(), kind: DocumentKind, number: String, clientID: UUID? = nil, title: String = "",
                 issueDate: Date, dueDate: Date? = nil, items: [LineItem] = [], discount: Discount = .none,
                 taxes: [TaxLine] = [], notes: String = "", status: DocumentStatus = .draft, currencyCode: String,
-                photoFileNames: [String] = [], sourceEstimateID: UUID? = nil, convertedInvoiceID: UUID? = nil,
+                photos: [JobPhoto] = [], sourceEstimateID: UUID? = nil, convertedInvoiceID: UUID? = nil,
                 sentDate: Date? = nil, paidDate: Date? = nil) {
         self.id = id
         self.kind = kind
@@ -142,7 +142,7 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
         self.notes = notes
         self.status = status
         self.currencyCode = currencyCode
-        self.photoFileNames = photoFileNames
+        self.photos = photos
         self.sourceEstimateID = sourceEstimateID
         self.convertedInvoiceID = convertedInvoiceID
         self.sentDate = sentDate
@@ -173,6 +173,64 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
         case .accepted: if sentDate == nil { sentDate = date }
         case .overdue: break
         }
+    }
+
+    /// Every image file this document references (originals and markups).
+    public var allPhotoFileNames: [String] { photos.flatMap(\.fileNames) }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, kind, number, clientID, title, issueDate, dueDate, items, discount, taxes, notes, status, currencyCode
+        case photos, photoFileNames, sourceEstimateID, convertedInvoiceID, sentDate, paidDate
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        kind = try c.decode(DocumentKind.self, forKey: .kind)
+        number = try c.decode(String.self, forKey: .number)
+        clientID = try c.decodeIfPresent(UUID.self, forKey: .clientID)
+        title = try c.decodeIfPresent(String.self, forKey: .title) ?? ""
+        issueDate = try c.decode(Date.self, forKey: .issueDate)
+        dueDate = try c.decodeIfPresent(Date.self, forKey: .dueDate)
+        items = try c.decodeIfPresent([LineItem].self, forKey: .items) ?? []
+        discount = try c.decodeIfPresent(Discount.self, forKey: .discount) ?? .none
+        taxes = try c.decodeIfPresent([TaxLine].self, forKey: .taxes) ?? []
+        notes = try c.decodeIfPresent(String.self, forKey: .notes) ?? ""
+        status = try c.decodeIfPresent(DocumentStatus.self, forKey: .status) ?? .draft
+        currencyCode = try c.decode(String.self, forKey: .currencyCode)
+        if let list = try c.decodeIfPresent([JobPhoto].self, forKey: .photos) {
+            photos = list
+        } else if let names = try c.decodeIfPresent([String].self, forKey: .photoFileNames) {
+            photos = names.map { JobPhoto(originalFileName: $0) }
+        } else {
+            photos = []
+        }
+        sourceEstimateID = try c.decodeIfPresent(UUID.self, forKey: .sourceEstimateID)
+        convertedInvoiceID = try c.decodeIfPresent(UUID.self, forKey: .convertedInvoiceID)
+        sentDate = try c.decodeIfPresent(Date.self, forKey: .sentDate)
+        paidDate = try c.decodeIfPresent(Date.self, forKey: .paidDate)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(kind, forKey: .kind)
+        try c.encode(number, forKey: .number)
+        try c.encodeIfPresent(clientID, forKey: .clientID)
+        try c.encode(title, forKey: .title)
+        try c.encode(issueDate, forKey: .issueDate)
+        try c.encodeIfPresent(dueDate, forKey: .dueDate)
+        try c.encode(items, forKey: .items)
+        try c.encode(discount, forKey: .discount)
+        try c.encode(taxes, forKey: .taxes)
+        try c.encode(notes, forKey: .notes)
+        try c.encode(status, forKey: .status)
+        try c.encode(currencyCode, forKey: .currencyCode)
+        try c.encode(photos, forKey: .photos)
+        try c.encodeIfPresent(sourceEstimateID, forKey: .sourceEstimateID)
+        try c.encodeIfPresent(convertedInvoiceID, forKey: .convertedInvoiceID)
+        try c.encodeIfPresent(sentDate, forKey: .sentDate)
+        try c.encodeIfPresent(paidDate, forKey: .paidDate)
     }
 }
 

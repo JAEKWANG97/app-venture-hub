@@ -32,9 +32,15 @@ xcodegen generate && open TradeInvoice.xcodeproj
 scripts/capture_screenshots.sh out       # 6.9" simulator screenshots, en + ko
 ```
 
+## Differentiators
+- **Photo markup (free):** arrows, circles, freehand and text labels, with undo. Original is kept; the marked-up image and caption print on the PDF.
+- **Voice line items (free plan, on a document as usual):** on-device `SFSpeechRecognizer` (`requiresOnDeviceRecognition = true`; en-US / ko-KR). The parser lives in `InvoiceCore` and is covered by XCTests. A review sheet is shown before items are added.
+
 ## Known limits (v1.0)
 - No card payments or payment links; invoices print the user's own payment instructions.
 - No sync / multi-device; data lives on one iPhone (included in device backups). CSV export is Pro.
 - Tax presets are editable starting points (not tax advice); no per-line tax rates, no withholding / reverse-charge.
 - No recurring invoices, partial payments/deposits, or e-signature capture (estimates print a signature line).
 - No Korean e-tax invoice (전자세금계산서).
+- Voice entry requires Apple's on-device speech pack for English or Korean; it will not fall back to a server. Noisy sites and heavy accents need a pass on the review sheet. The parser handles common trade phrasing and Korean amounts such as "백오십만 원", not every dialect or currency format.
+- Photo markup is 2D annotation (arrows, circles, freehand, text), not measured dimensions or CAD.

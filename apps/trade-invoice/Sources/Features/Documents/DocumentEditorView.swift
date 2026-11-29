@@ -20,6 +20,9 @@ struct DocumentEditorView: View {
     @State private var confirmDelete = false
     @State private var photoSelection: [PhotosPickerItem] = []
     @State private var didApplyScreenshot = false
+    @State private var showVoice = false
+    @State private var screenshotVoiceItems: [ParsedLineItem]?
+    @State private var editingPhoto: JobPhoto?
 
     var body: some View {
         Group {
@@ -34,6 +37,7 @@ struct DocumentEditorView: View {
             applyScreenshotScene()
         }
         .onChange(of: doc) { _, new in if let new { library.update(new) } }
+        .toolbar(.hidden, for: .tabBar)
     }
 
     @ViewBuilder
@@ -78,6 +82,7 @@ struct DocumentEditorView: View {
                 .onDelete { doc.wrappedValue.items.remove(atOffsets: $0) }
                 .onMove { doc.wrappedValue.items.move(fromOffsets: $0, toOffset: $1) }
                 Button { editingItem = LineItem(title: "", quantity: 1) } label: { Label("Add Item", systemImage: "plus") }
+                Button { showVoice = true } label: { Label("Add by Voice", systemImage: "mic.fill") }
                 Button { showPresets = true } label: { Label("Add from \(Labels.trade(library.profile.trade)) Presets", systemImage: library.profile.trade.symbolName) }
             } header: {
                 Text("Items")
@@ -106,7 +111,7 @@ struct DocumentEditorView: View {
             }
 
             Section {
-                PhotoStrip(fileNames: doc.photoFileNames)
+                PhotoStrip(photos: doc.photos, onEdit: { editingPhoto = $0 })
                 HStack {
                     PhotosPicker(selection: $photoSelection, maxSelectionCount: 6, matching: .images) {
                         Label("Add Photos", systemImage: "photo.on.rectangle")
@@ -120,7 +125,7 @@ struct DocumentEditorView: View {
             } header: {
                 Text("Job-site photos")
             } footer: {
-                Text("Photos are added to the PDF after the totals.")
+                Text("Tap a photo to draw arrows, circles or labels. Marked-up photos are printed on the PDF with their captions. The original is kept.")
             }
 
             Section("Notes") {
@@ -190,7 +195,7 @@ struct DocumentEditorView: View {
         }
         .fullScreenCover(isPresented: $showCamera) {
             CameraPicker { image in
-                if let name = library.saveImage(image) { doc.wrappedValue.photoFileNames.append(name) }
+                if let name = library.saveImage(image) { doc.wrappedValue.photos.append(JobPhoto(originalFileName: name)) }
             }
             .ignoresSafeArea()
         }
@@ -200,10 +205,34 @@ struct DocumentEditorView: View {
                 for item in items {
                     if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data),
                        let name = library.saveImage(image) {
-                        doc.wrappedValue.photoFileNames.append(name)
+                        doc.wrappedValue.photos.append(JobPhoto(originalFileName: name))
                     }
                 }
                 photoSelection = []
+            }
+        }
+        .sheet(isPresented: $showVoice) {
+            VoiceEntryView(currencyCode: d.currencyCode) { lines in
+                doc.wrappedValue.items.append(contentsOf: lines)
+            }
+        }
+        .sheet(item: Binding(
+            get: { screenshotVoiceItems.map { VoiceReviewSeed(items: $0) } },
+            set: { screenshotVoiceItems = $0?.items }
+        )) { seed in
+            VoiceReviewSheet(items: seed.items, transcript: seed.transcript, currencyCode: d.currencyCode) { lines in
+                doc.wrappedValue.items.append(contentsOf: lines)
+            }
+        }
+        .fullScreenCover(item: $editingPhoto) { photo in
+            if let original = library.image(named: photo.originalFileName) {
+                PhotoMarkupView(original: original, photo: photo) { updated in
+                    if let i = doc.wrappedValue.photos.firstIndex(where: { $0.id == updated.id }) {
+                        doc.wrappedValue.photos[i] = updated
+                    }
+                }
+            } else {
+                Text("This photo could not be opened.").padding()
             }
         }
         .confirmationDialog("Delete this document?", isPresented: $confirmDelete, titleVisibility: .visible) {
@@ -236,6 +265,11 @@ struct DocumentEditorView: View {
         switch scene {
         case .presets: showPresets = true
         case .pdf: showPreview = true
+        case .voice:
+            let phrase = String(localized: "water heater install fourteen fifty, labor three hours at one ten")
+            screenshotVoiceItems = VoiceLineParser.parse(phrase, currencyCode: doc?.currencyCode ?? "USD")
+        case .markup:
+            if let photo = doc?.photos.first { editingPhoto = photo }
         default: break
         }
     }
@@ -339,29 +373,52 @@ struct DiscountEditor: View {
 
 struct PhotoStrip: View {
     @Environment(LibraryStore.self) private var library
-    @Binding var fileNames: [String]
+    @Binding var photos: [JobPhoto]
+    var onEdit: (JobPhoto) -> Void
 
     var body: some View {
-        if fileNames.isEmpty {
+        if photos.isEmpty {
             Text("No photos yet").foregroundStyle(.secondary)
         } else {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
-                    ForEach(fileNames, id: \.self) { name in
-                        ZStack(alignment: .topTrailing) {
-                            if let image = library.image(named: name) {
-                                Image(uiImage: image).resizable().scaledToFill()
-                                    .frame(width: 96, height: 96).clipShape(RoundedRectangle(cornerRadius: 10))
-                            } else {
-                                RoundedRectangle(cornerRadius: 10).fill(.quaternary).frame(width: 96, height: 96)
+                    ForEach(photos) { photo in
+                        VStack(spacing: 4) {
+                            ZStack(alignment: .topTrailing) {
+                                Button { onEdit(photo) } label: {
+                                    if let image = library.image(named: photo.displayFileName) {
+                                        Image(uiImage: image).resizable().scaledToFill()
+                                            .frame(width: 96, height: 96).clipShape(RoundedRectangle(cornerRadius: 10))
+                                    } else {
+                                        RoundedRectangle(cornerRadius: 10).fill(.quaternary).frame(width: 96, height: 96)
+                                    }
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(Text("Markup Photo"))
+                                if photo.markedUpFileName != nil {
+                                    Image(systemName: "pencil.tip")
+                                        .font(.caption2.weight(.bold))
+                                        .padding(5)
+                                        .background(.orange, in: Circle())
+                                        .foregroundStyle(.white)
+                                        .padding(6)
+                                        .allowsHitTesting(false)
+                                }
+                                Button {
+                                    if let i = photos.firstIndex(where: { $0.id == photo.id }) {
+                                        photos.remove(at: i)
+                                    }
+                                } label: {
+                                    Image(systemName: "xmark.circle.fill").symbolRenderingMode(.palette)
+                                        .foregroundStyle(.white, .black.opacity(0.6)).font(.title3)
+                                }
+                                .buttonStyle(.borderless)
+                                .padding(4)
+                                .accessibilityLabel(Text("Remove photo"))
                             }
-                            Button { fileNames.removeAll { $0 == name } } label: {
-                                Image(systemName: "xmark.circle.fill").symbolRenderingMode(.palette)
-                                    .foregroundStyle(.white, .black.opacity(0.6)).font(.title3)
+                            if !photo.caption.isEmpty {
+                                Text(photo.caption).font(.caption2).lineLimit(2).frame(width: 96)
                             }
-                            .buttonStyle(.borderless)
-                            .padding(4)
-                            .accessibilityLabel(Text("Remove photo"))
                         }
                     }
                 }
@@ -369,4 +426,11 @@ struct PhotoStrip: View {
             }
         }
     }
+}
+
+/// Wraps canned voice-parser results for the screenshot review sheet.
+struct VoiceReviewSeed: Identifiable {
+    let id = UUID()
+    var items: [ParsedLineItem]
+    var transcript: String = String(localized: "water heater install fourteen fifty, labor three hours at one ten")
 }

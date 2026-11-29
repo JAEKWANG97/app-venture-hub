@@ -80,7 +80,7 @@ final class LibraryTests: XCTestCase {
                      LineItem(title: "Labor", quantity: 2, unit: "hr", unitPrice: 110, taxable: false)]
         est.discount = .percent(5)
         est.taxes = [TaxLine(name: "Sales Tax", ratePercent: 8)]
-        est.photoFileNames = ["a.jpg"]
+        est.photos = [JobPhoto(originalFileName: "a.jpg")]
         lib.update(est)
         let later = day0.addingTimeInterval(3 * 86_400)
         let inv = try lib.convertToInvoice(estimateID: est.id, on: later, calendar: cal)
@@ -91,7 +91,7 @@ final class LibraryTests: XCTestCase {
         XCTAssertEqual(inv.items.map(\.title), est.items.map(\.title))
         XCTAssertNotEqual(inv.items[0].id, est.items[0].id)
         XCTAssertEqual(inv.totals.total, est.totals.total)
-        XCTAssertEqual(inv.photoFileNames, ["a.jpg"])
+        XCTAssertEqual(inv.photos.map(\.originalFileName), ["a.jpg"])
         XCTAssertEqual(inv.status, .draft)
         XCTAssertEqual(inv.sourceEstimateID, est.id)
         XCTAssertEqual(cal.dateComponents([.day], from: cal.startOfDay(for: later), to: inv.dueDate!).day, 14)
@@ -126,11 +126,11 @@ final class LibraryTests: XCTestCase {
     func testDeleteReturnsOnlyUnsharedPhotos() throws {
         var lib = Library()
         var est = try lib.create(.estimate, on: day0, isPro: true, calendar: cal)
-        est.photoFileNames = ["shared.jpg", "own.jpg"]
+        est.photos = [JobPhoto(originalFileName: "shared.jpg"), JobPhoto(originalFileName: "own.jpg")]
         lib.update(est)
         let inv = try lib.convertToInvoice(estimateID: est.id, on: day0, calendar: cal)
         var invEdited = inv
-        invEdited.photoFileNames = ["shared.jpg"]
+        invEdited.photos = [JobPhoto(originalFileName: "shared.jpg")]
         lib.update(invEdited)
         XCTAssertEqual(lib.deleteDocument(est.id), ["own.jpg"])
         XCTAssertNil(lib.document(inv.id)?.sourceEstimateID)

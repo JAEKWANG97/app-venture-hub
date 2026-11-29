@@ -84,7 +84,10 @@ public struct Library: Codable, Equatable, Sendable {
                                discount: estimate.discount,
                                taxes: estimate.taxes.map { TaxLine(name: $0.name, ratePercent: $0.ratePercent, compound: $0.compound) },
                                notes: estimate.notes, status: .draft, currencyCode: estimate.currencyCode,
-                               photoFileNames: estimate.photoFileNames, sourceEstimateID: estimate.id)
+                               photos: estimate.photos.map {
+                                   JobPhoto(originalFileName: $0.originalFileName, markedUpFileName: $0.markedUpFileName,
+                                            caption: $0.caption, marks: $0.marks)
+                               }, sourceEstimateID: estimate.id)
         documents[i].convertedInvoiceID = invoice.id
         documents[i].setStatus(.accepted, on: date)
         documents.insert(invoice, at: 0)
@@ -104,8 +107,8 @@ public struct Library: Codable, Equatable, Sendable {
             if documents[i].convertedInvoiceID == id { documents[i].convertedInvoiceID = nil }
             if documents[i].sourceEstimateID == id { documents[i].sourceEstimateID = nil }
         }
-        let stillUsed = Set(documents.flatMap(\.photoFileNames))
-        return doc.photoFileNames.filter { !stillUsed.contains($0) }
+        let stillUsed = Set(documents.flatMap(\.allPhotoFileNames))
+        return doc.allPhotoFileNames.filter { !stillUsed.contains($0) }
     }
 
     // MARK: Summary

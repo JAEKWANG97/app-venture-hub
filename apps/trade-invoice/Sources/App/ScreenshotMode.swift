@@ -11,7 +11,9 @@ enum ScreenshotScene: String {
     case documents   // list with unpaid / overdue summary
     case estimate    // estimate editor with items, tax, photos
     case presets     // trade preset picker
-    case pdf         // PDF preview of an invoice
+    case voice       // voice line-item review sheet
+    case markup      // photo markup editor
+    case pdf         // PDF preview of an invoice (marked-up photo + caption)
     case paywall
 }
 
@@ -71,8 +73,20 @@ enum ScreenshotMode {
             Client(name: String(localized: "Chen Residence"), address: String(localized: "5 Shoal Creek Blvd, Austin, TX")),
         ]
 
-        let photoA = store.saveImage(demoJobPhoto(variant: 0))
-        let photoB = store.saveImage(demoJobPhoto(variant: 1))
+        let originalA = demoJobPhoto(variant: 0)
+        let originalB = demoJobPhoto(variant: 1)
+        let marksA = demoMarks(korean: ko)
+        let markedA = PhotoMarkupRenderer.composite(original: originalA, marks: marksA)
+        let photoA = store.saveImage(originalA)
+        let photoAMark = store.saveImage(markedA, maxSide: 2000)
+        let photoB = store.saveImage(originalB)
+        let captionA = String(localized: "Replace shut-off valve")
+        let jobPhotoA = photoA.map {
+            JobPhoto(originalFileName: $0, markedUpFileName: photoAMark, caption: captionA, marks: marksA)
+        }
+        let jobPhotoB = photoB.map { JobPhoto(originalFileName: $0, caption: String(localized: "New 50 gal water heater")) }
+        let jobPhotosBoth = [jobPhotoA, jobPhotoB].compactMap { $0 }
+        let jobPhotosInvoice = [jobPhotoA].compactMap { $0 }
 
         func line(_ title: String, _ q: String, _ unit: String, _ usd: String, _ krw: String, taxable: Bool = true, detail: String = "") -> LineItem {
             LineItem(title: Labels.preset(title), detail: detail, quantity: Decimal(string: q)!, unit: Labels.preset(unit), unitPrice: price(usd, krw), taxable: taxable)
@@ -86,7 +100,7 @@ enum ScreenshotMode {
                                         line("Parts & materials", "1", "lot", "185", "150000"),
                                         line("Yard waste haul-away", "1", "load", "120", "80000")],
                                 discount: .percent(5), taxes: [tax], notes: profile.defaultNotes, status: .draft, currencyCode: currency,
-                                photoFileNames: [photoA, photoB].compactMap { $0 })
+                                photos: jobPhotosBoth)
         let invoice = Document(kind: .invoice, number: "INV-0006", clientID: clients[0].id, title: String(localized: "Kitchen faucet replacement"),
                                issueDate: day(-5), dueDate: day(9),
                                items: [line("Service call / trip charge", "1", "ea", "89", "50000", taxable: false),
@@ -94,7 +108,7 @@ enum ScreenshotMode {
                                        line("Labor", "1.5", "hr", "110", "60000", taxable: false),
                                        line("Parts & materials", "1", "lot", "64.50", "35000")],
                                taxes: [tax], notes: profile.defaultNotes, status: .sent, currencyCode: currency,
-                               photoFileNames: [photoA].compactMap { $0 }, sentDate: day(-5))
+                               photos: jobPhotosInvoice, sentDate: day(-5))
         docs.append(estimate)
         docs.append(invoice)
         docs.append(Document(kind: .invoice, number: "INV-0005", clientID: clients[2].id, title: String(localized: "Grease trap & drain cleaning"),
@@ -122,6 +136,22 @@ enum ScreenshotMode {
     }
 
     // MARK: - Generated artwork (no bundled photos needed)
+
+    private static func demoMarks(korean: Bool) -> [PhotoMark] {
+        let label = korean ? "스톱밸브 교체" : "Replace shut-off"
+        return [
+            PhotoMark(kind: .arrow,
+                      points: [PhotoPoint(0.14, 0.22), PhotoPoint(0.26, 0.38)],
+                      lineWidth: 0.012),
+            PhotoMark(kind: .circle,
+                      points: [PhotoPoint(0.275, 0.40), PhotoPoint(0.36, 0.40)],
+                      lineWidth: 0.010),
+            PhotoMark(kind: .text,
+                      points: [PhotoPoint(0.38, 0.20)],
+                      lineWidth: 0.010,
+                      text: label),
+        ]
+    }
 
     private static func demoLogo() -> UIImage {
         let size = CGSize(width: 360, height: 360)

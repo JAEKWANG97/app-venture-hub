@@ -34,6 +34,40 @@
           }
         }
       }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuoteRight uses the microphone so you can add line items by voice. Speech is recognized on this iPhone and is never uploaded."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuoteRight는 음성으로 항목을 추가할 수 있도록 마이크를 사용합니다. 음성은 이 iPhone에서만 인식되며 업로드되지 않습니다."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuoteRight turns what you say into estimate line items on this iPhone. Speech is recognized on the device and never leaves it."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuoteRight는 말한 내용을 이 iPhone에서 견적 항목으로 바꿉니다. 음성은 기기에서만 인식되며 밖으로 나가지 않습니다."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

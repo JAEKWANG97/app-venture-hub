@@ -58,6 +58,8 @@ targets:
         embed: true
       - sdk: StoreKit.framework
       - sdk: PDFKit.framework
+      - sdk: Speech.framework
+      - sdk: AVFoundation.framework
     info:
       path: Sources/App/Info.plist
       properties:
@@ -76,6 +78,8 @@ targets:
         UIRequiredDeviceCapabilities:
           - arm64
         NSCameraUsageDescription: "QuoteRight uses the camera to take job-site photos that you attach to estimates and invoices. Photos stay on your iPhone."
+        NSMicrophoneUsageDescription: "QuoteRight uses the microphone so you can add line items by voice. Speech is recognized on this iPhone and is never uploaded."
+        NSSpeechRecognitionUsageDescription: "QuoteRight turns what you say into estimate line items on this iPhone. Speech is recognized on the device and never leaves it."
     settings:
       base:
         PRODUCT_NAME: TradeInvoice

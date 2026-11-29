@@ -33,6 +33,8 @@ struct PaywallView: View {
                     .padding(20)
                     .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18))
 
+                    Text("Photo markup and voice entry are included, even before you buy Pro.")
+                        .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     Text("Compare: invoice apps often charge $7–22 a month. Pro is a single payment.")
                         .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }

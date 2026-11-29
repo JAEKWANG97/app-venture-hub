@@ -138,7 +138,7 @@ struct DocumentListView: View {
         switch scene {
         case .documents: break
         case .paywall: showPaywall = true
-        case .estimate, .presets:
+        case .estimate, .presets, .voice, .markup:
             if let id = ScreenshotMode.featuredEstimateID { path = [id] }
         case .pdf:
             if let id = ScreenshotMode.featuredInvoiceID { path = [id] }

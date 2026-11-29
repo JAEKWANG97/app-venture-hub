@@ -66,9 +66,13 @@ struct PDFPreviewView: View {
     private func build() {
         guard let doc = library.document(documentID) else { return }
         let client = library.client(doc.clientID)
+        let photos = doc.photos.compactMap { photo -> PDFPhoto? in
+            guard let image = library.image(named: photo.displayFileName) else { return nil }
+            return PDFPhoto(image: image, caption: photo.caption)
+        }
         let renderer = InvoicePDFRenderer(document: doc, profile: library.profile, client: client,
                                           logo: library.image(named: library.profile.logoFileName),
-                                          photos: doc.photoFileNames.compactMap { library.image(named: $0) })
+                                          photos: photos)
         let pdf = renderer.render()
         let url = LibraryStore.exportURL(fileName: DocumentFileName.make(number: doc.number, clientName: client?.name))
         try? pdf.write(to: url, options: .atomic)

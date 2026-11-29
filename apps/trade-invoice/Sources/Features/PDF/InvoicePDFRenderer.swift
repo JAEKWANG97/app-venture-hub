@@ -1,6 +1,11 @@
 import UIKit
 import InvoiceCore
 
+struct PDFPhoto {
+    let image: UIImage
+    let caption: String
+}
+
 /// Draws an estimate / invoice as a clean, printable PDF (US Letter in the US/CA, A4 elsewhere).
 /// Line items paginate; totals, notes and payment instructions follow the last row; job-site
 /// photos get their own pages at the end. Everything is rendered on-device.
@@ -9,10 +14,10 @@ struct InvoicePDFRenderer {
     let profile: BusinessProfile
     let client: Client?
     let logo: UIImage?
-    let photos: [UIImage]
+    let photos: [PDFPhoto]
     let paper: PaperSize
 
-    init(document: Document, profile: BusinessProfile, client: Client?, logo: UIImage?, photos: [UIImage],
+    init(document: Document, profile: BusinessProfile, client: Client?, logo: UIImage?, photos: [PDFPhoto],
          paper: PaperSize = PaperSize.forRegion(Locale.current.region?.identifier)) {
         self.document = document
         self.profile = profile
@@ -133,7 +138,7 @@ struct InvoicePDFRenderer {
         let otherSpace = Double(pageSize.height - margin * 2 - footerHeight - tableHeaderHeight)
         let pagination = PDFPagination.pages(rowHeights: rows, firstPageSpace: max(firstSpace, 100),
                                              otherPageSpace: max(otherSpace, 100), totalsHeight: Double(totalsBlockHeight))
-        let photoPages = photos.isEmpty ? 0 : (photos.count + 3) / 4
+        let photoPages = photos.isEmpty ? 0 : (photos.count + 1) / 2
         let pageCount = pagination.pages.count + (pagination.totalsOnNewPage ? 1 : 0) + photoPages
 
         return renderer.pdfData { ctx in
@@ -157,10 +162,10 @@ struct InvoicePDFRenderer {
                 drawFooter(page: pageNumber, of: pageCount)
             }
             if !photos.isEmpty {
-                for chunkStart in stride(from: 0, to: photos.count, by: 4) {
+                for chunkStart in stride(from: 0, to: photos.count, by: 2) {
                     ctx.beginPage()
                     pageNumber += 1
-                    drawPhotos(Array(photos[chunkStart..<min(chunkStart + 4, photos.count)]), first: chunkStart == 0)
+                    drawPhotos(Array(photos[chunkStart..<min(chunkStart + 2, photos.count)]), first: chunkStart == 0)
                     drawFooter(page: pageNumber, of: pageCount)
                 }
             }
@@ -325,23 +330,29 @@ struct InvoicePDFRenderer {
 
     // MARK: - Photos & footer
 
-    private func drawPhotos(_ chunk: [UIImage], first: Bool) {
+    private func drawPhotos(_ chunk: [PDFPhoto], first: Bool) {
         var y = margin
         if first {
             y += draw(String(localized: "JOB-SITE PHOTOS"), attrs(font(10, .bold), muted), x: margin, y: y, width: contentWidth) + 10
         }
-        let gap: CGFloat = 14
-        let cellW = (contentWidth - gap) / 2
+        let gap: CGFloat = 16
+        let captionH: CGFloat = 28
         let available = pageSize.height - y - margin - footerHeight
-        let cellH = (available - gap) / 2
-        for (i, image) in chunk.enumerated() {
-            let col = CGFloat(i % 2), row = CGFloat(i / 2)
-            let cell = CGRect(x: margin + col * (cellW + gap), y: y + row * (cellH + gap), width: cellW, height: cellH)
-            let s = image.size
+        let cellH = chunk.count <= 1 ? available : (available - gap) / 2
+        for (i, photo) in chunk.enumerated() {
+            let cell = CGRect(x: margin, y: y + CGFloat(i) * (cellH + gap), width: contentWidth, height: cellH)
+            let s = photo.image.size
             guard s.width > 0, s.height > 0 else { continue }
-            let scale = min(cell.width / s.width, cell.height / s.height)
+            let captionSpace: CGFloat = photo.caption.isEmpty ? 0 : captionH
+            let box = CGRect(x: cell.minX, y: cell.minY, width: cell.width, height: cell.height - captionSpace)
+            let scale = min(box.width / s.width, box.height / s.height)
             let drawn = CGSize(width: s.width * scale, height: s.height * scale)
-            image.draw(in: CGRect(x: cell.midX - drawn.width / 2, y: cell.minY, width: drawn.width, height: drawn.height))
+            let imageRect = CGRect(x: box.midX - drawn.width / 2, y: box.minY, width: drawn.width, height: drawn.height)
+            photo.image.draw(in: imageRect)
+            if !photo.caption.isEmpty {
+                draw(photo.caption, attrs(font(10, .medium), ink, align: .center),
+                     x: margin, y: imageRect.maxY + 6, width: contentWidth)
+            }
         }
     }
 
