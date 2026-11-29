@@ -58,22 +58,25 @@ struct PaywallView: View {
                         .padding(14)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18))
-
-                        VStack(spacing: 6) {
-                            Text("No account or server. Your client list stays on your iPhone.")
-                            Text("Compare: invoice apps often charge $7–22 a month. Pro is a single payment.")
-                        }
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.horizontal, 22)
                     .padding(.top, 4)
-                    .padding(.bottom, 16)
+                    .padding(.bottom, 12)
                     .frame(maxWidth: .infinity)
                 }
                 .scrollIndicators(.hidden)
+
+                VStack(spacing: 6) {
+                    Text("No account or server. Your client list stays on your iPhone.")
+                    Text("Compare: invoice apps often charge $7–22 a month. Pro is a single payment.")
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 22)
+                .padding(.top, 8)
+                .padding(.bottom, 4)
 
                 buyBar
             }

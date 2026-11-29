@@ -144,12 +144,13 @@ struct PhotoMarkupView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 canvas
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity)
                 TextField("Caption (printed on the PDF)", text: $caption)
                     .textFieldStyle(.roundedBorder)
                     .padding(.horizontal, 16)
                     .padding(.top, 8)
                 toolbar
+                Spacer(minLength: 0)
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Markup Photo")
@@ -194,7 +195,7 @@ struct PhotoMarkupView: View {
             }
         }
         .aspectRatio(max(original.size.width, 1) / max(original.size.height, 1), contentMode: .fit)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(maxWidth: .infinity)
         .accessibilityLabel(Text("Markup canvas"))
     }
 
