@@ -365,7 +365,12 @@ struct LineItemRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title.isEmpty ? String(localized: "Untitled item") : item.title).lineLimit(2)
                 HStack(spacing: 4) {
-                    Text(verbatim: "\(Fmt.number(item.quantity)) \(item.unit) × \(Fmt.money(item.unitPrice, currency))")
+                    Text(verbatim: {
+                        let unit = Labels.unit(item.unit)
+                        return unit.isEmpty
+                            ? "\(Fmt.number(item.quantity)) × \(Fmt.money(item.unitPrice, currency))"
+                            : "\(Fmt.number(item.quantity)) \(unit) × \(Fmt.money(item.unitPrice, currency))"
+                    }())
                     if !item.taxable { Text("· no tax") }
                 }
                 .font(.caption).foregroundStyle(.secondary)

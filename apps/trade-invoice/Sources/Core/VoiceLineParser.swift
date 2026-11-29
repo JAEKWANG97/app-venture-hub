@@ -566,7 +566,7 @@ public enum VoiceLineParser {
         return unitMap[s]
     }
 
-    private static func canonicalUnit(_ u: String) -> String { u }
+    private static func canonicalUnit(_ u: String) -> String { UnitCode.canonical(u) }
 
     private static let untaxed: [String] = [
         "labor", "labour", "service call", "trip charge", "service call / trip charge",

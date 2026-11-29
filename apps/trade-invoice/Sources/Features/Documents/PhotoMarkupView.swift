@@ -7,10 +7,9 @@ import InvoiceCore
 enum PhotoMarkupRenderer {
     /// Aspect-fit rectangle of `image` inside `bounds`.
     static func fittedRect(image: CGSize, in bounds: CGSize) -> CGRect {
-        guard image.width > 0, image.height > 0, bounds.width > 0, bounds.height > 0 else { return .zero }
-        let scale = min(bounds.width / image.width, bounds.height / image.height)
-        let size = CGSize(width: image.width * scale, height: image.height * scale)
-        return CGRect(x: (bounds.width - size.width) / 2, y: (bounds.height - size.height) / 2, width: size.width, height: size.height)
+        let r = ImageFit.aspectFit(contentWidth: image.width, contentHeight: image.height,
+                                   boundsWidth: bounds.width, boundsHeight: bounds.height)
+        return CGRect(x: r.x, y: r.y, width: r.width, height: r.height)
     }
 
     static func composite(original: UIImage, marks: [PhotoMark]) -> UIImage {
@@ -146,7 +145,6 @@ struct PhotoMarkupView: View {
             VStack(spacing: 0) {
                 canvas
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.black)
                 TextField("Caption (printed on the PDF)", text: $caption)
                     .textFieldStyle(.roundedBorder)
                     .padding(.horizontal, 16)
@@ -172,10 +170,12 @@ struct PhotoMarkupView: View {
         GeometryReader { geo in
             let fit = PhotoMarkupRenderer.fittedRect(image: original.size, in: geo.size)
             ZStack {
+                Color(.systemGroupedBackground)
                 Image(uiImage: original)
                     .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: geo.size.width, height: geo.size.height)
+                    .interpolation(.high)
+                    .frame(width: fit.width, height: fit.height)
+                    .position(x: fit.midX, y: fit.midY)
                 Canvas { ctx, _ in
                     let tmp = UIGraphicsImageRenderer(size: original.size).image { c in
                         PhotoMarkupRenderer.draw(marks + [draft].compactMap { $0 }, in: original.size, context: c.cgContext)
@@ -193,6 +193,8 @@ struct PhotoMarkupView: View {
                 showTextPrompt = true
             }
         }
+        .aspectRatio(max(original.size.width, 1) / max(original.size.height, 1), contentMode: .fit)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityLabel(Text("Markup canvas"))
     }
 

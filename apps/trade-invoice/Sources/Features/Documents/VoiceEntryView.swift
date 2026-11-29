@@ -307,10 +307,9 @@ struct VoiceReviewSheet: View {
                 TextField("Item", text: $items[i].title)
             }
             HStack {
-                DecimalField("Qty", value: $items[i].quantity)
-                TextField("Unit", text: $items[i].unit).frame(width: 64)
+                DecimalField("Qty", value: $items[i].quantity).frame(width: 56)
+                TextField("Unit", text: Labels.unitBinding($items[i].unit)).frame(width: 64)
                 DecimalField("Price", value: $items[i].unitPrice)
-                Text(Fmt.money(items[i].unitPrice, currencyCode)).foregroundStyle(.secondary).frame(minWidth: 70, alignment: .trailing)
             }
             .font(.subheadline)
             Toggle("Taxable", isOn: $items[i].taxable).font(.subheadline)

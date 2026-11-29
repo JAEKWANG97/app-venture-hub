@@ -27,7 +27,7 @@ struct LineItemEditor: View {
                     }
                     HStack {
                         Text("Unit")
-                        TextField("hr, ea, sq ft", text: $item.unit).multilineTextAlignment(.trailing)
+                        TextField("hr, ea, sq ft", text: Labels.unitBinding($item.unit)).multilineTextAlignment(.trailing)
                     }
                     HStack {
                         Text("Unit price")
@@ -165,7 +165,7 @@ struct PresetPickerView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Add \(picked.count)") {
                         let lines = TradePresets.items(for: trade).filter { picked.contains($0.title) }.map {
-                            $0.makeLine(currencyCode: currencyCode, localizedTitle: Labels.preset($0.title), localizedUnit: Labels.preset($0.unit))
+                            $0.makeLine(currencyCode: currencyCode, localizedTitle: Labels.preset($0.title))
                         }
                         onAdd(lines)
                         dismiss()
@@ -184,7 +184,7 @@ struct PresetPickerView: View {
     }
 
     private func subtitle(_ preset: PresetItem) -> String {
-        let unit = Labels.preset(preset.unit)
+        let unit = Labels.unit(preset.unit)
         return preset.taxable ? String(localized: "per \(unit)") : String(localized: "per \(unit) · no tax")
     }
 }

@@ -329,7 +329,7 @@ struct InvoicePDFRenderer {
         let th = draw(item.title.isEmpty ? " " : item.title, itemTitleAttrs, x: margin + 8, y: top, width: descWidth - 8)
         if !item.detail.isEmpty { draw(item.detail, itemDetailAttrs, x: margin + 8, y: top + th + 2, width: descWidth - 8) }
         var qty = NumberText.string(item.quantity)
-        if !item.unit.isEmpty { qty += " " + item.unit }
+        if !item.unit.isEmpty { qty += " " + Labels.unit(item.unit) }
         draw(qty, cellAttrs, x: margin + descWidth, y: top, width: qtyWidth)
         draw(money(item.unitPrice), cellAttrs, x: margin + descWidth + qtyWidth, y: top, width: priceWidth)
         draw(money(document.totals.lineTotal(item)), attrs(font(10.5, .medium), ink, align: .right),

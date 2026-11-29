@@ -57,6 +57,24 @@ enum Labels {
         return String(localized: String.LocalizationValue(english))
     }
 
+    /// Localized label for a stored unit code (`ea` → 개, `hr` → 시간). Custom units pass through.
+    static func unit(_ code: String) -> String {
+        let trimmed = code.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return trimmed }
+        let canon = UnitCode.canonical(trimmed)
+        return String(localized: String.LocalizationValue(canon))
+    }
+
+    /// Edit a stored unit code through its localized label; writes a canonical code back.
+    static func unitBinding(_ unit: Binding<String>) -> Binding<String> {
+        Binding(
+            get: { Labels.unit(unit.wrappedValue) },
+            set: { newValue in
+                unit.wrappedValue = UnitCode.canonical(newValue, preserving: unit.wrappedValue)
+            }
+        )
+    }
+
     static func dueLabel(_ kind: DocumentKind) -> String {
         kind == .invoice ? String(localized: "Due") : String(localized: "Valid until")
     }

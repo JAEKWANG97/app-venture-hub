@@ -75,7 +75,7 @@ enum ScreenshotMode {
 
     @MainActor
     static func seed(_ store: LibraryStore) {
-        guard scene != nil else { return }
+        guard let scene else { return }
         store.removeAllFiles()
         let ko = isKorean
         let currency = ko ? "KRW" : "USD"
@@ -126,7 +126,7 @@ enum ScreenshotMode {
         }
         let jobPhotoB = photoB.map { JobPhoto(originalFileName: $0, caption: String(localized: "New 50 gal water heater")) }
         let jobPhotosBoth = [jobPhotoA, jobPhotoB].compactMap { $0 }
-        let jobPhotosInvoice = [jobPhotoA].compactMap { $0 }
+        let jobPhotosInvoice = jobPhotosBoth
 
         func line(_ title: String, _ q: String, _ unit: String, _ usd: String, _ krw: String, taxable: Bool = true, detail: String = "") -> LineItem {
             LineItem(title: Labels.preset(title), detail: detail, quantity: Decimal(string: q)!, unit: Labels.preset(unit), unitPrice: price(usd, krw), taxable: taxable)
@@ -155,14 +155,10 @@ enum ScreenshotMode {
         if let sigFile {
             invoice.applySignature(DocumentSignature(imageFileName: sigFile, printedName: String(localized: "A. Johnson"), signedAt: day(-5)))
         }
-        docs.append(estimate)
-        docs.append(invoice)
-
         let overdue = Document(kind: .invoice, number: "INV-0005", clientID: clients[2].id, title: String(localized: "Grease trap & drain cleaning"),
                              issueDate: day(-30), dueDate: day(-16),
                              items: [line("Drain cleaning", "2", "ea", "175", "150000"), line("Labor", "2", "hr", "110", "60000", taxable: false)],
                              taxes: [tax], status: .sent, currencyCode: currency, sentDate: day(-30))
-        docs.append(overdue)
 
         var signedEstimate = Document(kind: .estimate, number: "EST-0006", clientID: clients[4].id, title: String(localized: "Bathroom rough-in"),
                              issueDate: day(-3), dueDate: day(27),
@@ -171,29 +167,39 @@ enum ScreenshotMode {
         if let sigFile {
             signedEstimate.applySignature(DocumentSignature(imageFileName: sigFile, printedName: String(localized: "A. Johnson"), signedAt: day(-3)))
         }
-        docs.append(signedEstimate)
 
         var paid = Document(kind: .invoice, number: "INV-0004", clientID: clients[3].id, title: String(localized: "Unit 4B leak repair"),
                              issueDate: day(-12), dueDate: day(2),
                              items: [line("Toilet repair", "1", "ea", "180", "120000"), line("Labor", "1", "hr", "110", "60000", taxable: false)],
                              taxes: [tax], status: .sent, currencyCode: currency, sentDate: day(-12))
         try? paid.addPayment(PaymentRecord(date: day(-4), amount: paid.totals.total, method: "Zelle"))
-        docs.append(paid)
-        var paidOlder = Document(kind: .invoice, number: "INV-0003", clientID: clients[5].id, title: String(localized: "Toilet repair"),
-                             issueDate: day(-21), dueDate: day(-7),
-                             items: [line("Toilet repair", "1", "ea", "180", "120000")],
-                             taxes: [tax], status: .sent, currencyCode: currency, sentDate: day(-21))
-        try? paidOlder.addPayment(PaymentRecord(date: day(-15), amount: paidOlder.totals.total, method: "Zelle"))
-        docs.append(paidOlder)
 
         let draftInvoice = Document(kind: .invoice, number: "INV-0007", clientID: clients[1].id, title: String(localized: "Water heater replacement"),
                                     issueDate: day(0), dueDate: day(14),
                                     items: [line("Water heater install", "1", "ea", "1450", "1350000", detail: String(localized: "50 gal gas, 6-year tank warranty")),
                                             line("Labor", "3", "hr", "110", "60000", taxable: false)],
                                     taxes: [tax], notes: profile.defaultNotes, status: .draft, currencyCode: currency)
-        docs.append(draftInvoice)
 
-        let used = exhaustsQuota ? 5 : 3
+        // Keep the visible library consistent with the free-tier banner:
+        // 3 documents used / 2 of 5 left, except the quota-reached paywall (5 used).
+        // Scene-specific docs swap into the 3-slot set so paid / signed / draft invoice
+        // screenshots still work without inflating the documents list.
+        switch scene {
+        case .invoicePaid:
+            docs = [paid, invoice, overdue]
+        case .estimateSigned:
+            docs = [signedEstimate, invoice, overdue]
+        case .invoiceDraft:
+            docs = [draftInvoice, invoice, overdue]
+        default:
+            if exhaustsQuota {
+                docs = [estimate, invoice, overdue, paid, signedEstimate]
+            } else {
+                docs = [estimate, invoice, overdue]
+            }
+        }
+
+        let used = exhaustsQuota ? 5 : docs.count
         let library = Library(profile: profile, clients: clients, documents: docs,
                               counters: DocumentCounters(nextEstimate: 8, nextInvoice: 8), freeDocumentsUsed: used)
         store.replaceAll(with: library)
@@ -248,9 +254,9 @@ enum ScreenshotMode {
         }
     }
 
-    /// A stylised "under the sink" photo: tiled wall, copper and PVC pipes, a shut-off valve.
+    /// Variant 0 is a landscape "under the sink" photo; variant 1 is a portrait water heater.
     private static func demoJobPhoto(variant: Int) -> UIImage {
-        let size = CGSize(width: 1200, height: 900)
+        let size = variant == 0 ? CGSize(width: 1200, height: 900) : CGSize(width: 900, height: 1200)
         return UIGraphicsImageRenderer(size: size).image { ctx in
             let c = ctx.cgContext
             let wall = variant == 0 ? UIColor(red: 0.86, green: 0.84, blue: 0.80, alpha: 1) : UIColor(red: 0.78, green: 0.82, blue: 0.86, alpha: 1)
@@ -281,13 +287,13 @@ enum ScreenshotMode {
                 pipe(CGRect(x: 240, y: 345, width: 180, height: 30), UIColor(red: 0.6, green: 0.1, blue: 0.1, alpha: 1))
             } else {
                 UIColor(red: 0.30, green: 0.32, blue: 0.36, alpha: 1).setFill()
-                UIBezierPath(roundedRect: CGRect(x: 380, y: 120, width: 440, height: 700), cornerRadius: 60).fill()
-                pipe(CGRect(x: 470, y: 0, width: 50, height: 140), copper)
-                pipe(CGRect(x: 680, y: 0, width: 50, height: 140), copper)
+                UIBezierPath(roundedRect: CGRect(x: 180, y: 200, width: 540, height: 860), cornerRadius: 70).fill()
+                pipe(CGRect(x: 300, y: 0, width: 55, height: 220), copper)
+                pipe(CGRect(x: 545, y: 0, width: 55, height: 220), copper)
                 UIColor(white: 0.9, alpha: 1).setFill()
-                c.fill(CGRect(x: 520, y: 360, width: 160, height: 90))
+                c.fill(CGRect(x: 370, y: 560, width: 160, height: 90))
                 UIColor(red: 0.93, green: 0.42, blue: 0.10, alpha: 1).setFill()
-                c.fill(CGRect(x: 545, y: 385, width: 110, height: 40))
+                c.fill(CGRect(x: 395, y: 585, width: 110, height: 40))
             }
         }
     }
