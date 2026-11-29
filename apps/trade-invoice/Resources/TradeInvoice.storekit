@@ -1,0 +1,42 @@
+{
+  "identifier": "7D2F9A13",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "6740000401",
+      "localizations": [
+        {
+          "description": "Unlimited estimates and invoices plus CSV export. One-time purchase.",
+          "displayName": "QuoteRight Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "견적서·청구서 무제한과 CSV 내보내기. 1회 구매.",
+          "displayName": "QuoteRight Pro",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.jaekwang.tradeinvoice.pro",
+      "referenceName": "QuoteRight Pro (One-time)",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_askToBuyEnabled": false,
+    "_billingGracePeriodEnabled": false,
+    "_billingIssuesEnabled": false,
+    "_disableDialogs": false,
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": [],
+    "_timeRate": 0
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

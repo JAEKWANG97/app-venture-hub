@@ -1,0 +1,57 @@
+QuoteRight is an estimate and invoice maker for solo tradespeople: plumbers, electricians, handymen, landscapers, lawn care and cleaning pros. Write the estimate on site, turn it into an invoice with one tap when the job is done, and send a clean PDF by text or email before you leave the driveway.
+
+Pay once. Your invoices never get locked. No subscription. No monthly cap.
+
+ON THE JOB
+• Estimate builder with quantity, unit and price for every line
+• Ready-made items for 5 trades (labor, trip charge, drain cleaning, outlet replacement, mowing, deep clean and more). Edit anything
+• Dictate line items — “water heater install fourteen fifty, labor three hours at one ten.” Speech is recognized on this iPhone, never uploaded. Review before anything is added
+• Mark up job-site photos with arrows, circles, freehand and text labels (undo supported). The original is kept; the marked-up photo and caption are printed on the PDF
+• Mark labor as non-taxable, add a discount (% or amount)
+• Notes for scope, warranty and terms
+
+ESTIMATE TO INVOICE IN ONE TAP
+• Convert an accepted estimate into an invoice, with client, lines, tax, photos and any deposit copied over
+• Invoice status: draft, sent, partial, paid, overdue (automatic from the due date)
+• See unpaid and overdue totals at a glance
+
+GETTING PAID
+• Save your own payment methods: Venmo, PayPal.me, Cash App, Zelle, a Stripe or Square payment link, check or other, plus a custom note
+• Those details print on the PDF. Venmo, PayPal and Cash App links also become QR codes the client can scan
+• Record deposits and partial payments with date, amount and method. The balance due is always visible
+• A deposit on an estimate carries over when you convert it to an invoice
+• QuoteRight does not process card payments or hold funds
+
+ON-SITE SIGNATURE
+• The client signs on the phone screen, with printed name and date
+• The signature appears on the estimate or invoice PDF and on a signed copy
+• Signed amounts are locked. Revise makes a new numbered copy (EST-0007-R2) so the signed original stays as it was
+
+BACKUP
+• Export everything to one zip (your library, photos and signatures) through the share sheet or Files
+• Restore with a merge option, and a warning before anything is overwritten
+• No account and no server — the backup is a file you keep
+
+PROFESSIONAL PDF
+• Your logo, business details and license number on every page
+• US Letter or A4 depending on your region
+• Send with Mail, Messages, WhatsApp, AirDrop or save to Files
+
+TAXES & CURRENCIES
+• US sales tax at your combined rate
+• UK VAT, Canada GST / HST / PST / QST, Australia GST presets
+• Compound tax option, multiple tax lines
+• Amounts formatted in your currency; exact decimal math, rounded to the cent
+
+PRIVATE BY DESIGN
+• No account, no sign-up, no server. Voice, markup, signatures and backups stay on your iPhone
+• Your clients and documents stay on your iPhone
+• No ads, no tracking
+
+QUOTERIGHT PRO (ONE-TIME PURCHASE, US $19.99)
+• Your first 5 documents are free; Pro unlocks unlimited estimates and invoices. Trade presets, photo markup and voice entry are included on the free plan
+• CSV export of documents and line items for Excel, Numbers, Google Sheets or your accountant
+• Converting an estimate to an invoice is always free
+• Payment methods, signatures and backup are included for everyone
+
+Tax rates are starting points; check the rate that applies to your work.
