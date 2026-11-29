@@ -93,6 +93,11 @@ struct DocumentEditorView: View {
                 }
             }
 
+            PaymentsSection(document: d, onAdd: { showPayment = true }, onDelete: { payment in
+                try? library.removePayment(payment.id, from: d.id)
+                self.doc = library.document(d.id)
+            })
+
             Section {
                 ForEach(d.items) { item in
                     Button { if !d.isAmountsLocked { editingItem = item } } label: { LineItemRow(item: item, total: totals.lineTotal(item), currency: d.currencyCode) }
@@ -133,11 +138,6 @@ struct DocumentEditorView: View {
             Section {
                 TotalsRows(totals: totals, discountLabel: discountLabel(d.discount))
             }
-
-            PaymentsSection(document: d, onAdd: { showPayment = true }, onDelete: { payment in
-                try? library.removePayment(payment.id, from: d.id)
-                self.doc = library.document(d.id)
-            })
 
             Section {
                 PhotoStrip(photos: doc.photos, onEdit: { editingPhoto = $0 })
