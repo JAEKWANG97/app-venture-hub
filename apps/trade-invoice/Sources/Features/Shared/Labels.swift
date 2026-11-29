@@ -23,6 +23,7 @@ enum Labels {
         case .draft: return String(localized: "Draft")
         case .sent: return String(localized: "Sent")
         case .accepted: return String(localized: "Accepted")
+        case .partial: return String(localized: "Partial")
         case .paid: return String(localized: "Paid")
         case .overdue: return String(localized: "Overdue")
         }
@@ -33,6 +34,7 @@ enum Labels {
         case .draft: return .secondary
         case .sent: return .blue
         case .accepted: return .teal
+        case .partial: return .orange
         case .paid: return .green
         case .overdue: return .red
         }
@@ -57,6 +59,41 @@ enum Labels {
 
     static func dueLabel(_ kind: DocumentKind) -> String {
         kind == .invoice ? String(localized: "Due") : String(localized: "Valid until")
+    }
+
+    static func paymentKind(_ kind: PaymentKind) -> String {
+        switch kind {
+        case .venmo: return String(localized: "Venmo")
+        case .paypal: return String(localized: "PayPal")
+        case .cashApp: return String(localized: "Cash App")
+        case .zelle: return String(localized: "Zelle")
+        case .stripe: return String(localized: "Stripe")
+        case .square: return String(localized: "Square")
+        case .check: return String(localized: "Check")
+        case .other: return String(localized: "Other")
+        }
+    }
+
+    static func paymentSymbol(_ kind: PaymentKind) -> String {
+        switch kind {
+        case .venmo, .paypal, .cashApp, .zelle: return "link"
+        case .stripe, .square: return "creditcard"
+        case .check: return "banknote"
+        case .other: return "ellipsis.circle"
+        }
+    }
+
+    static func paymentValuePrompt(_ kind: PaymentKind) -> String {
+        switch kind {
+        case .venmo: return String(localized: "Venmo username")
+        case .paypal: return String(localized: "PayPal.me name or link")
+        case .cashApp: return String(localized: "Cash App $Cashtag")
+        case .zelle: return String(localized: "Zelle name, phone or email")
+        case .stripe: return String(localized: "Stripe payment link")
+        case .square: return String(localized: "Square payment link")
+        case .check: return String(localized: "Check payable to…")
+        case .other: return String(localized: "Instructions")
+        }
     }
 }
 

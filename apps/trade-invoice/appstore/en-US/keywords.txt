@@ -1,1 +1,1 @@
-plumber,electrician,landscaping,cleaning,quote,offline,voice,dictate,markup,annotate,photo,bid
+plumber,electrician,landscaping,cleaning,quote,deposit,signature,backup,voice,markup,venmo,paypal

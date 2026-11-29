@@ -23,6 +23,10 @@ struct DocumentEditorView: View {
     @State private var showVoice = false
     @State private var screenshotVoiceItems: [ParsedLineItem]?
     @State private var editingPhoto: JobPhoto?
+    @State private var showPayment = false
+    @State private var showSignature = false
+    @State private var confirmRevise = false
+    @State private var paymentError: String?
 
     var body: some View {
         Group {
@@ -46,6 +50,21 @@ struct DocumentEditorView: View {
         let totals = d.totals
         let status = d.effectiveStatus(asOf: Date())
         Form {
+            if d.isAmountsLocked {
+                Section {
+                    Label("This document is signed. Amounts are locked.", systemImage: "lock.fill")
+                    if let successor = d.successorID, let revision = library.document(successor) {
+                        Button { path.append(successor) } label: {
+                            Label(String(localized: "Open Revision \(revision.number)"), systemImage: "doc.badge.ellipsis")
+                        }
+                    } else {
+                        Button { confirmRevise = true } label: {
+                            Label("Revise…", systemImage: "square.on.square")
+                        }
+                    }
+                }
+            }
+
             Section {
                 Button { showClientPicker = true } label: {
                     HStack {
@@ -76,14 +95,16 @@ struct DocumentEditorView: View {
 
             Section {
                 ForEach(d.items) { item in
-                    Button { editingItem = item } label: { LineItemRow(item: item, total: totals.lineTotal(item), currency: d.currencyCode) }
+                    Button { if !d.isAmountsLocked { editingItem = item } } label: { LineItemRow(item: item, total: totals.lineTotal(item), currency: d.currencyCode) }
                         .foregroundStyle(.primary)
                 }
-                .onDelete { doc.wrappedValue.items.remove(atOffsets: $0) }
-                .onMove { doc.wrappedValue.items.move(fromOffsets: $0, toOffset: $1) }
-                Button { editingItem = LineItem(title: "", quantity: 1) } label: { Label("Add Item", systemImage: "plus") }
-                Button { showVoice = true } label: { Label("Add by Voice", systemImage: "mic.fill") }
-                Button { showPresets = true } label: { Label("Add from \(Labels.trade(library.profile.trade)) Presets", systemImage: library.profile.trade.symbolName) }
+                .onDelete(perform: d.isAmountsLocked ? nil : { doc.wrappedValue.items.remove(atOffsets: $0) })
+                .onMove(perform: d.isAmountsLocked ? nil : { doc.wrappedValue.items.move(fromOffsets: $0, toOffset: $1) })
+                if !d.isAmountsLocked {
+                    Button { editingItem = LineItem(title: "", quantity: 1) } label: { Label("Add Item", systemImage: "plus") }
+                    Button { showVoice = true } label: { Label("Add by Voice", systemImage: "mic.fill") }
+                    Button { showPresets = true } label: { Label("Add from \(Labels.trade(library.profile.trade)) Presets", systemImage: library.profile.trade.symbolName) }
+                }
             } header: {
                 Text("Items")
             }
@@ -102,13 +123,21 @@ struct DocumentEditorView: View {
                     }
                     .foregroundStyle(.primary)
                 }
-                .onDelete { doc.wrappedValue.taxes.remove(atOffsets: $0) }
-                TaxPresetMenu { doc.wrappedValue.taxes.append($0) }
+                .onDelete(perform: d.isAmountsLocked ? nil : { doc.wrappedValue.taxes.remove(atOffsets: $0) })
+                if !d.isAmountsLocked {
+                    TaxPresetMenu { doc.wrappedValue.taxes.append($0) }
+                }
             }
+            .disabled(d.isAmountsLocked)
 
             Section {
                 TotalsRows(totals: totals, discountLabel: discountLabel(d.discount))
             }
+
+            PaymentsSection(document: d, onAdd: { showPayment = true }, onDelete: { payment in
+                try? library.removePayment(payment.id, from: d.id)
+                self.doc = library.document(d.id)
+            })
 
             Section {
                 PhotoStrip(photos: doc.photos, onEdit: { editingPhoto = $0 })
@@ -141,13 +170,22 @@ struct DocumentEditorView: View {
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
 
+                if d.signature == nil {
+                    Button { showSignature = true } label: { Label("Collect Signature", systemImage: "signature") }
+                } else if let sig = d.signature {
+                    HStack {
+                        Label("Signed by \(sig.printedName)", systemImage: "signature")
+                        Spacer()
+                        Text(sig.signedAt, format: .dateTime.month().day().year()).foregroundStyle(.secondary).font(.caption)
+                    }
+                }
                 if d.kind == .estimate {
                     if let invID = d.convertedInvoiceID, library.document(invID) != nil {
                         Button { path.append(invID) } label: { Label("Open Invoice", systemImage: "doc.text.fill") }
                     } else {
                         Button { convert() } label: { Label("Convert to Invoice", systemImage: "arrow.right.doc.on.clipboard") }
                     }
-                } else if d.status != .paid {
+                } else if d.effectiveStatus(asOf: Date()) != .paid {
                     Button { doc.wrappedValue.setStatus(.paid, on: Date()) } label: { Label("Mark as Paid", systemImage: "checkmark.seal.fill") }
                         .tint(.green)
                 }
@@ -235,6 +273,39 @@ struct DocumentEditorView: View {
                 Text("This photo could not be opened.").padding()
             }
         }
+        .sheet(isPresented: $showPayment) {
+            RecordPaymentView(document: d, savedMethods: library.profile.paymentMethods) { record in
+                do {
+                    try library.addPayment(to: d.id, record)
+                    self.doc = library.document(d.id)
+                } catch Library.LibraryError.payment(.exceedsBalance) {
+                    paymentError = String(localized: "That amount is more than the balance due.")
+                } catch {
+                    paymentError = error.localizedDescription
+                }
+            }
+        }
+        .fullScreenCover(isPresented: $showSignature) {
+            SignaturePadView(printedNameSeed: library.client(d.clientID)?.name ?? "",
+                             seedStrokes: ScreenshotMode.scene == .signature ? SignaturePadView.demoStrokes : []) { image, name, date in
+                library.applySignature(to: d.id, image: image, printedName: name, signedAt: date)
+                self.doc = library.document(d.id)
+            }
+        }
+        .confirmationDialog("Create a revision?", isPresented: $confirmRevise, titleVisibility: .visible) {
+            Button("Create Revision") {
+                library.update(d)
+                if let revision = library.revise(d.id) {
+                    path.append(revision.id)
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("The signed document stays as it is. A new draft is created with the next revision number, ready to edit.")
+        }
+        .alert(paymentError ?? "", isPresented: Binding(get: { paymentError != nil }, set: { if !$0 { paymentError = nil } })) {
+            Button("OK", role: .cancel) { paymentError = nil }
+        }
         .confirmationDialog("Delete this document?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
                 let id = d.id
@@ -265,6 +336,7 @@ struct DocumentEditorView: View {
         switch scene {
         case .presets: showPresets = true
         case .pdf: showPreview = true
+        case .signature: showSignature = true
         case .voice:
             let phrase = String(localized: "water heater install fourteen fifty, labor three hours at one ten")
             screenshotVoiceItems = VoiceLineParser.parse(phrase, currencyCode: doc?.currencyCode ?? "USD")

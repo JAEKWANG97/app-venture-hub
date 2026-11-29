@@ -14,7 +14,7 @@ import StoreKit
 final class StoreManager {
     static let proProductID = "com.jaekwang.tradeinvoice.pro"
     /// Shown only while the localized StoreKit price is loading.
-    static let fallbackDisplayPrice = "$9.99"
+    static let fallbackDisplayPrice = "$19.99"
     private static let cachedProKey = "store.cachedIsPro"
 
     enum PurchaseState: Equatable {
@@ -34,7 +34,7 @@ final class StoreManager {
     @ObservationIgnored private var updatesTask: Task<Void, Never>?
     @ObservationIgnored private let defaults: UserDefaults
 
-    /// Localized price from StoreKit, e.g. "$9.99", "₩6,600".
+    /// Localized price from StoreKit, e.g. "$19.99", "₩6,600".
     var displayPrice: String { proProduct?.displayPrice ?? Self.fallbackDisplayPrice }
 
     init(defaults: UserDefaults = .standard) {

@@ -1,1 +1,5 @@
-First release.
+Pay once. Your invoices never get locked.
+
+New: save Venmo, PayPal, Cash App and other payment methods (with QR codes on the PDF), record deposits and partial payments, collect an on-site signature, and export or restore a full backup. Signed amounts stay locked; revise creates a new numbered copy.
+
+Pro is a one-time US $19.99 purchase. Your first 5 documents stay free.

@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 OUT="${1:-screenshots-out}"
 DERIVED="DerivedData/screens"
 BUNDLE_ID="com.jaekwang.tradeinvoice"
-SCENES=("documents:01-documents" "estimate:02-estimate" "voice:03-voice-review" "markup:04-markup" "pdf:05-pdf" "paywall:06-paywall")
+SCENES=("documents:01-documents" "estimate:02-estimate" "payments:03-payments" "signature:04-signature" "pdf:05-pdf" "backup:06-backup" "paywall:07-paywall")
 LANGS=("en:en_US" "ko:ko_KR")
 
 command -v xcodegen >/dev/null || brew install xcodegen

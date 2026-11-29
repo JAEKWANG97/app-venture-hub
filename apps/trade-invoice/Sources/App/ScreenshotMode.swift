@@ -9,11 +9,14 @@ import InvoiceCore
 /// In Release builds `scene` is always `nil`, so none of this can be triggered.
 enum ScreenshotScene: String {
     case documents   // list with unpaid / overdue summary
-    case estimate    // estimate editor with items, tax, photos
+    case estimate    // estimate editor with items, tax, photos (speed)
     case presets     // trade preset picker
     case voice       // voice line-item review sheet
     case markup      // photo markup editor
-    case pdf         // PDF preview of an invoice (marked-up photo + caption)
+    case payments    // invoice with deposit / balance due
+    case signature   // on-site signature pad
+    case pdf         // PDF preview (QR, signature, balance)
+    case backup      // Settings > Backup & Restore
     case paywall
 }
 
@@ -61,7 +64,13 @@ enum ScreenshotMode {
             registrationNumber: String(localized: "Master Plumber License M-41827"),
             paymentInstructions: String(localized: "Zelle (512) 555-0148 · Checks payable to Rivera Plumbing"),
             defaultNotes: String(localized: "1-year warranty on labor. Thank you for your business!"),
-            currencyCode: currency, paymentTermsDays: 14, estimateValidDays: 30, defaultTaxes: [tax], trade: .plumber)
+            currencyCode: currency, paymentTermsDays: 14, estimateValidDays: 30, defaultTaxes: [tax], trade: .plumber,
+            paymentMethods: [
+                SavedPaymentMethod(kind: .venmo, value: "rivera-plumbing"),
+                SavedPaymentMethod(kind: .paypal, value: "riveraplumbing"),
+                SavedPaymentMethod(kind: .cashApp, value: "RiveraPlumb"),
+                SavedPaymentMethod(kind: .zelle, value: "(512) 555-0148"),
+            ])
         profile.logoFileName = store.saveImage(demoLogo(), maxSide: 600, png: true)
 
         let clients = [
@@ -101,7 +110,7 @@ enum ScreenshotMode {
                                         line("Yard waste haul-away", "1", "load", "120", "80000")],
                                 discount: .percent(5), taxes: [tax], notes: profile.defaultNotes, status: .draft, currencyCode: currency,
                                 photos: jobPhotosBoth)
-        let invoice = Document(kind: .invoice, number: "INV-0006", clientID: clients[0].id, title: String(localized: "Kitchen faucet replacement"),
+        var invoice = Document(kind: .invoice, number: "INV-0006", clientID: clients[0].id, title: String(localized: "Kitchen faucet replacement"),
                                issueDate: day(-5), dueDate: day(9),
                                items: [line("Service call / trip charge", "1", "ea", "89", "50000", taxable: false),
                                        line("Faucet replacement", "1", "ea", "220", "180000", detail: String(localized: "Pull-down kitchen faucet, chrome")),
@@ -109,6 +118,11 @@ enum ScreenshotMode {
                                        line("Parts & materials", "1", "lot", "64.50", "35000")],
                                taxes: [tax], notes: profile.defaultNotes, status: .sent, currencyCode: currency,
                                photos: jobPhotosInvoice, sentDate: day(-5))
+        let deposit = price("89", "50000")
+        try? invoice.addPayment(PaymentRecord(date: day(-5), amount: deposit, method: "Venmo", note: String(localized: "Trip charge deposit"), isDeposit: true))
+        if let sigName = store.saveImage(demoSignature(), maxSide: 1200, png: true) {
+            invoice.applySignature(DocumentSignature(imageFileName: sigName, printedName: String(localized: "A. Johnson"), signedAt: day(-5)))
+        }
         docs.append(estimate)
         docs.append(invoice)
         docs.append(Document(kind: .invoice, number: "INV-0005", clientID: clients[2].id, title: String(localized: "Grease trap & drain cleaning"),
@@ -151,6 +165,33 @@ enum ScreenshotMode {
                       lineWidth: 0.010,
                       text: label),
         ]
+    }
+
+    private static func demoSignature() -> UIImage {
+        let size = CGSize(width: 600, height: 220)
+        let format = UIGraphicsImageRendererFormat.default()
+        format.opaque = false
+        format.scale = 2
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            UIColor.black.setStroke()
+            let path = UIBezierPath()
+            path.lineWidth = 6
+            path.lineCapStyle = .round
+            path.lineJoinStyle = .round
+            path.move(to: CGPoint(x: 40, y: 150))
+            path.addCurve(to: CGPoint(x: 110, y: 70), controlPoint1: CGPoint(x: 50, y: 40), controlPoint2: CGPoint(x: 80, y: 40))
+            path.addCurve(to: CGPoint(x: 160, y: 150), controlPoint1: CGPoint(x: 140, y: 100), controlPoint2: CGPoint(x: 130, y: 160))
+            path.move(to: CGPoint(x: 175, y: 125))
+            path.addLine(to: CGPoint(x: 210, y: 125))
+            path.move(to: CGPoint(x: 230, y: 150))
+            path.addCurve(to: CGPoint(x: 300, y: 60), controlPoint1: CGPoint(x: 240, y: 40), controlPoint2: CGPoint(x: 280, y: 40))
+            path.addCurve(to: CGPoint(x: 360, y: 150), controlPoint1: CGPoint(x: 320, y: 80), controlPoint2: CGPoint(x: 330, y: 160))
+            path.addCurve(to: CGPoint(x: 430, y: 90), controlPoint1: CGPoint(x: 390, y: 140), controlPoint2: CGPoint(x: 410, y: 70))
+            path.addCurve(to: CGPoint(x: 520, y: 140), controlPoint1: CGPoint(x: 460, y: 120), controlPoint2: CGPoint(x: 500, y: 160))
+            path.move(to: CGPoint(x: 470, y: 155))
+            path.addQuadCurve(to: CGPoint(x: 560, y: 130), controlPoint: CGPoint(x: 530, y: 190))
+            path.stroke()
+        }
     }
 
     private static func demoLogo() -> UIImage {

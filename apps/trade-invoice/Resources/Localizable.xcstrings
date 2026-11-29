@@ -107,6 +107,16 @@
         }
       }
     },
+    "A. Johnson": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A. Johnson"
+          }
+        }
+      }
+    },
     "AMOUNT": {
       "localizations": {
         "ko": {
@@ -177,6 +187,16 @@
         }
       }
     },
+    "Add Payment Method": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 수단 추가"
+          }
+        }
+      }
+    },
     "Add Photos": {
       "localizations": {
         "ko": {
@@ -203,6 +223,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "고객을 한 번 등록하면 모든 견적서·청구서에서 바로 고를 수 있어요."
+          }
+        }
+      }
+    },
+    "Add a handle, link or note": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아이디, 링크 또는 안내를 입력하세요"
           }
         }
       }
@@ -247,16 +277,6 @@
         }
       }
     },
-    "Always free, even on the free plan.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "무료 플랜에서도 언제나 무료예요."
-          }
-        }
-      }
-    },
     "Amount": {
       "localizations": {
         "ko": {
@@ -277,12 +297,42 @@
         }
       }
     },
+    "Amount Paid": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "납부 금액"
+          }
+        }
+      }
+    },
+    "Amount paid": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "납부 금액"
+          }
+        }
+      }
+    },
     "Arrow": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "화살표"
+          }
+        }
+      }
+    },
+    "Ask the client to sign with a finger or Apple Pencil.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고객에게 손가락이나 Apple Pencil로 서명해 달라고 하세요."
           }
         }
       }
@@ -303,6 +353,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "청구 대상"
+          }
+        }
+      }
+    },
+    "Backup": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백업"
+          }
+        }
+      }
+    },
+    "Backup & Restore": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백업 및 복원"
+          }
+        }
+      }
+    },
+    "Backup merged. Existing documents were kept; new ones were added.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백업을 합쳤습니다. 기존 문서는 그대로 두고, 새 문서만 추가했어요."
+          }
+        }
+      }
+    },
+    "Backup ready to share.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공유할 백업이 준비됐어요."
+          }
+        }
+      }
+    },
+    "Backup restored. Previous data on this iPhone was replaced.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백업을 복원했습니다. 이 iPhone의 기존 자료는 교체됐어요."
+          }
+        }
+      }
+    },
+    "Balance Due": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잔액"
+          }
+        }
+      }
+    },
+    "Balance due": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잔액"
+          }
+        }
+      }
+    },
+    "Balance due %@. Payments cannot exceed the document total.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잔액 %@. 입금 합계는 문서 금액을 넘을 수 없어요."
           }
         }
       }
@@ -397,6 +527,36 @@
         }
       }
     },
+    "Cash": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현금"
+          }
+        }
+      }
+    },
+    "Cash App": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash App"
+          }
+        }
+      }
+    },
+    "Cash App $Cashtag": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash App $캐시태그"
+          }
+        }
+      }
+    },
     "Ceiling fan install": {
       "localizations": {
         "ko": {
@@ -413,6 +573,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "로고 변경"
+          }
+        }
+      }
+    },
+    "Check": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수표"
+          }
+        }
+      }
+    },
+    "Check payable to…": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수표 수취인…"
           }
         }
       }
@@ -497,6 +677,16 @@
         }
       }
     },
+    "Collect Signature": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명 받기"
+          }
+        }
+      }
+    },
     "Color": {
       "localizations": {
         "ko": {
@@ -553,6 +743,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "항목을 찾지 못했어요. 문구를 확인하거나 직접 항목을 추가하세요."
+          }
+        }
+      }
+    },
+    "Create Revision": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개정본 만들기"
+          }
+        }
+      }
+    },
+    "Create a revision?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개정본을 만들까요?"
           }
         }
       }
@@ -663,6 +873,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 문서를 삭제할까요?"
+          }
+        }
+      }
+    },
+    "Deposit": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계약금"
+          }
+        }
+      }
+    },
+    "Deposit received": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "받은 계약금"
           }
         }
       }
@@ -837,6 +1067,26 @@
         }
       }
     },
+    "Enter a valid amount.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "올바른 금액을 입력하세요."
+          }
+        }
+      }
+    },
+    "Enter an amount greater than zero.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0보다 큰 금액을 입력하세요."
+          }
+        }
+      }
+    },
     "Estimate": {
       "localizations": {
         "ko": {
@@ -863,16 +1113,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "견적일"
-          }
-        }
-      }
-    },
-    "Estimate to invoice in one tap": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "탭 한 번으로 견적서를 청구서로"
           }
         }
       }
@@ -927,6 +1167,16 @@
         }
       }
     },
+    "Export Backup": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백업 내보내기"
+          }
+        }
+      }
+    },
     "Export CSV (documents + line items)": {
       "localizations": {
         "ko": {
@@ -953,16 +1203,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "예: “온수기 설치 백오십만 원, 인건비 세 시간에 육만 원.”"
-          }
-        }
-      }
-    },
-    "Fully offline": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "완전 오프라인"
           }
         }
       }
@@ -1003,6 +1243,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "공동현관 비밀번호, 반려동물, 요청 사항"
+          }
+        }
+      }
+    },
+    "Get paid your way": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 방식으로 대금 받기"
           }
         }
       }
@@ -1127,12 +1377,32 @@
         }
       }
     },
+    "Instructions": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "안내"
+          }
+        }
+      }
+    },
     "Invoice": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "청구서"
+          }
+        }
+      }
+    },
+    "Invoice Total": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청구 합계"
           }
         }
       }
@@ -1427,6 +1697,36 @@
         }
       }
     },
+    "Merge keeps documents already on this iPhone and adds new ones from the backup. Replace deletes what is here and loads the backup instead.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "합치기는 이 iPhone에 있는 문서를 그대로 두고 백업의 새 문서만 추가합니다. 바꾸기는 여기 있는 자료를 지우고 백업으로 대체합니다."
+          }
+        }
+      }
+    },
+    "Merge with existing data": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기존 자료와 합치기"
+          }
+        }
+      }
+    },
+    "Method": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "방법"
+          }
+        }
+      }
+    },
     "Microphone or speech recognition permission is off. You can type the items below instead.": {
       "localizations": {
         "ko": {
@@ -1547,12 +1847,12 @@
         }
       }
     },
-    "No account, no server. Your client list stays on your iPhone.": {
+    "No account or server. Your client list stays on your iPhone.": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "계정도 서버도 없어요. 고객 목록은 iPhone에만 있어요."
+            "value": "계정이나 서버는 없어요. 고객 목록은 iPhone에 머뭅니다."
           }
         }
       }
@@ -1587,12 +1887,12 @@
         }
       }
     },
-    "No monthly cap, no per-invoice limit.": {
+    "No monthly cap, and they never get locked behind a subscription.": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "월 한도도, 발행 건수 제한도 없어요."
+            "value": "월간 한도가 없고, 구독 때문에 문서가 잠기지 않아요."
           }
         }
       }
@@ -1637,6 +1937,16 @@
         }
       }
     },
+    "Note (optional)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모 (선택)"
+          }
+        }
+      }
+    },
     "Notes": {
       "localizations": {
         "ko": {
@@ -1677,6 +1987,16 @@
         }
       }
     },
+    "Off": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꺼짐"
+          }
+        }
+      }
+    },
     "On-device speech recognition isn't installed for this language. Download it in Settings → General → Keyboard → Dictation, or type the items instead.": {
       "localizations": {
         "ko": {
@@ -1707,6 +2027,16 @@
         }
       }
     },
+    "Open Revision %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개정본 %@ 열기"
+          }
+        }
+      }
+    },
     "Open in Excel, Numbers, Google Sheets or your bookkeeping app.": {
       "localizations": {
         "ko": {
@@ -1723,6 +2053,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "또는 직접 입력"
+          }
+        }
+      }
+    },
+    "Other": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기타"
           }
         }
       }
@@ -1753,6 +2093,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "결제 완료"
+          }
+        }
+      }
+    },
+    "PAY": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제"
           }
         }
       }
@@ -1833,6 +2183,16 @@
         }
       }
     },
+    "Partial": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일부 입금"
+          }
+        }
+      }
+    },
     "Parts & materials": {
       "localizations": {
         "ko": {
@@ -1853,12 +2213,42 @@
         }
       }
     },
-    "Pay once. No subscription.": {
+    "Pay link": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "한 번만 결제하세요. 구독이 아닙니다."
+            "value": "결제 링크"
+          }
+        }
+      }
+    },
+    "Pay once. Your invoices never get locked.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번만 결제하세요. 청구서가 잠기지 않습니다."
+          }
+        }
+      }
+    },
+    "PayPal": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PayPal"
+          }
+        }
+      }
+    },
+    "PayPal.me name or link": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PayPal.me 이름 또는 링크"
           }
         }
       }
@@ -1869,6 +2259,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "결제 안내"
+          }
+        }
+      }
+    },
+    "Payment Method": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 수단"
+          }
+        }
+      }
+    },
+    "Payment Methods": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 수단"
           }
         }
       }
@@ -1893,6 +2303,26 @@
         }
       }
     },
+    "Payment links and QR codes, deposits, on-site signatures, and a full backup.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 링크와 QR 코드, 계약금, 현장 서명, 전체 백업."
+          }
+        }
+      }
+    },
+    "Payments": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "입금"
+          }
+        }
+      }
+    },
     "Percent off": {
       "localizations": {
         "ko": {
@@ -1909,16 +2339,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "전화"
-          }
-        }
-      }
-    },
-    "Photo markup and voice entry are included, even before you buy Pro.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "사진 표시와 음성 입력은 Pro를 구매하기 전에도 사용할 수 있어요."
           }
         }
       }
@@ -1969,6 +2389,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "가격은 시작값이에요. 추가한 뒤 자유롭게 수정하세요."
+          }
+        }
+      }
+    },
+    "Printed name": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인쇄될 이름"
           }
         }
       }
@@ -2083,6 +2513,26 @@
         }
       }
     },
+    "Record Deposit": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계약금 기록"
+          }
+        }
+      }
+    },
+    "Record Payment": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "입금 기록"
+          }
+        }
+      }
+    },
     "Remove": {
       "localizations": {
         "ko": {
@@ -2103,12 +2553,52 @@
         }
       }
     },
+    "Replace": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "바꾸기"
+          }
+        }
+      }
+    },
+    "Replace everything on this iPhone?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 iPhone의 모든 자료를 바꿀까요?"
+          }
+        }
+      }
+    },
+    "Replace everything…": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모두 바꾸기…"
+          }
+        }
+      }
+    },
     "Replace shut-off valve": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "스톱밸브 교체"
+          }
+        }
+      }
+    },
+    "Restore Backup": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백업 복원"
           }
         }
       }
@@ -2123,6 +2613,16 @@
         }
       }
     },
+    "Restore from Backup": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백업에서 복원"
+          }
+        }
+      }
+    },
     "Review Items": {
       "localizations": {
         "ko": {
@@ -2133,12 +2633,32 @@
         }
       }
     },
+    "Revise…": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개정…"
+          }
+        }
+      }
+    },
     "Rivera Plumbing & Repair": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "바른설비"
+          }
+        }
+      }
+    },
+    "SIGNED": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명"
           }
         }
       }
@@ -2159,6 +2679,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장"
+          }
+        }
+      }
+    },
+    "Save how clients pay you, and export a zip of everything on this iPhone.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고객이 대금을 보내는 방법을 저장하고, 이 iPhone의 모든 자료를 zip으로 내보내세요."
           }
         }
       }
@@ -2233,12 +2763,52 @@
         }
       }
     },
+    "Show on invoices": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청구서에 표시"
+          }
+        }
+      }
+    },
+    "Sign here": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기에 서명"
+          }
+        }
+      }
+    },
+    "Signature": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명"
+          }
+        }
+      }
+    },
     "Signature: ______________________   Date: __________": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "서명: ______________________   날짜: __________"
+          }
+        }
+      }
+    },
+    "Signed by %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 서명"
           }
         }
       }
@@ -2283,6 +2853,26 @@
         }
       }
     },
+    "Square": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square"
+          }
+        }
+      }
+    },
+    "Square payment link": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square 결제 링크"
+          }
+        }
+      }
+    },
     "Standard clean": {
       "localizations": {
         "ko": {
@@ -2319,6 +2909,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "듣기 중지"
+          }
+        }
+      }
+    },
+    "Stripe": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stripe"
+          }
+        }
+      }
+    },
+    "Stripe payment link": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stripe 결제 링크"
           }
         }
       }
@@ -2423,6 +3033,16 @@
         }
       }
     },
+    "That amount is more than the balance due.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잔액보다 큰 금액이에요."
+          }
+        }
+      }
+    },
     "The App Store is unavailable. Please try again later.": {
       "localizations": {
         "ko": {
@@ -2433,12 +3053,72 @@
         }
       }
     },
+    "The backup is a zip file with your library, photos and signatures. Share it to Files, AirDrop or iCloud Drive. Restore can merge with what is already on this iPhone, or replace everything after a warning.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백업은 라이브러리, 사진, 서명이 들어 있는 zip 파일입니다. 파일, AirDrop, iCloud Drive로 공유하세요. 복원 시 이 iPhone의 자료와 합치거나, 경고 후에 모두 바꿀 수 있어요."
+          }
+        }
+      }
+    },
+    "The signed document stays as it is. A new draft is created with the next revision number, ready to edit.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명한 문서는 그대로 둡니다. 다음 개정 번호의 새 초안이 만들어지고, 그걸 수정할 수 있어요."
+          }
+        }
+      }
+    },
+    "These appear on the invoice PDF. Venmo, PayPal and Cash App links are also printed as QR codes the client can scan. QuoteRight does not process payments or hold funds.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 내용은 청구서 PDF에 들어갑니다. Venmo, PayPal, Cash App 링크는 고객이 찍을 수 있는 QR 코드로도 인쇄됩니다. QuoteRight는 결제를 처리하거나 대금을 보관하지 않아요."
+          }
+        }
+      }
+    },
+    "This cannot be undone. Export a backup first if you might need this iPhone’s current documents, photos or signatures.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 작업은 되돌릴 수 없어요. 이 iPhone의 현재 문서, 사진, 서명이 필요할 수 있다면 먼저 백업을 내보내세요."
+          }
+        }
+      }
+    },
+    "This document is signed. Amounts are locked.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 문서는 서명되었습니다. 금액은 잠겨 있어요."
+          }
+        }
+      }
+    },
     "This document was deleted.": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "삭제된 문서예요."
+          }
+        }
+      }
+    },
+    "This is a deposit": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계약금입니다"
           }
         }
       }
@@ -2483,12 +3163,42 @@
         }
       }
     },
+    "Trade presets, Add by Voice, and photo markup — included before you buy Pro.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업종 프리셋, 음성으로 추가, 사진 표시 — Pro를 사기 전에도 포함돼요."
+          }
+        }
+      }
+    },
+    "Trip charge deposit": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출장비 계약금"
+          }
+        }
+      }
+    },
     "Turn off tax for labor or services that are not taxed where you work.": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "비과세 인건비나 서비스는 과세를 끄세요."
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종류"
           }
         }
       }
@@ -2653,6 +3363,26 @@
         }
       }
     },
+    "Venmo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venmo"
+          }
+        }
+      }
+    },
+    "Venmo username": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venmo 사용자 이름"
+          }
+        }
+      }
+    },
     "Version": {
       "localizations": {
         "ko": {
@@ -2713,12 +3443,32 @@
         }
       }
     },
+    "Working…": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처리 중…"
+          }
+        }
+      }
+    },
     "Write an estimate on site, turn it into an invoice with one tap, and send it as a PDF.": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "현장에서 견적서를 쓰고, 탭 한 번으로 청구서로 바꿔 PDF로 보내세요."
+          }
+        }
+      }
+    },
+    "Write estimates faster": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "견적서를 더 빨리 작성하세요"
           }
         }
       }
@@ -2763,12 +3513,32 @@
         }
       }
     },
+    "Zelle": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zelle"
+          }
+        }
+      }
+    },
     "Zelle (512) 555-0148 · Checks payable to Rivera Plumbing": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "국민은행 123456-01-234567 (예금주: 바른설비)"
+          }
+        }
+      }
+    },
+    "Zelle name, phone or email": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zelle 이름, 전화번호 또는 이메일"
           }
         }
       }

@@ -72,9 +72,10 @@ struct PDFPreviewView: View {
         }
         let renderer = InvoicePDFRenderer(document: doc, profile: library.profile, client: client,
                                           logo: library.image(named: library.profile.logoFileName),
-                                          photos: photos)
+                                          photos: photos,
+                                          signatureImage: library.image(named: doc.signature?.imageFileName))
         let pdf = renderer.render()
-        let url = LibraryStore.exportURL(fileName: DocumentFileName.make(number: doc.number, clientName: client?.name))
+        let url = LibraryStore.exportURL(fileName: DocumentFileName.make(number: doc.number, clientName: client?.name, signed: doc.signature != nil))
         try? pdf.write(to: url, options: .atomic)
         data = pdf
         fileURL = url

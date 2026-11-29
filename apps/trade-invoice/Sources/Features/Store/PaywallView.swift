@@ -19,21 +19,21 @@ struct PaywallView: View {
                         .padding(.top, 12)
                     VStack(spacing: 8) {
                         Text("QuoteRight Pro").font(.largeTitle.weight(.bold))
-                        Text("Pay once. No subscription.").font(.title3.weight(.semibold)).foregroundStyle(Color.brand)
+                        Text("Pay once. Your invoices never get locked.").font(.title3.weight(.semibold)).foregroundStyle(Color.brand).multilineTextAlignment(.center)
                         if library.library.quota.remaining == 0 {
                             Text("You've used your 5 free documents.").foregroundStyle(.secondary)
                         }
                     }
                     VStack(alignment: .leading, spacing: 16) {
-                        benefit("infinity", "Unlimited estimates & invoices", "No monthly cap, no per-invoice limit.")
-                        benefit("arrow.right.doc.on.clipboard", "Estimate to invoice in one tap", "Always free, even on the free plan.")
+                        benefit("infinity", "Unlimited estimates & invoices", "No monthly cap, and they never get locked behind a subscription.")
+                        benefit("bolt.fill", "Write estimates faster", "Trade presets, Add by Voice, and photo markup — included before you buy Pro.")
+                        benefit("signature", "Get paid your way", "Payment links and QR codes, deposits, on-site signatures, and a full backup.")
                         benefit("tablecells", "CSV export", "Send documents and line items to Excel, Numbers or your accountant.")
-                        benefit("lock.shield", "Fully offline", "No account, no server. Your client list stays on your iPhone.")
                     }
                     .padding(20)
                     .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18))
 
-                    Text("Photo markup and voice entry are included, even before you buy Pro.")
+                    Text("No account or server. Your client list stays on your iPhone.")
                         .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     Text("Compare: invoice apps often charge $7–22 a month. Pro is a single payment.")
                         .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)

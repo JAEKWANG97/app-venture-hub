@@ -15,15 +15,18 @@ struct InvoicePDFRenderer {
     let client: Client?
     let logo: UIImage?
     let photos: [PDFPhoto]
+    let signatureImage: UIImage?
     let paper: PaperSize
 
     init(document: Document, profile: BusinessProfile, client: Client?, logo: UIImage?, photos: [PDFPhoto],
+         signatureImage: UIImage? = nil,
          paper: PaperSize = PaperSize.forRegion(Locale.current.region?.identifier)) {
         self.document = document
         self.profile = profile
         self.client = client
         self.logo = logo
         self.photos = photos
+        self.signatureImage = signatureImage
         self.paper = paper
     }
 
@@ -96,8 +99,21 @@ struct InvoicePDFRenderer {
         for tax in t.taxes {
             lines.append(("\(tax.line.name) \(NumberText.string(tax.line.ratePercent))%", money(tax.amount), false))
         }
-        lines.append((document.kind == .invoice ? String(localized: "Amount Due") : String(localized: "Estimate Total"), money(t.total), true))
+        let hasPayments = document.amountPaid > 0
+        if hasPayments {
+            lines.append((document.kind == .invoice ? String(localized: "Invoice Total") : String(localized: "Estimate Total"), money(t.total), false))
+            let paidLabel = document.payments.contains(where: \.isDeposit) && document.payments.allSatisfy(\.isDeposit)
+                ? String(localized: "Deposit received") : String(localized: "Amount Paid")
+            lines.append((paidLabel, money(document.amountPaid), false))
+            lines.append((String(localized: "Balance Due"), money(document.balanceDue), true))
+        } else {
+            lines.append((document.kind == .invoice ? String(localized: "Amount Due") : String(localized: "Estimate Total"), money(t.total), true))
+        }
         return lines
+    }
+
+    private var enabledMethods: [SavedPaymentMethod] {
+        profile.paymentMethods.filter { $0.enabled }
     }
 
     private var notesBlocks: [(String, String)] {
@@ -106,10 +122,23 @@ struct InvoicePDFRenderer {
         if !notes.isEmpty { blocks.append((String(localized: "Notes"), notes)) }
         let pay = profile.paymentInstructions.trimmingCharacters(in: .whitespacesAndNewlines)
         if document.kind == .invoice, !pay.isEmpty { blocks.append((String(localized: "Payment"), pay)) }
-        if document.kind == .estimate {
-            blocks.append((String(localized: "Acceptance"), String(localized: "Signature: ______________________   Date: __________")))
-        }
         return blocks
+    }
+
+    private var paymentMethodsHeight: CGFloat {
+        guard !enabledMethods.isEmpty else { return 0 }
+        let qrCount = enabledMethods.filter { $0.kind.printsQRCode && $0.payURL != nil }.count
+        let textCount = enabledMethods.count
+        var h: CGFloat = 28
+        h += CGFloat(textCount) * 16
+        if qrCount > 0 { h += 96 }
+        return h
+    }
+
+    private var signatureBlockHeight: CGFloat {
+        if document.signature != nil || signatureImage != nil { return 96 }
+        if document.kind == .estimate { return 48 }
+        return 0
     }
 
     private var totalsBlockHeight: CGFloat {
@@ -117,6 +146,8 @@ struct InvoicePDFRenderer {
         for (_, body) in notesBlocks {
             h += 14 + 14 + height(body, attrs(font(9.5), ink), width: contentWidth)
         }
+        h += paymentMethodsHeight
+        h += signatureBlockHeight
         return h
     }
 
@@ -325,6 +356,68 @@ struct InvoicePDFRenderer {
             draw(title.uppercased(), attrs(font(8.5, .bold), muted), x: margin, y: y, width: contentWidth)
             y += 14
             y += draw(body, attrs(font(9.5), ink), x: margin, y: y, width: contentWidth)
+        }
+        y = drawPaymentMethods(y: y)
+        drawSignature(y: y)
+    }
+
+    @discardableResult
+    private func drawPaymentMethods(y start: CGFloat) -> CGFloat {
+        let methods = enabledMethods
+        guard !methods.isEmpty else { return start }
+        var y = start + 14
+        draw(String(localized: "PAY"), attrs(font(8.5, .bold), muted), x: margin, y: y, width: contentWidth)
+        y += 14
+        let qrMethods = methods.filter { $0.kind.printsQRCode && $0.payURL != nil }
+        if !qrMethods.isEmpty {
+            let size: CGFloat = 80
+            let gap: CGFloat = 16
+            let totalW = CGFloat(qrMethods.count) * size + CGFloat(max(0, qrMethods.count - 1)) * gap
+            var x = margin + max(0, (contentWidth - totalW) / 2)
+            for method in qrMethods {
+                if let image = PaymentQR.image(for: method, dimension: 200) {
+                    image.draw(in: CGRect(x: x, y: y, width: size, height: size))
+                }
+                let label = [method.kind.displayName, method.value].filter { !$0.isEmpty }.joined(separator: " ")
+                draw(label, attrs(font(7, .medium), muted, align: .center), x: x - 8, y: y + size + 2, width: size + 16)
+                x += size + gap
+            }
+            y += size + 18
+        }
+        for method in methods {
+            var line = method.kind.displayName
+            if !method.value.isEmpty { line += ": " + method.value }
+            if !method.note.isEmpty { line += " — " + method.note }
+            y += draw(line, attrs(font(9), ink), x: margin, y: y, width: contentWidth) + 4
+        }
+        return y
+    }
+
+    private func drawSignature(y start: CGFloat) {
+        var y = start + 10
+        if let sig = document.signature, signatureImage != nil || signatureImage == nil {
+            draw(String(localized: "SIGNED"), attrs(font(8.5, .bold), muted), x: margin, y: y, width: contentWidth)
+            y += 14
+            if let image = signatureImage {
+                let maxW: CGFloat = 200
+                let maxH: CGFloat = 56
+                let s = image.size
+                let scale = min(maxW / max(s.width, 1), maxH / max(s.height, 1))
+                let drawn = CGSize(width: s.width * scale, height: s.height * scale)
+                image.draw(in: CGRect(x: margin, y: y, width: drawn.width, height: drawn.height))
+                let textX = margin + drawn.width + 12
+                let name = sig.printedName
+                draw(name, attrs(font(11, .medium), ink), x: textX, y: y + 8, width: contentWidth - drawn.width - 12)
+                draw(dateText(sig.signedAt), attrs(font(9), muted), x: textX, y: y + 24, width: contentWidth - drawn.width - 12)
+            } else {
+                draw("\(sig.printedName)  ·  \(dateText(sig.signedAt))", attrs(font(10), ink), x: margin, y: y, width: contentWidth)
+            }
+            return
+        }
+        if document.kind == .estimate {
+            draw(String(localized: "Acceptance"), attrs(font(8.5, .bold), muted), x: margin, y: y, width: contentWidth)
+            y += 14
+            draw(String(localized: "Signature: ______________________   Date: __________"), attrs(font(9.5), ink), x: margin, y: y, width: contentWidth)
         }
     }
 

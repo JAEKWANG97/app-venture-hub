@@ -34,7 +34,7 @@ struct DocumentListView: View {
             case .invoices: if doc.kind != .invoice { return false }
             case .unpaid:
                 let s = doc.effectiveStatus(asOf: now)
-                if doc.kind != .invoice || !(s == .sent || s == .overdue) { return false }
+                if doc.kind != .invoice || !(s == .sent || s == .overdue || s == .partial) { return false }
             }
             guard !search.isEmpty else { return true }
             let client = library.client(doc.clientID)?.name ?? ""
@@ -136,11 +136,11 @@ struct DocumentListView: View {
         guard !didApplyScreenshot, let scene = ScreenshotMode.scene else { return }
         didApplyScreenshot = true
         switch scene {
-        case .documents: break
+        case .documents, .backup: break
         case .paywall: showPaywall = true
         case .estimate, .presets, .voice, .markup:
             if let id = ScreenshotMode.featuredEstimateID { path = [id] }
-        case .pdf:
+        case .pdf, .payments, .signature:
             if let id = ScreenshotMode.featuredInvoiceID { path = [id] }
         }
     }

@@ -81,8 +81,8 @@ m = re.search(r'proProductID\s*=\s*"([^"]+)"', read(ROOT / "Sources/App/StoreMan
 if not m or m.group(1) not in ids:
     err(f"StoreKit: StoreManager.proProductID {m and m.group(1)} not in .storekit {ids}")
 for p in store["products"]:
-    if p["type"] != "NonConsumable" or p["displayPrice"] != "9.99":
-        err(f"StoreKit: {p['productID']} must be a $9.99 NonConsumable")
+    if p["type"] != "NonConsumable" or p["displayPrice"] != "19.99":
+        err(f"StoreKit: {p['productID']} must be a $19.99 NonConsumable")
 if store.get("subscriptionGroups"):
     err("StoreKit: no subscriptions allowed (one-time purchase positioning)")
 

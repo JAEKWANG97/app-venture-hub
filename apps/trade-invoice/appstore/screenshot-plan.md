@@ -1,13 +1,15 @@
-# Screenshot plan (6.9", 1320x2868, en-US + ko)
+# App Store screenshots (6.9" iPhone, 1320×2868)
 
-Captured by `scripts/capture_screenshots.sh` with the Debug-only `-screenshotScene` launch argument (demo data, no real customers).
-Korean set uses KRW and VAT 10%, and the Korean voice-parser review sheet.
+Captured by `scripts/capture_screenshots.sh` with `-screenshotScene`. Demo data only (Rivera Plumbing). English and Korean sets.
 
-| # | Scene | Caption idea (en) | Caption idea (ko) |
+| # | Scene | English caption (for ASC, optional) | Korean caption |
 |---|---|---|---|
-| 1 | `documents` | Unpaid & overdue at a glance | 미수금과 연체를 한눈에 |
-| 2 | `estimate` | Write the estimate on site | 현장에서 바로 견적서 |
-| 3 | `voice` | Dictate line items, then review | 음성으로 항목을 넣고 확인 |
-| 4 | `markup` | Mark up the job-site photo | 현장 사진에 표시 |
-| 5 | `pdf` | Send a marked-up PDF in seconds | 표시와 캡션이 들어간 PDF |
-| 6 | `paywall` | Pay once. No subscription. | 한 번 결제, 구독 없음 |
+| 1 | `documents` | Unpaid and overdue, at a glance | 미수금과 연체를 한눈에 |
+| 2 | `estimate` | Write the estimate faster | 견적서를 더 빨리 작성하세요 |
+| 3 | `payments` | Deposits, payments, balance due | 계약금, 입금, 잔액 |
+| 4 | `signature` | Sign on site | 현장에서 서명 |
+| 5 | `pdf` | QR, signature and balance on the PDF | PDF에 QR, 서명, 잔액 |
+| 6 | `backup` | Export everything in one backup | 전체를 하나의 백업으로 |
+| 7 | `paywall` | Pay once. Your invoices never get locked. | 한 번만 결제. 청구서가 잠기지 않습니다. |
+
+Voice entry and photo markup stay in the product (estimate editor and PDF) but no longer have dedicated screenshot slots, so payment, signature and backup can be shown. Capture still runs on a 6.9" Pro Max simulator.

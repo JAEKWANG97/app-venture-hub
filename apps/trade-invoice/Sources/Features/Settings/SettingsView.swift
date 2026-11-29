@@ -8,6 +8,8 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @State private var showPaywall = false
     @State private var share: ShareItem?
+    var autoOpenBackup = false
+    @State private var goBackup = false
 
     var body: some View {
         NavigationStack {
@@ -31,6 +33,22 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    NavigationLink { PaymentMethodsView() } label: {
+                        Label("Payment Methods", systemImage: "link")
+                    }
+                    Button { goBackup = true } label: {
+                        HStack {
+                            Label("Backup & Restore", systemImage: "externaldrive")
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                        }
+                    }
+                    .foregroundStyle(.primary)
+                } footer: {
+                    Text("Save how clients pay you, and export a zip of everything on this iPhone.")
+                }
+
+                Section {
                     if store.isPro {
                         Label("Pro unlocked. Thank you!", systemImage: "checkmark.seal.fill").foregroundStyle(.green)
                     } else {
@@ -48,7 +66,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Pro")
                 } footer: {
-                    Text("Pay once. No subscription.")
+                    Text("Pay once. Your invoices never get locked.")
                 }
 
                 Section {
@@ -80,6 +98,8 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .navigationDestination(isPresented: $goBackup) { BackupView() }
+            .onAppear { if autoOpenBackup { goBackup = true } }
             .sheet(isPresented: $showPaywall) { PaywallView() }
             .sheet(item: $share) { item in ActivityView(items: item.urls).ignoresSafeArea() }
             .alert(store.lastMessage ?? "", isPresented: Binding(get: { store.lastMessage != nil }, set: { if !$0 { store.clearMessage() } })) {

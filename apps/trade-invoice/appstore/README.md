@@ -7,7 +7,7 @@ limits are enforced by `scripts/check_release_metadata.py` (runs in CI). **Nothi
 |---|---|---|
 | Name / Subtitle / Keywords / Promo / Description / What's New | `en-US/*.txt`, `ko/*.txt` | en-US primary, ko localization |
 | Category | Primary: **Business** · Secondary: **Productivity** | |
-| Price | **Free** + non-consumable IAP `com.jaekwang.tradeinvoice.pro` at **US $9.99** | 5 free documents |
+| Price | **Free** + non-consumable IAP `com.jaekwang.tradeinvoice.pro` at **US $19.99** | 5 free documents |
 | Age rating | **4+** | |
 | App Privacy | **Data Not Collected** | matches `Resources/PrivacyInfo.xcprivacy` |
 | Privacy Policy URL | `*/privacy_url.txt` → `/quoteright/privacy/` | draft text: `privacy-policy.md` (page not published yet) |
@@ -28,5 +28,5 @@ limits are enforced by `scripts/check_release_metadata.py` (runs in CI). **Nothi
 ## Before submitting
 1. ASA keyword popularity check once the developer account is approved (kill criterion: fewer than 5 of 10 trade keywords at popularity ≥ 20 → rethink).
 2. Publish the privacy + support pages on GitHub Pages (`gh-pages` branch) at the URLs above.
-3. Set `DEVELOPMENT_TEAM`, create the app record + IAP ($9.99), archive with Xcode 26+, TestFlight.
+3. Set `DEVELOPMENT_TEAM`, create the app record + IAP ($19.99), archive with Xcode 26+, TestFlight.
 4. Real-device pass: camera photo, share to Mail/Messages, print a Letter + A4 PDF, long invoice (30+ lines) pagination.
