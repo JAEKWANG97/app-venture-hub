@@ -132,6 +132,7 @@ final class PersistenceAndExportTests: XCTestCase {
         XCTAssertEqual(qst.ratePercent, d("9.975"))
         XCTAssertFalse(qst.compound)
         XCTAssertTrue(TaxPresets.all.contains { $0.label.contains("NS") && $0.ratePercent == 14 })
+        XCTAssertFalse(TaxPresets.all.contains { $0.label.contains("%") })  // labels are localization keys
         XCTAssertEqual(TaxRegion.forRegionCode("uk"), .gb)
         XCTAssertEqual(TaxRegion.forRegionCode("FR"), .other)
     }

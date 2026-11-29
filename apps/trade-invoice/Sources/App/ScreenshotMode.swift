@@ -1,0 +1,185 @@
+import Foundation
+import SwiftUI
+import UIKit
+import InvoiceCore
+
+/// Deterministic demo scenes for App Store screenshots (Simulator, **Debug builds only**).
+///
+/// Launch with `-screenshotScene <name>`; see `scripts/capture_screenshots.sh`.
+/// In Release builds `scene` is always `nil`, so none of this can be triggered.
+enum ScreenshotScene: String {
+    case documents   // list with unpaid / overdue summary
+    case estimate    // estimate editor with items, tax, photos
+    case presets     // trade preset picker
+    case pdf         // PDF preview of an invoice
+    case paywall
+}
+
+enum ScreenshotMode {
+    static var scene: ScreenshotScene? {
+        #if DEBUG
+        UserDefaults.standard.string(forKey: "screenshotScene").flatMap(ScreenshotScene.init(rawValue:))
+        #else
+        nil
+        #endif
+    }
+
+    @MainActor static var featuredEstimateID: UUID?
+    @MainActor static var featuredInvoiceID: UUID?
+
+    private static var isKorean: Bool { Locale.current.language.languageCode?.identifier == "ko" }
+
+    /// Resets persisted state so every capture starts the same. Runs before stores exist.
+    @MainActor
+    static func prepare() {
+        guard scene != nil else { return }
+        UserDefaults.standard.removeObject(forKey: "store.cachedIsPro")
+        try? FileManager.default.removeItem(at: LibraryStore.defaultFolder)
+    }
+
+    @MainActor
+    static func seed(_ store: LibraryStore) {
+        guard scene != nil else { return }
+        store.removeAllFiles()
+        let ko = isKorean
+        let currency = ko ? "KRW" : "USD"
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        func day(_ offset: Int) -> Date { cal.date(byAdding: .day, value: offset, to: today)! }
+        func price(_ usd: String, _ krw: String) -> Decimal { Decimal(string: ko ? krw : usd, locale: Locale(identifier: "en_US_POSIX"))! }
+        let tax = ko ? TaxLine(name: String(localized: "VAT"), ratePercent: 10)
+                     : TaxLine(name: String(localized: "Sales Tax"), ratePercent: Decimal(string: "8.25")!)
+
+        var profile = BusinessProfile(
+            businessName: String(localized: "Rivera Plumbing & Repair"),
+            ownerName: String(localized: "Daniel Rivera"),
+            phone: ko ? "010-5555-0148" : "(512) 555-0148",
+            email: ko ? "baruen@seolbi.kr" : "daniel@riveraplumbing.com",
+            address: String(localized: "2210 S Lamar Blvd, Austin, TX 78704"),
+            registrationNumber: String(localized: "Master Plumber License M-41827"),
+            paymentInstructions: String(localized: "Zelle (512) 555-0148 · Checks payable to Rivera Plumbing"),
+            defaultNotes: String(localized: "1-year warranty on labor. Thank you for your business!"),
+            currencyCode: currency, paymentTermsDays: 14, estimateValidDays: 30, defaultTaxes: [tax], trade: .plumber)
+        profile.logoFileName = store.saveImage(demoLogo(), maxSide: 600, png: true)
+
+        let clients = [
+            Client(name: String(localized: "Johnson Residence"), email: "mjohnson@mail.com", phone: "(512) 555-0193", address: String(localized: "418 Elm Ridge Dr, Austin, TX")),
+            Client(name: String(localized: "Patel Family"), phone: "(512) 555-0124", address: String(localized: "77 Barton Hills Ln, Austin, TX")),
+            Client(name: String(localized: "Oak Street Café"), phone: "(512) 555-0101", address: String(localized: "1200 Oak St, Austin, TX")),
+            Client(name: String(localized: "Miller Property Mgmt"), email: "ap@millerpm.com", address: String(localized: "Unit 4B, 900 Riverside Dr")),
+            Client(name: String(localized: "Garcia Home"), address: String(localized: "35 Mesa Verde Ct, Austin, TX")),
+            Client(name: String(localized: "Chen Residence"), address: String(localized: "5 Shoal Creek Blvd, Austin, TX")),
+        ]
+
+        let photoA = store.saveImage(demoJobPhoto(variant: 0))
+        let photoB = store.saveImage(demoJobPhoto(variant: 1))
+
+        func line(_ title: String, _ q: String, _ unit: String, _ usd: String, _ krw: String, taxable: Bool = true, detail: String = "") -> LineItem {
+            LineItem(title: Labels.preset(title), detail: detail, quantity: Decimal(string: q)!, unit: Labels.preset(unit), unitPrice: price(usd, krw), taxable: taxable)
+        }
+
+        var docs: [Document] = []
+        let estimate = Document(kind: .estimate, number: "EST-0007", clientID: clients[1].id, title: String(localized: "Water heater replacement"),
+                                issueDate: day(0), dueDate: day(30),
+                                items: [line("Water heater install", "1", "ea", "1450", "1350000", detail: String(localized: "50 gal gas, 6-year tank warranty")),
+                                        line("Labor", "3", "hr", "110", "60000", taxable: false),
+                                        line("Parts & materials", "1", "lot", "185", "150000"),
+                                        line("Yard waste haul-away", "1", "load", "120", "80000")],
+                                discount: .percent(5), taxes: [tax], notes: profile.defaultNotes, status: .draft, currencyCode: currency,
+                                photoFileNames: [photoA, photoB].compactMap { $0 })
+        let invoice = Document(kind: .invoice, number: "INV-0006", clientID: clients[0].id, title: String(localized: "Kitchen faucet replacement"),
+                               issueDate: day(-5), dueDate: day(9),
+                               items: [line("Service call / trip charge", "1", "ea", "89", "50000", taxable: false),
+                                       line("Faucet replacement", "1", "ea", "220", "180000", detail: String(localized: "Pull-down kitchen faucet, chrome")),
+                                       line("Labor", "1.5", "hr", "110", "60000", taxable: false),
+                                       line("Parts & materials", "1", "lot", "64.50", "35000")],
+                               taxes: [tax], notes: profile.defaultNotes, status: .sent, currencyCode: currency,
+                               photoFileNames: [photoA].compactMap { $0 }, sentDate: day(-5))
+        docs.append(estimate)
+        docs.append(invoice)
+        docs.append(Document(kind: .invoice, number: "INV-0005", clientID: clients[2].id, title: String(localized: "Grease trap & drain cleaning"),
+                             issueDate: day(-30), dueDate: day(-16),
+                             items: [line("Drain cleaning", "2", "ea", "175", "150000"), line("Labor", "2", "hr", "110", "60000", taxable: false)],
+                             taxes: [tax], status: .sent, currencyCode: currency, sentDate: day(-30)))
+        docs.append(Document(kind: .estimate, number: "EST-0006", clientID: clients[4].id, title: String(localized: "Bathroom rough-in"),
+                             issueDate: day(-3), dueDate: day(27),
+                             items: [line("Labor", "16", "hr", "110", "60000", taxable: false), line("Parts & materials", "1", "lot", "940", "850000")],
+                             taxes: [tax], status: .sent, currencyCode: currency, sentDate: day(-3)))
+        docs.append(Document(kind: .invoice, number: "INV-0004", clientID: clients[3].id, title: String(localized: "Unit 4B leak repair"),
+                             issueDate: day(-12), dueDate: day(2),
+                             items: [line("Toilet repair", "1", "ea", "180", "120000"), line("Labor", "1", "hr", "110", "60000", taxable: false)],
+                             taxes: [tax], status: .paid, currencyCode: currency, sentDate: day(-12), paidDate: day(-4)))
+        docs.append(Document(kind: .invoice, number: "INV-0003", clientID: clients[5].id, title: String(localized: "Toilet repair"),
+                             issueDate: day(-21), dueDate: day(-7),
+                             items: [line("Toilet repair", "1", "ea", "180", "120000")],
+                             taxes: [tax], status: .paid, currencyCode: currency, sentDate: day(-21), paidDate: day(-15)))
+
+        let library = Library(profile: profile, clients: clients, documents: docs,
+                              counters: DocumentCounters(nextEstimate: 8, nextInvoice: 7), freeDocumentsUsed: 3)
+        store.replaceAll(with: library)
+        featuredEstimateID = estimate.id
+        featuredInvoiceID = invoice.id
+    }
+
+    // MARK: - Generated artwork (no bundled photos needed)
+
+    private static func demoLogo() -> UIImage {
+        let size = CGSize(width: 360, height: 360)
+        return UIGraphicsImageRenderer(size: size).image { ctx in
+            UIColor(red: 0.13, green: 0.17, blue: 0.24, alpha: 1).setFill()
+            UIBezierPath(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 80).fill()
+            UIColor(red: 0.93, green: 0.42, blue: 0.10, alpha: 1).setFill()
+            UIBezierPath(ovalIn: CGRect(x: 60, y: 60, width: 240, height: 240)).fill()
+            let config = UIImage.SymbolConfiguration(pointSize: 150, weight: .bold)
+            if let wrench = UIImage(systemName: "wrench.adjustable.fill", withConfiguration: config)?.withTintColor(.white, renderingMode: .alwaysOriginal) {
+                let s = wrench.size
+                wrench.draw(in: CGRect(x: (size.width - s.width) / 2, y: (size.height - s.height) / 2, width: s.width, height: s.height))
+            }
+            _ = ctx
+        }
+    }
+
+    /// A stylised "under the sink" photo: tiled wall, copper and PVC pipes, a shut-off valve.
+    private static func demoJobPhoto(variant: Int) -> UIImage {
+        let size = CGSize(width: 1200, height: 900)
+        return UIGraphicsImageRenderer(size: size).image { ctx in
+            let c = ctx.cgContext
+            let wall = variant == 0 ? UIColor(red: 0.86, green: 0.84, blue: 0.80, alpha: 1) : UIColor(red: 0.78, green: 0.82, blue: 0.86, alpha: 1)
+            wall.setFill()
+            c.fill(CGRect(origin: .zero, size: size))
+            UIColor(white: 0, alpha: 0.07).setStroke()
+            c.setLineWidth(4)
+            for x in stride(from: 0, through: size.width, by: 150) { c.move(to: CGPoint(x: x, y: 0)); c.addLine(to: CGPoint(x: x, y: size.height)) }
+            for y in stride(from: 0, through: size.height, by: 150) { c.move(to: CGPoint(x: 0, y: y)); c.addLine(to: CGPoint(x: size.width, y: y)) }
+            c.strokePath()
+            let copper = UIColor(red: 0.78, green: 0.45, blue: 0.24, alpha: 1)
+            let pvc = UIColor(white: 0.96, alpha: 1)
+            func pipe(_ rect: CGRect, _ color: UIColor) {
+                color.setFill()
+                UIBezierPath(roundedRect: rect, cornerRadius: min(rect.width, rect.height) / 2).fill()
+                UIColor(white: 1, alpha: 0.35).setFill()
+                let isVertical = rect.height > rect.width
+                let shine = isVertical ? CGRect(x: rect.minX + rect.width * 0.2, y: rect.minY, width: rect.width * 0.15, height: rect.height)
+                                       : CGRect(x: rect.minX, y: rect.minY + rect.height * 0.2, width: rect.width, height: rect.height * 0.15)
+                c.fill(shine)
+            }
+            if variant == 0 {
+                pipe(CGRect(x: 300, y: 0, width: 60, height: 620), copper)
+                pipe(CGRect(x: 300, y: 560, width: 480, height: 60), copper)
+                pipe(CGRect(x: 760, y: 200, width: 120, height: 700), pvc)
+                UIColor(red: 0.85, green: 0.15, blue: 0.12, alpha: 1).setFill()
+                c.fillEllipse(in: CGRect(x: 270, y: 300, width: 120, height: 120))
+                pipe(CGRect(x: 240, y: 345, width: 180, height: 30), UIColor(red: 0.6, green: 0.1, blue: 0.1, alpha: 1))
+            } else {
+                UIColor(red: 0.30, green: 0.32, blue: 0.36, alpha: 1).setFill()
+                UIBezierPath(roundedRect: CGRect(x: 380, y: 120, width: 440, height: 700), cornerRadius: 60).fill()
+                pipe(CGRect(x: 470, y: 0, width: 50, height: 140), copper)
+                pipe(CGRect(x: 680, y: 0, width: 50, height: 140), copper)
+                UIColor(white: 0.9, alpha: 1).setFill()
+                c.fill(CGRect(x: 520, y: 360, width: 160, height: 90))
+                UIColor(red: 0.93, green: 0.42, blue: 0.10, alpha: 1).setFill()
+                c.fill(CGRect(x: 545, y: 385, width: 110, height: 40))
+            }
+        }
+    }
+}

@@ -1,0 +1,121 @@
+# XcodeGen spec for the offline estimate & invoice app (store name "QuoteRight: Contractor Invoice").
+# Generate the Xcode project with:  xcodegen generate
+name: TradeInvoice
+
+options:
+  bundleIdPrefix: com.jaekwang
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  xcodeVersion: "15.4"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"            # Swift 5 language mode
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""             # set your Apple Developer Team ID locally
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+
+targets:
+  # Pure-Swift money/document core. The same folder is the `InvoiceCore` SwiftPM library
+  # (Package.swift), so `import InvoiceCore` works identically in Xcode and `swift test` on Linux.
+  InvoiceCore:
+    type: framework
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/Core
+    settings:
+      base:
+        PRODUCT_NAME: InvoiceCore
+        PRODUCT_BUNDLE_IDENTIFIER: com.jaekwang.tradeinvoice.core
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        DEFINES_MODULE: YES
+
+  TradeInvoice:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/App
+        excludes:
+          - "Info.plist"
+      - path: Sources/Features
+      - path: Resources/Assets.xcassets
+      - path: Resources/Localizable.xcstrings
+      - path: Resources/InfoPlist.xcstrings
+      - path: Resources/PrivacyInfo.xcprivacy
+      - path: Resources/TradeInvoice.storekit
+        buildPhase: none             # local StoreKit testing only; never shipped in the bundle
+    dependencies:
+      - target: InvoiceCore
+        embed: true
+      - sdk: StoreKit.framework
+      - sdk: PDFKit.framework
+    info:
+      path: Sources/App/Info.plist
+      properties:
+        CFBundleDisplayName: QuoteRight
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, ko]
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIRequiredDeviceCapabilities:
+          - arm64
+        NSCameraUsageDescription: "QuoteRight uses the camera to take job-site photos that you attach to estimates and invoices. Photos stay on your iPhone."
+    settings:
+      base:
+        PRODUCT_NAME: TradeInvoice
+        PRODUCT_BUNDLE_IDENTIFIER: com.jaekwang.tradeinvoice
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_PREVIEWS: YES
+
+  TradeInvoiceTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests/InvoiceCoreTests
+    dependencies:
+      # Logic tests: no host app needed.
+      - target: InvoiceCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jaekwang.tradeinvoice.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  TradeInvoice:
+    build:
+      targets:
+        InvoiceCore: all
+        TradeInvoice: all
+        TradeInvoiceTests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Resources/TradeInvoice.storekit
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - TradeInvoiceTests
+    profile:
+      config: Release
+    archive:
+      config: Release

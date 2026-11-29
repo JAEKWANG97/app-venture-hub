@@ -1,0 +1,40 @@
+# QuoteRight: Contractor Invoice (trade-invoice)
+
+Offline estimate → invoice → PDF app for solo tradespeople (plumbers, electricians, handymen, landscapers, cleaners).
+Global-first: US English store primary, Korean secondary. One-time Pro purchase, no account, no server.
+
+- Research: [Notion round 3](https://app.notion.com/p/427aa358f1af8108a6a4e7a13d6c63d8) · keyword check: see `appstore/README.md`
+- Bundle `com.jaekwang.tradeinvoice` · Pro `com.jaekwang.tradeinvoice.pro` ($9.99 non-consumable) · 5 free documents
+
+## Layout
+| Path | What |
+|---|---|
+| `Sources/Core` | `InvoiceCore`: Decimal money math, totals/tax rules, tax + trade presets, numbering, quota, library model, CSV, PDF pagination. Foundation only; builds on Linux. |
+| `Tests/InvoiceCoreTests` | XCTest for the core (`swift test`, Linux or macOS) |
+| `Sources/App` | App entry, `LibraryStore` (JSON + image files in Application Support), StoreKit 2, screenshot mode |
+| `Sources/Features` | SwiftUI screens, PDF renderer (`UIGraphicsPDFRenderer`), PDFKit preview, share sheet |
+| `Resources` | String Catalogs (en/ko), privacy manifest, StoreKit config, assets |
+| `scripts` | localization extract/generate, release metadata checker, screenshot capture |
+| `appstore` | App Store Connect text (en-US, ko), privacy policy, support page, review notes |
+
+## Money rules (see `Sources/Core/Totals.swift`)
+1. line total = round(qty × unit price) to the currency minor unit (2 for USD, 0 for KRW/JPY)
+2. discount (% or fixed) on the subtotal, capped at the subtotal; split between taxable and non-taxable lines pro rata
+3. each tax row = round(taxable base × rate), compound rows also include the taxes above them
+4. rounding is half away from zero; everything is `Decimal`, stored as strings in JSON
+
+## Build
+```sh
+swift test                               # core tests (Linux/macOS)
+python3 scripts/generate_catalog.py      # after adding UI strings (add the Korean line first)
+python3 scripts/check_release_metadata.py
+xcodegen generate && open TradeInvoice.xcodeproj
+scripts/capture_screenshots.sh out       # 6.9" simulator screenshots, en + ko
+```
+
+## Known limits (v1.0)
+- No card payments or payment links; invoices print the user's own payment instructions.
+- No sync / multi-device; data lives on one iPhone (included in device backups). CSV export is Pro.
+- Tax presets are editable starting points (not tax advice); no per-line tax rates, no withholding / reverse-charge.
+- No recurring invoices, partial payments/deposits, or e-signature capture (estimates print a signature line).
+- No Korean e-tax invoice (전자세금계산서).

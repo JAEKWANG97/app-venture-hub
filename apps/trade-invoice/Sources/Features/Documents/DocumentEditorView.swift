@@ -1,0 +1,372 @@
+import SwiftUI
+import PhotosUI
+import InvoiceCore
+
+struct DocumentEditorView: View {
+    @Environment(LibraryStore.self) private var library
+    @Environment(StoreManager.self) private var store
+    @Environment(\.dismiss) private var dismiss
+
+    let documentID: UUID
+    @Binding var path: [UUID]
+
+    @State private var doc: Document?
+    @State private var editingItem: LineItem?
+    @State private var editingTax: TaxLine?
+    @State private var showPresets = false
+    @State private var showPreview = false
+    @State private var showCamera = false
+    @State private var showClientPicker = false
+    @State private var confirmDelete = false
+    @State private var photoSelection: [PhotosPickerItem] = []
+    @State private var didApplyScreenshot = false
+
+    var body: some View {
+        Group {
+            if let binding = Binding($doc) {
+                form(binding)
+            } else {
+                ContentUnavailableView("This document was deleted.", systemImage: "trash")
+            }
+        }
+        .onAppear {
+            if doc == nil { doc = library.document(documentID) }
+            applyScreenshotScene()
+        }
+        .onChange(of: doc) { _, new in if let new { library.update(new) } }
+    }
+
+    @ViewBuilder
+    private func form(_ doc: Binding<Document>) -> some View {
+        let d = doc.wrappedValue
+        let totals = d.totals
+        let status = d.effectiveStatus(asOf: Date())
+        Form {
+            Section {
+                Button { showClientPicker = true } label: {
+                    HStack {
+                        Label(library.client(d.clientID)?.name ?? String(localized: "Choose Client"), systemImage: "person.crop.circle")
+                            .foregroundStyle(d.clientID == nil ? Color.brand : Color.primary)
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                    }
+                }
+                TextField("Job (e.g. Kitchen faucet replacement)", text: doc.title)
+                DatePicker(d.kind == .invoice ? String(localized: "Invoice date") : String(localized: "Estimate date"),
+                           selection: doc.issueDate, displayedComponents: .date)
+                DatePicker(Labels.dueLabel(d.kind), selection: Binding(
+                    get: { doc.wrappedValue.dueDate ?? doc.wrappedValue.issueDate },
+                    set: { doc.wrappedValue.dueDate = $0 }), displayedComponents: .date)
+                Menu {
+                    ForEach(d.availableStatuses, id: \.self) { s in
+                        Button(Labels.status(s)) { doc.wrappedValue.setStatus(s, on: Date()) }
+                    }
+                } label: {
+                    HStack {
+                        Text("Status").foregroundStyle(.primary)
+                        Spacer()
+                        StatusBadge(status: status)
+                    }
+                }
+            }
+
+            Section {
+                ForEach(d.items) { item in
+                    Button { editingItem = item } label: { LineItemRow(item: item, total: totals.lineTotal(item), currency: d.currencyCode) }
+                        .foregroundStyle(.primary)
+                }
+                .onDelete { doc.wrappedValue.items.remove(atOffsets: $0) }
+                .onMove { doc.wrappedValue.items.move(fromOffsets: $0, toOffset: $1) }
+                Button { editingItem = LineItem(title: "", quantity: 1) } label: { Label("Add Item", systemImage: "plus") }
+                Button { showPresets = true } label: { Label("Add from \(Labels.trade(library.profile.trade)) Presets", systemImage: library.profile.trade.symbolName) }
+            } header: {
+                Text("Items")
+            }
+
+            Section("Discount & Tax") {
+                DiscountEditor(discount: doc.discount)
+                ForEach(d.taxes) { tax in
+                    Button { editingTax = tax } label: {
+                        HStack {
+                            Text(tax.name.isEmpty ? String(localized: "Tax") : tax.name)
+                            Text(verbatim: Fmt.number(tax.ratePercent) + "%").foregroundStyle(.secondary)
+                            if tax.compound { Image(systemName: "arrow.triangle.merge").foregroundStyle(.secondary) }
+                            Spacer()
+                            Text(Fmt.money(totals.taxes.first { $0.line.id == tax.id }?.amount ?? 0, d.currencyCode)).monospacedDigit()
+                        }
+                    }
+                    .foregroundStyle(.primary)
+                }
+                .onDelete { doc.wrappedValue.taxes.remove(atOffsets: $0) }
+                TaxPresetMenu { doc.wrappedValue.taxes.append($0) }
+            }
+
+            Section {
+                TotalsRows(totals: totals, discountLabel: discountLabel(d.discount))
+            }
+
+            Section {
+                PhotoStrip(fileNames: doc.photoFileNames)
+                HStack {
+                    PhotosPicker(selection: $photoSelection, maxSelectionCount: 6, matching: .images) {
+                        Label("Add Photos", systemImage: "photo.on.rectangle")
+                    }
+                    if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                        Spacer()
+                        Button { showCamera = true } label: { Label("Camera", systemImage: "camera") }
+                    }
+                }
+                .buttonStyle(.borderless)
+            } header: {
+                Text("Job-site photos")
+            } footer: {
+                Text("Photos are added to the PDF after the totals.")
+            }
+
+            Section("Notes") {
+                TextField("Notes, warranty, scope", text: doc.notes, axis: .vertical)
+                    .lineLimit(3...8)
+            }
+
+            Section {
+                Button { showPreview = true } label: {
+                    Label("Preview & Send PDF", systemImage: "paperplane.fill").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+
+                if d.kind == .estimate {
+                    if let invID = d.convertedInvoiceID, library.document(invID) != nil {
+                        Button { path.append(invID) } label: { Label("Open Invoice", systemImage: "doc.text.fill") }
+                    } else {
+                        Button { convert() } label: { Label("Convert to Invoice", systemImage: "arrow.right.doc.on.clipboard") }
+                    }
+                } else if d.status != .paid {
+                    Button { doc.wrappedValue.setStatus(.paid, on: Date()) } label: { Label("Mark as Paid", systemImage: "checkmark.seal.fill") }
+                        .tint(.green)
+                }
+                Button(role: .destructive) { confirmDelete = true } label: { Label("Delete", systemImage: "trash") }
+            }
+        }
+        .navigationTitle(d.number)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button { showPreview = true } label: { Image(systemName: "square.and.arrow.up") }
+                    .accessibilityLabel(Text("Preview & Send PDF"))
+            }
+            ToolbarItem(placement: .principal) {
+                VStack(spacing: 0) {
+                    Text(Labels.kind(d.kind)).font(.caption).foregroundStyle(.secondary)
+                    Text(d.number).font(.headline)
+                }
+            }
+        }
+        .sheet(item: $editingItem) { item in
+            LineItemEditor(item: item, currencyCode: d.currencyCode) { saved in
+                if let i = doc.wrappedValue.items.firstIndex(where: { $0.id == saved.id }) {
+                    doc.wrappedValue.items[i] = saved
+                } else {
+                    doc.wrappedValue.items.append(saved)
+                }
+            }
+        }
+        .sheet(item: $editingTax) { tax in
+            TaxLineEditor(tax: tax) { saved in
+                if let i = doc.wrappedValue.taxes.firstIndex(where: { $0.id == saved.id }) { doc.wrappedValue.taxes[i] = saved }
+            }
+        }
+        .sheet(isPresented: $showPresets) {
+            PresetPickerView(currencyCode: d.currencyCode) { doc.wrappedValue.items.append(contentsOf: $0) }
+        }
+        .sheet(isPresented: $showClientPicker) {
+            ClientPickerView(selected: doc.clientID)
+        }
+        .fullScreenCover(isPresented: $showPreview) {
+            PDFPreviewView(documentID: d.id) { sent in
+                if sent, doc.wrappedValue.status == .draft { doc.wrappedValue.setStatus(.sent, on: Date()) }
+            }
+        }
+        .fullScreenCover(isPresented: $showCamera) {
+            CameraPicker { image in
+                if let name = library.saveImage(image) { doc.wrappedValue.photoFileNames.append(name) }
+            }
+            .ignoresSafeArea()
+        }
+        .onChange(of: photoSelection) { _, items in
+            guard !items.isEmpty else { return }
+            Task {
+                for item in items {
+                    if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data),
+                       let name = library.saveImage(image) {
+                        doc.wrappedValue.photoFileNames.append(name)
+                    }
+                }
+                photoSelection = []
+            }
+        }
+        .confirmationDialog("Delete this document?", isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) {
+                let id = d.id
+                self.doc = nil
+                library.delete(id)
+                dismiss()
+            }
+        }
+    }
+
+    private func discountLabel(_ discount: Discount) -> String {
+        if case .percent(let p) = discount { return String(localized: "Discount") + " " + Fmt.number(p) + "%" }
+        return String(localized: "Discount")
+    }
+
+    private func convert() {
+        guard let current = doc else { return }
+        library.update(current)
+        if let inv = library.convertToInvoice(current.id) {
+            doc = library.document(current.id)
+            path.append(inv.id)
+        }
+    }
+
+    private func applyScreenshotScene() {
+        guard !didApplyScreenshot, let scene = ScreenshotMode.scene else { return }
+        didApplyScreenshot = true
+        switch scene {
+        case .presets: showPresets = true
+        case .pdf: showPreview = true
+        default: break
+        }
+    }
+}
+
+struct LineItemRow: View {
+    let item: LineItem
+    let total: Decimal
+    let currency: String
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.title.isEmpty ? String(localized: "Untitled item") : item.title).lineLimit(2)
+                HStack(spacing: 4) {
+                    Text(verbatim: "\(Fmt.number(item.quantity)) \(item.unit) × \(Fmt.money(item.unitPrice, currency))")
+                    if !item.taxable { Text("· no tax") }
+                }
+                .font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text(Fmt.money(total, currency)).monospacedDigit()
+        }
+    }
+}
+
+struct TotalsRows: View {
+    let totals: DocumentTotals
+    let discountLabel: String
+
+    var body: some View {
+        row(String(localized: "Subtotal"), totals.subtotal)
+        if totals.discount > 0 { row(discountLabel, -totals.discount) }
+        ForEach(Array(totals.taxes.enumerated()), id: \.offset) { _, tax in
+            row("\(tax.line.name) \(Fmt.number(tax.line.ratePercent))%", tax.amount)
+        }
+        HStack {
+            Text("Total").font(.headline)
+            Spacer()
+            Text(Fmt.money(totals.total, totals.currencyCode)).font(.title3.weight(.bold)).monospacedDigit()
+        }
+    }
+
+    private func row(_ title: String, _ value: Decimal) -> some View {
+        HStack {
+            Text(title).foregroundStyle(.secondary)
+            Spacer()
+            Text(Fmt.money(value, totals.currencyCode)).monospacedDigit()
+        }
+    }
+}
+
+struct DiscountEditor: View {
+    @Binding var discount: Discount
+
+    private enum Mode: String, CaseIterable { case none, percent, amount }
+
+    private var mode: Mode {
+        switch discount {
+        case .none: return .none
+        case .percent: return .percent
+        case .amount: return .amount
+        }
+    }
+
+    private var value: Binding<Decimal> {
+        Binding(get: {
+            switch discount {
+            case .none: return 0
+            case .percent(let v), .amount(let v): return v
+            }
+        }, set: { v in
+            switch mode {
+            case .none: break
+            case .percent: discount = .percent(v)
+            case .amount: discount = .amount(v)
+            }
+        })
+    }
+
+    var body: some View {
+        Picker("Discount", selection: Binding(get: { mode }, set: { m in
+            switch m {
+            case .none: discount = .none
+            case .percent: discount = .percent(value.wrappedValue)
+            case .amount: discount = .amount(value.wrappedValue)
+            }
+        })) {
+            Text("None").tag(Mode.none)
+            Text(verbatim: "%").tag(Mode.percent)
+            Text("Amount").tag(Mode.amount)
+        }
+        if mode != .none {
+            HStack {
+                Text(mode == .percent ? String(localized: "Percent off") : String(localized: "Discount amount"))
+                DecimalField("0", value: value).id(mode)
+            }
+        }
+    }
+}
+
+struct PhotoStrip: View {
+    @Environment(LibraryStore.self) private var library
+    @Binding var fileNames: [String]
+
+    var body: some View {
+        if fileNames.isEmpty {
+            Text("No photos yet").foregroundStyle(.secondary)
+        } else {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(fileNames, id: \.self) { name in
+                        ZStack(alignment: .topTrailing) {
+                            if let image = library.image(named: name) {
+                                Image(uiImage: image).resizable().scaledToFill()
+                                    .frame(width: 96, height: 96).clipShape(RoundedRectangle(cornerRadius: 10))
+                            } else {
+                                RoundedRectangle(cornerRadius: 10).fill(.quaternary).frame(width: 96, height: 96)
+                            }
+                            Button { fileNames.removeAll { $0 == name } } label: {
+                                Image(systemName: "xmark.circle.fill").symbolRenderingMode(.palette)
+                                    .foregroundStyle(.white, .black.opacity(0.6)).font(.title3)
+                            }
+                            .buttonStyle(.borderless)
+                            .padding(4)
+                            .accessibilityLabel(Text("Remove photo"))
+                        }
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+        }
+    }
+}

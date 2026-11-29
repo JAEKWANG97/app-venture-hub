@@ -6,7 +6,7 @@ public struct TaxPreset: Identifiable, Equatable, Sendable {
     public var id: String { "\(region)-\(name)-\(ratePercent)" }
     public let region: String      // ISO region code
     public let name: String        // printed on the document
-    public let label: String       // shown in the picker
+    public let label: String       // shown in the picker (rate is appended by the app)
     public let ratePercent: Decimal
     public let compound: Bool
 
@@ -55,18 +55,18 @@ public enum TaxRegion: String, CaseIterable, Sendable {
 public enum TaxPresets {
     public static let all: [TaxPreset] = [
         TaxPreset(region: "US", name: "Sales Tax", label: "US sales tax (enter your rate)", ratePercent: 0, compound: false),
-        TaxPreset(region: "GB", name: "VAT", label: "UK VAT standard 20%", ratePercent: 20, compound: false),
-        TaxPreset(region: "GB", name: "VAT", label: "UK VAT reduced 5%", ratePercent: 5, compound: false),
-        TaxPreset(region: "GB", name: "VAT", label: "UK VAT zero 0%", ratePercent: 0, compound: false),
-        TaxPreset(region: "CA", name: "GST", label: "Canada GST 5%", ratePercent: 5, compound: false),
-        TaxPreset(region: "CA", name: "HST", label: "HST 13% (ON)", ratePercent: 13, compound: false),
-        TaxPreset(region: "CA", name: "HST", label: "HST 14% (NS)", ratePercent: 14, compound: false),
-        TaxPreset(region: "CA", name: "HST", label: "HST 15% (NB, NL, PE)", ratePercent: 15, compound: false),
-        TaxPreset(region: "CA", name: "PST", label: "PST 7% (BC, MB)", ratePercent: 7, compound: false),
-        TaxPreset(region: "CA", name: "PST", label: "PST 6% (SK)", ratePercent: 6, compound: false),
-        TaxPreset(region: "CA", name: "QST", label: "QST 9.975% (QC)", ratePercent: Decimal(string: "9.975")!, compound: false),
-        TaxPreset(region: "AU", name: "GST", label: "Australia GST 10%", ratePercent: 10, compound: false),
-        TaxPreset(region: "KR", name: "VAT", label: "Korea VAT 10%", ratePercent: 10, compound: false),
+        TaxPreset(region: "GB", name: "VAT", label: "UK VAT standard", ratePercent: 20, compound: false),
+        TaxPreset(region: "GB", name: "VAT", label: "UK VAT reduced", ratePercent: 5, compound: false),
+        TaxPreset(region: "GB", name: "VAT", label: "UK VAT zero rate", ratePercent: 0, compound: false),
+        TaxPreset(region: "CA", name: "GST", label: "Canada GST", ratePercent: 5, compound: false),
+        TaxPreset(region: "CA", name: "HST", label: "HST (ON)", ratePercent: 13, compound: false),
+        TaxPreset(region: "CA", name: "HST", label: "HST (NS)", ratePercent: 14, compound: false),
+        TaxPreset(region: "CA", name: "HST", label: "HST (NB, NL, PE)", ratePercent: 15, compound: false),
+        TaxPreset(region: "CA", name: "PST", label: "PST (BC, MB)", ratePercent: 7, compound: false),
+        TaxPreset(region: "CA", name: "PST", label: "PST (SK)", ratePercent: 6, compound: false),
+        TaxPreset(region: "CA", name: "QST", label: "QST (QC)", ratePercent: Decimal(string: "9.975")!, compound: false),
+        TaxPreset(region: "AU", name: "GST", label: "Australia GST", ratePercent: 10, compound: false),
+        TaxPreset(region: "KR", name: "VAT", label: "Korea VAT", ratePercent: 10, compound: false),
     ]
 
     public static func presets(for region: TaxRegion) -> [TaxPreset] {

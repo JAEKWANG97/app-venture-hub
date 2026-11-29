@@ -1,0 +1,2558 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld docs": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "문서 %lld건"
+          }
+        }
+      }
+    },
+    "%lld of %lld free documents left": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 문서 %2$lld건 중 %1$lld건 남음"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld free documents left"
+          }
+        }
+      }
+    },
+    "1-year warranty on labor. Thank you for your business!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시공 후 1년 무상 A/S. 이용해 주셔서 감사합니다!"
+          }
+        }
+      }
+    },
+    "1200 Oak St, Austin, TX": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서울 성동구 연무장길 12"
+          }
+        }
+      }
+    },
+    "2210 S Lamar Blvd, Austin, TX 78704": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서울 성동구 성수이로 22, 1층"
+          }
+        }
+      }
+    },
+    "35 Mesa Verde Ct, Austin, TX": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서울 광진구 능동로 35"
+          }
+        }
+      }
+    },
+    "418 Elm Ridge Dr, Austin, TX": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서울 성동구 왕십리로 418, 302호"
+          }
+        }
+      }
+    },
+    "5 Shoal Creek Blvd, Austin, TX": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서울 강동구 천호대로 5"
+          }
+        }
+      }
+    },
+    "50 gal gas, 6-year tank warranty": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가스식 190L, 탱크 6년 보증"
+          }
+        }
+      }
+    },
+    "77 Barton Hills Ln, Austin, TX": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서울 송파구 올림픽로 77"
+          }
+        }
+      }
+    },
+    "AMOUNT": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금액"
+          }
+        }
+      }
+    },
+    "Acceptance": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "승인"
+          }
+        }
+      }
+    },
+    "Accepted": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "승인됨"
+          }
+        }
+      }
+    },
+    "Add %lld": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld개 추가"
+          }
+        }
+      }
+    },
+    "Add Item": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "항목 추가"
+          }
+        }
+      }
+    },
+    "Add Logo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로고 추가"
+          }
+        }
+      }
+    },
+    "Add Photos": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진 추가"
+          }
+        }
+      }
+    },
+    "Add Tax": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세금 추가"
+          }
+        }
+      }
+    },
+    "Add a client once and pick them on every estimate and invoice.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고객을 한 번 등록하면 모든 견적서·청구서에서 바로 고를 수 있어요."
+          }
+        }
+      }
+    },
+    "Add from %@ Presets": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 프리셋에서 추가"
+          }
+        }
+      }
+    },
+    "Address": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주소"
+          }
+        }
+      }
+    },
+    "All": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체"
+          }
+        }
+      }
+    },
+    "Always free, even on the free plan.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 플랜에서도 언제나 무료예요."
+          }
+        }
+      }
+    },
+    "Amount": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금액"
+          }
+        }
+      }
+    },
+    "Amount Due": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청구 금액"
+          }
+        }
+      }
+    },
+    "Australia GST": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "호주 GST"
+          }
+        }
+      }
+    },
+    "BILL TO": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청구 대상"
+          }
+        }
+      }
+    },
+    "Bathroom rough-in": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "욕실 배관 선작업"
+          }
+        }
+      }
+    },
+    "Business": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사업자 정보"
+          }
+        }
+      }
+    },
+    "Business Profile": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사업자 프로필"
+          }
+        }
+      }
+    },
+    "Business name": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상호"
+          }
+        }
+      }
+    },
+    "CSV export": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV 내보내기"
+          }
+        }
+      }
+    },
+    "Camera": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라"
+          }
+        }
+      }
+    },
+    "Canada GST": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캐나다 GST"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취소"
+          }
+        }
+      }
+    },
+    "Ceiling fan install": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실링팬 설치"
+          }
+        }
+      }
+    },
+    "Change Logo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로고 변경"
+          }
+        }
+      }
+    },
+    "Chen Residence": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이수진 고객님 댁"
+          }
+        }
+      }
+    },
+    "Choose Client": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고객 선택"
+          }
+        }
+      }
+    },
+    "Cleaning": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청소"
+          }
+        }
+      }
+    },
+    "Cleaning supplies": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청소 용품"
+          }
+        }
+      }
+    },
+    "Client": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고객"
+          }
+        }
+      }
+    },
+    "Clients": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고객"
+          }
+        }
+      }
+    },
+    "Compare: invoice apps often charge $7–22 a month. Pro is a single payment.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비교해 보세요: 청구서 앱은 보통 월 $7–22를 받아요. Pro는 한 번만 결제합니다."
+          }
+        }
+      }
+    },
+    "Compound (tax on tax)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복리 과세 (세금에 세금)"
+          }
+        }
+      }
+    },
+    "Compound taxes are charged on the subtotal plus the taxes listed above them. Most taxes are not compound.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복리 세금은 소계에 위쪽 세금을 더한 금액에 부과돼요. 대부분의 세금은 복리가 아닙니다."
+          }
+        }
+      }
+    },
+    "Convert to Invoice": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청구서로 전환"
+          }
+        }
+      }
+    },
+    "Currency": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "통화"
+          }
+        }
+      }
+    },
+    "Custom Tax": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 입력"
+          }
+        }
+      }
+    },
+    "DESCRIPTION": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내역"
+          }
+        }
+      }
+    },
+    "Daniel Rivera": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "김도현"
+          }
+        }
+      }
+    },
+    "Date": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날짜"
+          }
+        }
+      }
+    },
+    "Deep clean": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대청소"
+          }
+        }
+      }
+    },
+    "Default notes / terms": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 메모 / 조건"
+          }
+        }
+      }
+    },
+    "Default taxes": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 세금"
+          }
+        }
+      }
+    },
+    "Defaults for new documents": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 문서 기본값"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제"
+          }
+        }
+      }
+    },
+    "Delete this document?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 문서를 삭제할까요?"
+          }
+        }
+      }
+    },
+    "Description (optional)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설명 (선택)"
+          }
+        }
+      }
+    },
+    "Discount": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "할인"
+          }
+        }
+      }
+    },
+    "Discount & Tax": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "할인 및 세금"
+          }
+        }
+      }
+    },
+    "Discount amount": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "할인 금액"
+          }
+        }
+      }
+    },
+    "Documents": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "문서"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료"
+          }
+        }
+      }
+    },
+    "Door adjustment / repair": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "문 조정 / 수리"
+          }
+        }
+      }
+    },
+    "Draft": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작성 중"
+          }
+        }
+      }
+    },
+    "Drain cleaning": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배수구 뚫음"
+          }
+        }
+      }
+    },
+    "Drywall patch & paint": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "석고보드 보수 및 도장"
+          }
+        }
+      }
+    },
+    "Due": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 기한"
+          }
+        }
+      }
+    },
+    "ESTIMATE": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "견적서"
+          }
+        }
+      }
+    },
+    "Electrical": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전기"
+          }
+        }
+      }
+    },
+    "Email": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이메일"
+          }
+        }
+      }
+    },
+    "Email Support": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이메일 문의"
+          }
+        }
+      }
+    },
+    "Estimate": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "견적서"
+          }
+        }
+      }
+    },
+    "Estimate Total": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "견적 합계"
+          }
+        }
+      }
+    },
+    "Estimate date": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "견적일"
+          }
+        }
+      }
+    },
+    "Estimate to invoice in one tap": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탭 한 번으로 견적서를 청구서로"
+          }
+        }
+      }
+    },
+    "Estimates": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "견적서"
+          }
+        }
+      }
+    },
+    "Estimates valid for %lld days": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "견적 유효기간 %lld일"
+          }
+        }
+      }
+    },
+    "Everything stays on this iPhone. No account, no server, no tracking.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 데이터는 이 iPhone에만 저장돼요. 계정·서버·추적이 없습니다."
+          }
+        }
+      }
+    },
+    "Existing documents keep their own currency and taxes.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기존 문서의 통화와 세금은 바뀌지 않아요."
+          }
+        }
+      }
+    },
+    "Export": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내보내기"
+          }
+        }
+      }
+    },
+    "Export CSV (documents + line items)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV 내보내기 (문서 + 항목)"
+          }
+        }
+      }
+    },
+    "Faucet replacement": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수전 교체"
+          }
+        }
+      }
+    },
+    "Fully offline": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완전 오프라인"
+          }
+        }
+      }
+    },
+    "Furniture assembly": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가구 조립"
+          }
+        }
+      }
+    },
+    "GFCI outlet install": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누전차단 콘센트 설치"
+          }
+        }
+      }
+    },
+    "Garcia Home": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정민호 고객님 댁"
+          }
+        }
+      }
+    },
+    "Gate code, pets, preferences": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공동현관 비밀번호, 반려동물, 요청 사항"
+          }
+        }
+      }
+    },
+    "Grease trap & drain cleaning": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그리스 트랩 및 배수구 청소"
+          }
+        }
+      }
+    },
+    "HST (NB, NL, PE)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HST (NB, NL, PE)"
+          }
+        }
+      }
+    },
+    "HST (NS)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HST (NS)"
+          }
+        }
+      }
+    },
+    "HST (ON)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HST (ON)"
+          }
+        }
+      }
+    },
+    "Handyman": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "집수리"
+          }
+        }
+      }
+    },
+    "Hedge trimming": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "생울타리 다듬기"
+          }
+        }
+      }
+    },
+    "Help & FAQ": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "도움말 및 FAQ"
+          }
+        }
+      }
+    },
+    "INVOICE": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청구서"
+          }
+        }
+      }
+    },
+    "Inside fridge": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "냉장고 내부"
+          }
+        }
+      }
+    },
+    "Inside oven": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오븐 내부"
+          }
+        }
+      }
+    },
+    "Invoice": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청구서"
+          }
+        }
+      }
+    },
+    "Invoice date": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청구일"
+          }
+        }
+      }
+    },
+    "Invoices": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청구서"
+          }
+        }
+      }
+    },
+    "Item": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "항목"
+          }
+        }
+      }
+    },
+    "Item (e.g. Faucet replacement)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "항목 (예: 수전 교체)"
+          }
+        }
+      }
+    },
+    "Items": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "항목"
+          }
+        }
+      }
+    },
+    "JOB": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업"
+          }
+        }
+      }
+    },
+    "JOB-SITE PHOTOS": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현장 사진"
+          }
+        }
+      }
+    },
+    "Job (e.g. Kitchen faucet replacement)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업명 (예: 주방 수전 교체)"
+          }
+        }
+      }
+    },
+    "Job site / billing address": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현장 / 청구 주소"
+          }
+        }
+      }
+    },
+    "Job-site photos": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현장 사진"
+          }
+        }
+      }
+    },
+    "Johnson Residence": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한빛아파트 302호"
+          }
+        }
+      }
+    },
+    "Kitchen faucet replacement": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주방 수전 교체"
+          }
+        }
+      }
+    },
+    "Korea VAT": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한국 부가세"
+          }
+        }
+      }
+    },
+    "Labor": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인건비"
+          }
+        }
+      }
+    },
+    "Landscaping": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "조경"
+          }
+        }
+      }
+    },
+    "Lawn mowing": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잔디 깎기"
+          }
+        }
+      }
+    },
+    "Leaf cleanup": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "낙엽 정리"
+          }
+        }
+      }
+    },
+    "License / VAT / ABN / GST number": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사업자등록번호 / 면허 번호"
+          }
+        }
+      }
+    },
+    "Light fixture install": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "조명 설치"
+          }
+        }
+      }
+    },
+    "Line total": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "항목 합계"
+          }
+        }
+      }
+    },
+    "Logo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로고"
+          }
+        }
+      }
+    },
+    "Logo, contact details, tax & payment terms": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로고, 연락처, 세금 및 결제 조건"
+          }
+        }
+      }
+    },
+    "Mark as Paid": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 완료로 표시"
+          }
+        }
+      }
+    },
+    "Master Plumber License M-41827": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사업자등록번호 123-45-67890"
+          }
+        }
+      }
+    },
+    "Materials": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자재비"
+          }
+        }
+      }
+    },
+    "Miller Property Mgmt": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미래부동산 관리"
+          }
+        }
+      }
+    },
+    "Move-out clean": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이사 청소"
+          }
+        }
+      }
+    },
+    "Mulch installed": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "멀칭 시공"
+          }
+        }
+      }
+    },
+    "Name (e.g. Sales Tax, VAT, GST)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름 (예: 부가세)"
+          }
+        }
+      }
+    },
+    "Name or company": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름 또는 회사"
+          }
+        }
+      }
+    },
+    "New": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로 만들기"
+          }
+        }
+      }
+    },
+    "New Client": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 고객"
+          }
+        }
+      }
+    },
+    "New Estimate": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 견적서"
+          }
+        }
+      }
+    },
+    "New Invoice": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 청구서"
+          }
+        }
+      }
+    },
+    "No Client": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고객 없음"
+          }
+        }
+      }
+    },
+    "No account, no server. Your client list stays on your iPhone.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계정도 서버도 없어요. 고객 목록은 iPhone에만 있어요."
+          }
+        }
+      }
+    },
+    "No client": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고객 없음"
+          }
+        }
+      }
+    },
+    "No clients yet": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 고객이 없어요"
+          }
+        }
+      }
+    },
+    "No documents yet": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 문서가 없어요"
+          }
+        }
+      }
+    },
+    "No monthly cap, no per-invoice limit.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월 한도도, 발행 건수 제한도 없어요."
+          }
+        }
+      }
+    },
+    "No photos yet": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 사진이 없어요"
+          }
+        }
+      }
+    },
+    "No previous purchase was found for this Apple ID.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 Apple ID로 구매한 내역을 찾지 못했어요."
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없음"
+          }
+        }
+      }
+    },
+    "Not Now": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중에"
+          }
+        }
+      }
+    },
+    "Notes": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모"
+          }
+        }
+      }
+    },
+    "Notes, warranty, scope": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모, 보증, 작업 범위"
+          }
+        }
+      }
+    },
+    "Number": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "번호"
+          }
+        }
+      }
+    },
+    "Oak Street Café": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "성수동 카페 온유"
+          }
+        }
+      }
+    },
+    "One-time purchase": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1회 구매"
+          }
+        }
+      }
+    },
+    "Open Invoice": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청구서 열기"
+          }
+        }
+      }
+    },
+    "Open in Excel, Numbers, Google Sheets or your bookkeeping app.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excel, Numbers, Google 스프레드시트나 장부 앱에서 열 수 있어요."
+          }
+        }
+      }
+    },
+    "Outlet / switch replacement": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "콘센트 / 스위치 교체"
+          }
+        }
+      }
+    },
+    "Overdue": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연체"
+          }
+        }
+      }
+    },
+    "PAID": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 완료"
+          }
+        }
+      }
+    },
+    "PREPARED FOR": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수신"
+          }
+        }
+      }
+    },
+    "PRICE": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단가"
+          }
+        }
+      }
+    },
+    "PST (BC, MB)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PST (BC, MB)"
+          }
+        }
+      }
+    },
+    "PST (SK)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PST (SK)"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld / %2$lld 페이지"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Paid": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 완료"
+          }
+        }
+      }
+    },
+    "Panel inspection": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "분전반 점검"
+          }
+        }
+      }
+    },
+    "Parts & materials": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "부품 및 자재"
+          }
+        }
+      }
+    },
+    "Patel Family": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "박서연 고객님 댁"
+          }
+        }
+      }
+    },
+    "Pay once. No subscription.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번만 결제하세요. 구독이 아닙니다."
+          }
+        }
+      }
+    },
+    "Payment": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 안내"
+          }
+        }
+      }
+    },
+    "Payment due in %lld days": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 기한 %lld일"
+          }
+        }
+      }
+    },
+    "Payment instructions (Zelle, check, bank transfer…)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 안내 (계좌번호 등)"
+          }
+        }
+      }
+    },
+    "Percent off": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "할인율 (%)"
+          }
+        }
+      }
+    },
+    "Phone": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전화"
+          }
+        }
+      }
+    },
+    "Photos are added to the PDF after the totals.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진은 PDF의 합계 다음에 붙어요."
+          }
+        }
+      }
+    },
+    "Plumbing": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설비"
+          }
+        }
+      }
+    },
+    "Presets": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프리셋"
+          }
+        }
+      }
+    },
+    "Preview & Send PDF": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF 미리보기 및 보내기"
+          }
+        }
+      }
+    },
+    "Prices are starting points. Edit any line after adding it.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가격은 시작값이에요. 추가한 뒤 자유롭게 수정하세요."
+          }
+        }
+      }
+    },
+    "Printed on every document": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 문서에 인쇄"
+          }
+        }
+      }
+    },
+    "Privacy Policy": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인정보 처리방침"
+          }
+        }
+      }
+    },
+    "Pro": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro"
+          }
+        }
+      }
+    },
+    "Pro restored. Thank you!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro가 복원되었어요. 감사합니다!"
+          }
+        }
+      }
+    },
+    "Pro unlocked. Thank you!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro가 활성화되었어요. 감사합니다!"
+          }
+        }
+      }
+    },
+    "Pull-down kitchen faucet, chrome": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "풀다운 주방 수전, 크롬"
+          }
+        }
+      }
+    },
+    "QST (QC)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QST (QC)"
+          }
+        }
+      }
+    },
+    "QTY": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수량"
+          }
+        }
+      }
+    },
+    "Quantity": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수량"
+          }
+        }
+      }
+    },
+    "QuoteRight Pro": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QuoteRight Pro"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제거"
+          }
+        }
+      }
+    },
+    "Remove photo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진 제거"
+          }
+        }
+      }
+    },
+    "Restore Purchase": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매 복원"
+          }
+        }
+      }
+    },
+    "Rivera Plumbing & Repair": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "바른설비"
+          }
+        }
+      }
+    },
+    "Sales Tax": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "판매세"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장"
+          }
+        }
+      }
+    },
+    "Search client, job or number": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "고객, 작업명, 번호 검색"
+          }
+        }
+      }
+    },
+    "Send PDF": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF 보내기"
+          }
+        }
+      }
+    },
+    "Send documents and line items to Excel, Numbers or your accountant.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "문서와 항목을 Excel, Numbers나 세무사에게 보내세요."
+          }
+        }
+      }
+    },
+    "Sent": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보냄"
+          }
+        }
+      }
+    },
+    "Service call / trip charge": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출장비"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보기"
+          }
+        }
+      }
+    },
+    "Signature: ______________________   Date: __________": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명: ______________________   날짜: __________"
+          }
+        }
+      }
+    },
+    "Sod installed": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잔디 식재"
+          }
+        }
+      }
+    },
+    "Some items are not taxed.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일부 항목은 비과세입니다."
+          }
+        }
+      }
+    },
+    "Standard clean": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정기 청소"
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상태"
+          }
+        }
+      }
+    },
+    "Subtotal": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "소계"
+          }
+        }
+      }
+    },
+    "Support": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원"
+          }
+        }
+      }
+    },
+    "TV wall mount": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV 벽걸이 설치"
+          }
+        }
+      }
+    },
+    "Tax": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세금"
+          }
+        }
+      }
+    },
+    "Tax rate": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세율 (%)"
+          }
+        }
+      }
+    },
+    "Taxable": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "과세"
+          }
+        }
+      }
+    },
+    "Thank you for your business!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이용해 주셔서 감사합니다!"
+          }
+        }
+      }
+    },
+    "The App Store is unavailable. Please try again later.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store에 연결할 수 없어요. 잠시 후 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "This document was deleted.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제된 문서예요."
+          }
+        }
+      }
+    },
+    "Toilet repair": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "변기 수리"
+          }
+        }
+      }
+    },
+    "Total": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "합계"
+          }
+        }
+      }
+    },
+    "Trade": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업종"
+          }
+        }
+      }
+    },
+    "Turn off tax for labor or services that are not taxed where you work.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비과세 인건비나 서비스는 과세를 끄세요."
+          }
+        }
+      }
+    },
+    "UK VAT reduced": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영국 VAT 경감세율"
+          }
+        }
+      }
+    },
+    "UK VAT standard": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영국 VAT 표준세율"
+          }
+        }
+      }
+    },
+    "UK VAT zero rate": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영국 VAT 영세율"
+          }
+        }
+      }
+    },
+    "US sales tax (enter your rate)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미국 판매세 (세율 직접 입력)"
+          }
+        }
+      }
+    },
+    "US: enter your combined state + local sales tax rate. Rates are a starting point, not tax advice.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미국: 주세와 지방세를 합친 세율을 입력하세요. 세율은 시작값이며 세무 자문이 아닙니다."
+          }
+        }
+      }
+    },
+    "Unit": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단위"
+          }
+        }
+      }
+    },
+    "Unit 4B leak repair": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4층 누수 수리"
+          }
+        }
+      }
+    },
+    "Unit 4B, 900 Riverside Dr": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서울 마포구 월드컵북로 900, 4층"
+          }
+        }
+      }
+    },
+    "Unit price": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단가"
+          }
+        }
+      }
+    },
+    "Unlimited estimates & invoices": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "견적서·청구서 무제한"
+          }
+        }
+      }
+    },
+    "Unlock Pro for %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에 Pro 잠금 해제"
+          }
+        }
+      }
+    },
+    "Unpaid": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미수금"
+          }
+        }
+      }
+    },
+    "Untitled item": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름 없는 항목"
+          }
+        }
+      }
+    },
+    "VAT": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "부가세"
+          }
+        }
+      }
+    },
+    "Valid until": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "유효기간"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "버전"
+          }
+        }
+      }
+    },
+    "Waiting for approval…": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "승인 대기 중…"
+          }
+        }
+      }
+    },
+    "Water heater install": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "온수기 설치"
+          }
+        }
+      }
+    },
+    "Water heater replacement": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "온수기 교체"
+          }
+        }
+      }
+    },
+    "Website": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "웹사이트"
+          }
+        }
+      }
+    },
+    "Window cleaning": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "창문 청소"
+          }
+        }
+      }
+    },
+    "Write an estimate on site, turn it into an invoice with one tap, and send it as a PDF.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현장에서 견적서를 쓰고, 탭 한 번으로 청구서로 바꿔 PDF로 보내세요."
+          }
+        }
+      }
+    },
+    "Yard waste haul-away": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폐기물 반출"
+          }
+        }
+      }
+    },
+    "You've used your 5 free documents.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 문서 5건을 모두 사용했어요."
+          }
+        }
+      }
+    },
+    "Your Business": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 사업장"
+          }
+        }
+      }
+    },
+    "Your name": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대표자 이름"
+          }
+        }
+      }
+    },
+    "Zelle (512) 555-0148 · Checks payable to Rivera Plumbing": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "국민은행 123456-01-234567 (예금주: 바른설비)"
+          }
+        }
+      }
+    },
+    "cu yd": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "㎥"
+          }
+        }
+      }
+    },
+    "ea": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개"
+          }
+        }
+      }
+    },
+    "hr": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시간"
+          }
+        }
+      }
+    },
+    "hr, ea, sq ft": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시간, 개, ㎡"
+          }
+        }
+      }
+    },
+    "load": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "회"
+          }
+        }
+      }
+    },
+    "lot": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "식"
+          }
+        }
+      }
+    },
+    "per %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@당"
+          }
+        }
+      }
+    },
+    "per %@ · no tax": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@당 · 비과세"
+          }
+        }
+      }
+    },
+    "sq ft": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "㎡"
+          }
+        }
+      }
+    },
+    "visit": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "회"
+          }
+        }
+      }
+    },
+    "window": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "창"
+          }
+        }
+      }
+    },
+    "· no tax": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· 비과세"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

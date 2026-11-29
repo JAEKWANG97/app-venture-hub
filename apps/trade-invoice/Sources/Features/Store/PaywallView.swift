@@ -1,0 +1,90 @@
+import SwiftUI
+import InvoiceCore
+
+struct PaywallView: View {
+    @Environment(StoreManager.self) private var store
+    @Environment(LibraryStore.self) private var library
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 22) {
+                    Image(systemName: "doc.text.fill")
+                        .font(.system(size: 58))
+                        .foregroundStyle(.white)
+                        .frame(width: 110, height: 110)
+                        .background(LinearGradient(colors: [Color.brand, Color.brand.opacity(0.75)], startPoint: .top, endPoint: .bottom),
+                                    in: RoundedRectangle(cornerRadius: 26))
+                        .padding(.top, 12)
+                    VStack(spacing: 8) {
+                        Text("QuoteRight Pro").font(.largeTitle.weight(.bold))
+                        Text("Pay once. No subscription.").font(.title3.weight(.semibold)).foregroundStyle(Color.brand)
+                        if library.library.quota.remaining == 0 {
+                            Text("You've used your 5 free documents.").foregroundStyle(.secondary)
+                        }
+                    }
+                    VStack(alignment: .leading, spacing: 16) {
+                        benefit("infinity", "Unlimited estimates & invoices", "No monthly cap, no per-invoice limit.")
+                        benefit("arrow.right.doc.on.clipboard", "Estimate to invoice in one tap", "Always free, even on the free plan.")
+                        benefit("tablecells", "CSV export", "Send documents and line items to Excel, Numbers or your accountant.")
+                        benefit("lock.shield", "Fully offline", "No account, no server. Your client list stays on your iPhone.")
+                    }
+                    .padding(20)
+                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18))
+
+                    Text("Compare: invoice apps often charge $7–22 a month. Pro is a single payment.")
+                        .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                }
+                .padding(.horizontal, 22)
+                .padding(.bottom, 24)
+            }
+            .safeAreaInset(edge: .bottom) {
+                VStack(spacing: 10) {
+                    Button {
+                        Task { if await store.purchase() { dismiss() } }
+                    } label: {
+                        Group {
+                            if store.purchaseState == .purchasing {
+                                ProgressView().tint(.white)
+                            } else {
+                                Text("Unlock Pro for \(store.displayPrice)")
+                            }
+                        }
+                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(store.isPro)
+                    if store.purchaseState == .pending {
+                        Text("Waiting for approval…").font(.footnote).foregroundStyle(.secondary)
+                    }
+                    if case .failed(let message) = store.purchaseState {
+                        Text(message).font(.footnote).foregroundStyle(.red)
+                    }
+                    HStack {
+                        Text("One-time purchase").font(.footnote).foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Restore Purchase") { Task { await store.restorePurchases() } }.font(.footnote)
+                    }
+                }
+                .padding(.horizontal, 22)
+                .padding(.top, 10)
+                .background(.bar)
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Not Now") { dismiss() } }
+            }
+            .onChange(of: store.isPro) { _, isPro in if isPro { dismiss() } }
+        }
+    }
+
+    private func benefit(_ symbol: String, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: symbol).font(.title3).foregroundStyle(Color.brand).frame(width: 30)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text(detail).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+    }
+}
