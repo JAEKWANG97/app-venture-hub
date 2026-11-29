@@ -125,32 +125,40 @@ struct InvoicePDFRenderer {
         return blocks
     }
 
-    private var paymentMethodsHeight: CGFloat {
-        guard !enabledMethods.isEmpty else { return 0 }
-        let qrCount = enabledMethods.filter { $0.kind.printsQRCode && $0.payURL != nil }.count
-        let textCount = enabledMethods.count
-        var h: CGFloat = 28
-        h += CGFloat(textCount) * 16
-        if qrCount > 0 { h += 96 }
-        return h
+    private var qrMethods: [SavedPaymentMethod] {
+        enabledMethods.filter { $0.kind.printsQRCode && $0.payURL != nil }
     }
 
+    private var textOnlyMethods: [SavedPaymentMethod] {
+        enabledMethods.filter { !($0.kind.printsQRCode && $0.payURL != nil) }
+    }
+
+    private var qrRowHeight: CGFloat { qrMethods.isEmpty ? 0 : 78 }
+
     private var signatureBlockHeight: CGFloat {
-        if document.signature != nil || signatureImage != nil { return 96 }
-        if document.kind == .estimate { return 48 }
+        if document.signature != nil || signatureImage != nil { return 62 }
+        if document.kind == .estimate { return 36 }
         return 0
     }
 
+    /// Compact footer: totals on the right, notes on the left, then a QR + signature band.
+    /// Sized so a typical 4-line invoice still keeps pay links and the signature on page 1.
     private var totalsBlockHeight: CGFloat {
-        var h: CGFloat = 14 + CGFloat(totalsLines.count) * 19 + 8
-        for (_, body) in notesBlocks {
-            h += 14 + 14 + height(body, attrs(font(9.5), ink), width: contentWidth)
+        let totalsH = 10 + CGFloat(totalsLines.count) * 18 + 6
+        var notesH: CGFloat = 0
+        for (title, body) in notesBlocks {
+            notesH += 12 + height(body, attrs(font(8.5), ink), width: contentWidth * 0.46)
         }
-        h += paymentMethodsHeight
-        h += signatureBlockHeight
-        return h
+        let top = max(totalsH, notesH)
+        var pay: CGFloat = 0
+        if !enabledMethods.isEmpty {
+            pay = 14 + qrRowHeight
+            if !textOnlyMethods.isEmpty { pay += 14 }
+        }
+        return top + pay + signatureBlockHeight + 8
     }
 
+    // MARK: - Render
     // MARK: - Render
 
     func render() -> Data {
@@ -334,29 +342,32 @@ struct InvoicePDFRenderer {
     // MARK: - Totals, notes
 
     private func drawTotals(y start: CGFloat) {
-        var y = start + 10
-        let labelX = margin + contentWidth * 0.5
-        let w = contentWidth * 0.5
+        var y = start + 8
+        let colW = contentWidth * 0.46
+        let labelX = margin + contentWidth * 0.52
+        let w = contentWidth * 0.48
+        var totalsY = y
         for (label, value, bold) in totalsLines {
             if bold {
                 accent.setFill()
-                UIRectFill(CGRect(x: labelX, y: y - 3, width: w, height: 1.5))
-                y += 4
+                UIRectFill(CGRect(x: labelX, y: totalsY - 2, width: w, height: 1.5))
+                totalsY += 3
             }
-            draw(label, attrs(font(bold ? 12 : 10, bold ? .bold : .regular), bold ? ink : muted), x: labelX, y: y, width: w * 0.55)
-            draw(value, attrs(font(bold ? 13 : 10.5, bold ? .bold : .medium), ink, align: .right), x: labelX + w * 0.4, y: y, width: w * 0.6)
-            y += 19
+            draw(label, attrs(font(bold ? 11 : 9.5, bold ? .bold : .regular), bold ? ink : muted), x: labelX, y: totalsY, width: w * 0.55)
+            draw(value, attrs(font(bold ? 12 : 10, bold ? .bold : .medium), ink, align: .right), x: labelX + w * 0.38, y: totalsY, width: w * 0.62)
+            totalsY += 18
         }
         if document.items.contains(where: { !$0.taxable }) && !document.taxes.isEmpty {
-            draw(String(localized: "Some items are not taxed."), attrs(font(8), muted), x: margin, y: start + 10, width: contentWidth * 0.45)
+            draw(String(localized: "Some items are not taxed."), attrs(font(8), muted), x: margin, y: y, width: colW)
         }
-        y += 8
+        var notesY = y
+        if document.items.contains(where: { !$0.taxable }) && !document.taxes.isEmpty { notesY += 12 }
         for (title, body) in notesBlocks {
-            y += 14
-            draw(title.uppercased(), attrs(font(8.5, .bold), muted), x: margin, y: y, width: contentWidth)
-            y += 14
-            y += draw(body, attrs(font(9.5), ink), x: margin, y: y, width: contentWidth)
+            draw(title.uppercased(), attrs(font(8, .bold), muted), x: margin, y: notesY, width: colW)
+            notesY += 11
+            notesY += draw(body, attrs(font(8.5), ink), x: margin, y: notesY, width: colW) + 4
         }
+        y = max(totalsY, notesY) + 6
         y = drawPaymentMethods(y: y)
         drawSignature(y: y)
     }
@@ -365,62 +376,61 @@ struct InvoicePDFRenderer {
     private func drawPaymentMethods(y start: CGFloat) -> CGFloat {
         let methods = enabledMethods
         guard !methods.isEmpty else { return start }
-        var y = start + 14
-        draw(String(localized: "PAY"), attrs(font(8.5, .bold), muted), x: margin, y: y, width: contentWidth)
-        y += 14
-        let qrMethods = methods.filter { $0.kind.printsQRCode && $0.payURL != nil }
-        if !qrMethods.isEmpty {
-            let size: CGFloat = 80
-            let gap: CGFloat = 16
-            let totalW = CGFloat(qrMethods.count) * size + CGFloat(max(0, qrMethods.count - 1)) * gap
-            var x = margin + max(0, (contentWidth - totalW) / 2)
-            for method in qrMethods {
+        var y = start
+        draw(String(localized: "PAY"), attrs(font(8, .bold), muted), x: margin, y: y, width: contentWidth)
+        y += 12
+        let qr = qrMethods
+        if !qr.isEmpty {
+            let size: CGFloat = 58
+            let gap: CGFloat = 14
+            var x = margin
+            for method in qr {
                 if let image = PaymentQR.image(for: method, dimension: 200) {
                     image.draw(in: CGRect(x: x, y: y, width: size, height: size))
                 }
-                let label = [method.kind.displayName, method.value].filter { !$0.isEmpty }.joined(separator: " ")
-                draw(label, attrs(font(7, .medium), muted, align: .center), x: x - 8, y: y + size + 2, width: size + 16)
+                let label = method.kind.displayName
+                draw(label, attrs(font(7, .medium), muted, align: .center), x: x - 4, y: y + size + 1, width: size + 8)
                 x += size + gap
             }
-            y += size + 18
+            y += size + 14
         }
-        for method in methods {
+        for method in textOnlyMethods {
             var line = method.kind.displayName
             if !method.value.isEmpty { line += ": " + method.value }
             if !method.note.isEmpty { line += " — " + method.note }
-            y += draw(line, attrs(font(9), ink), x: margin, y: y, width: contentWidth) + 4
+            y += draw(line, attrs(font(8.5), ink), x: margin, y: y, width: contentWidth) + 2
         }
         return y
     }
 
     private func drawSignature(y start: CGFloat) {
-        var y = start + 10
-        if let sig = document.signature, signatureImage != nil || signatureImage == nil {
-            draw(String(localized: "SIGNED"), attrs(font(8.5, .bold), muted), x: margin, y: y, width: contentWidth)
-            y += 14
+        var y = start + 4
+        if let sig = document.signature {
+            draw(String(localized: "SIGNED"), attrs(font(8, .bold), muted), x: margin, y: y, width: contentWidth)
+            y += 11
             if let image = signatureImage {
-                let maxW: CGFloat = 200
-                let maxH: CGFloat = 56
+                let maxW: CGFloat = 160
+                let maxH: CGFloat = 40
                 let s = image.size
                 let scale = min(maxW / max(s.width, 1), maxH / max(s.height, 1))
                 let drawn = CGSize(width: s.width * scale, height: s.height * scale)
                 image.draw(in: CGRect(x: margin, y: y, width: drawn.width, height: drawn.height))
                 let textX = margin + drawn.width + 12
-                let name = sig.printedName
-                draw(name, attrs(font(11, .medium), ink), x: textX, y: y + 8, width: contentWidth - drawn.width - 12)
-                draw(dateText(sig.signedAt), attrs(font(9), muted), x: textX, y: y + 24, width: contentWidth - drawn.width - 12)
+                draw(sig.printedName, attrs(font(11, .medium), ink), x: textX, y: y + 4, width: contentWidth - drawn.width - 12)
+                draw(dateText(sig.signedAt), attrs(font(9), muted), x: textX, y: y + 20, width: contentWidth - drawn.width - 12)
             } else {
                 draw("\(sig.printedName)  ·  \(dateText(sig.signedAt))", attrs(font(10), ink), x: margin, y: y, width: contentWidth)
             }
             return
         }
         if document.kind == .estimate {
-            draw(String(localized: "Acceptance"), attrs(font(8.5, .bold), muted), x: margin, y: y, width: contentWidth)
-            y += 14
-            draw(String(localized: "Signature: ______________________   Date: __________"), attrs(font(9.5), ink), x: margin, y: y, width: contentWidth)
+            draw(String(localized: "Acceptance"), attrs(font(8, .bold), muted), x: margin, y: y, width: contentWidth)
+            y += 12
+            draw(String(localized: "Signature: ______________________   Date: __________"), attrs(font(9), ink), x: margin, y: y, width: contentWidth)
         }
     }
 
+    // MARK: - Photos & footer
     // MARK: - Photos & footer
 
     private func drawPhotos(_ chunk: [PDFPhoto], first: Bool) {

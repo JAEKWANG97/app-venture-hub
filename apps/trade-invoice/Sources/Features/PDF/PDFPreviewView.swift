@@ -19,7 +19,7 @@ struct PDFPreviewView: View {
         NavigationStack {
             Group {
                 if let data {
-                    PDFKitView(data: data)
+                    PDFKitView(data: data, pageIndex: ScreenshotMode.pdfPageIndex, singlePage: ScreenshotMode.scene == .pdfPage2)
                 } else {
                     ProgressView()
                 }
@@ -59,12 +59,19 @@ struct PDFPreviewView: View {
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
             }
-            .task { build() }
+            .task {
+                let url = build()
+                if ScreenshotMode.presentsShare, let url {
+                    try? await Task.sleep(for: .milliseconds(500))
+                    share = ShareItem(urls: [url])
+                }
+            }
         }
     }
 
-    private func build() {
-        guard let doc = library.document(documentID) else { return }
+    @discardableResult
+    private func build() -> URL? {
+        guard let doc = library.document(documentID) else { return nil }
         let client = library.client(doc.clientID)
         let photos = doc.photos.compactMap { photo -> PDFPhoto? in
             guard let image = library.image(named: photo.displayFileName) else { return nil }
@@ -79,22 +86,33 @@ struct PDFPreviewView: View {
         try? pdf.write(to: url, options: .atomic)
         data = pdf
         fileURL = url
+        return url
     }
 }
 
 struct PDFKitView: UIViewRepresentable {
     let data: Data
+    var pageIndex: Int = 0
+    var singlePage: Bool = false
 
     func makeUIView(context: Context) -> PDFView {
         let view = PDFView()
         view.autoScales = true
-        view.displayMode = .singlePageContinuous
+        view.displayMode = singlePage ? .singlePage : .singlePageContinuous
         view.displayDirection = .vertical
         view.backgroundColor = .systemGray5
         view.pageShadowsEnabled = true
         view.document = PDFDocument(data: data)
+        goToPage(view)
         return view
     }
 
-    func updateUIView(_ view: PDFView, context: Context) {}
+    func updateUIView(_ view: PDFView, context: Context) {
+        goToPage(view)
+    }
+
+    private func goToPage(_ view: PDFView) {
+        guard let doc = view.document, pageIndex < doc.pageCount, let page = doc.page(at: pageIndex) else { return }
+        view.go(to: page)
+    }
 }

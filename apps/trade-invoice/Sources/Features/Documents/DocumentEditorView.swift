@@ -93,10 +93,12 @@ struct DocumentEditorView: View {
                 }
             }
 
-            PaymentsSection(document: d, onAdd: { showPayment = true }, onDelete: { payment in
-                try? library.removePayment(payment.id, from: d.id)
-                self.doc = library.document(d.id)
-            })
+            if d.kind == .invoice || d.isAmountsLocked || !d.payments.isEmpty {
+                PaymentsSection(document: d, onAdd: { showPayment = true }, onDelete: { payment in
+                    try? library.removePayment(payment.id, from: d.id)
+                    self.doc = library.document(d.id)
+                })
+            }
 
             Section {
                 ForEach(d.items) { item in
@@ -286,8 +288,12 @@ struct DocumentEditorView: View {
             }
         }
         .fullScreenCover(isPresented: $showSignature) {
-            SignaturePadView(printedNameSeed: library.client(d.clientID)?.name ?? "",
-                             seedStrokes: ScreenshotMode.scene == .signature ? SignaturePadView.demoStrokes : []) { image, name, date in
+            SignaturePadView(
+                printedNameSeed: ScreenshotMode.scene == .signature
+                    ? String(localized: "A. Johnson")
+                    : (library.client(d.clientID)?.name ?? ""),
+                seedNormalizedStrokes: ScreenshotMode.scene == .signature ? SignaturePadView.demoJohnsonStrokes : []
+            ) { image, name, date in
                 library.applySignature(to: d.id, image: image, printedName: name, signedAt: date)
                 self.doc = library.document(d.id)
             }
@@ -335,8 +341,10 @@ struct DocumentEditorView: View {
         didApplyScreenshot = true
         switch scene {
         case .presets: showPresets = true
-        case .pdf: showPreview = true
+        case .pdf, .pdfPage2, .share: showPreview = true
         case .signature: showSignature = true
+        case .itemEditor: editingItem = doc?.items.first
+        case .recordPayment: showPayment = true
         case .voice:
             let phrase = String(localized: "water heater install fourteen fifty, labor three hours at one ten")
             screenshotVoiceItems = VoiceLineParser.parse(phrase, currencyCode: doc?.currencyCode ?? "USD")

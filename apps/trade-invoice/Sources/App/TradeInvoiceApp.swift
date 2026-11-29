@@ -36,13 +36,11 @@ struct RootView: View {
             ClientsView()
                 .tabItem { Label("Clients", systemImage: "person.2") }
                 .tag(1)
-            SettingsView(autoOpenBackup: ScreenshotMode.scene == .backup)
+            SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(2)
         }
-        .onAppear {
-            if ScreenshotMode.scene == .backup { tab = 2 }
-        }
+        .onAppear { tab = ScreenshotMode.tabIndex }
     }
 }
 

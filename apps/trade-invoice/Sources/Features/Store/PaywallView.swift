@@ -9,28 +9,45 @@ struct PaywallView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 22) {
+                VStack(spacing: 20) {
                     Image(systemName: "doc.text.fill")
                         .font(.system(size: 58))
                         .foregroundStyle(.white)
                         .frame(width: 110, height: 110)
                         .background(LinearGradient(colors: [Color.brand, Color.brand.opacity(0.75)], startPoint: .top, endPoint: .bottom),
                                     in: RoundedRectangle(cornerRadius: 26))
-                        .padding(.top, 12)
+                        .padding(.top, 8)
                     VStack(spacing: 8) {
                         Text("QuoteRight Pro").font(.largeTitle.weight(.bold))
-                        Text("Pay once. Your invoices never get locked.").font(.title3.weight(.semibold)).foregroundStyle(Color.brand).multilineTextAlignment(.center)
+                        Text("Pay once. Your invoices never get locked.")
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(Color.brand)
+                            .multilineTextAlignment(.center)
                         if library.library.quota.remaining == 0 {
                             Text("You've used your 5 free documents.").foregroundStyle(.secondary)
                         }
                     }
+
                     VStack(alignment: .leading, spacing: 16) {
-                        benefit("infinity", "Unlimited estimates & invoices", "No monthly cap, and they never get locked behind a subscription.")
-                        benefit("bolt.fill", "Write estimates faster", "Trade presets, Add by Voice, and photo markup — included before you buy Pro.")
-                        benefit("signature", "Get paid your way", "Payment links and QR codes, deposits, on-site signatures, and a full backup.")
-                        benefit("tablecells", "CSV export", "Send documents and line items to Excel, Numbers or your accountant.")
+                        Text("Included with Pro").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                        benefit("infinity", "Unlimited estimates & invoices",
+                                "Your first 5 documents are free. Pro unlocks as many as you need, and they never get locked behind a subscription.")
+                        benefit("tablecells", "CSV export",
+                                "Send documents and line items to Excel, Numbers or your accountant.")
                     }
-                    .padding(20)
+                    .padding(18)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18))
+
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("On the free plan").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                        benefit("bolt.fill", "Write estimates faster",
+                                "Trade presets, Add by Voice, and photo markup are included before you buy Pro.")
+                        benefit("signature", "Get paid your way",
+                                "Payment links and QR codes, deposits, on-site signatures, and a full backup — no purchase required.")
+                    }
+                    .padding(18)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18))
 
                     Text("No account or server. Your client list stays on your iPhone.")

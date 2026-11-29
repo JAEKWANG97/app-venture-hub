@@ -135,14 +135,8 @@ struct DocumentListView: View {
     private func applyScreenshotScene() {
         guard !didApplyScreenshot, let scene = ScreenshotMode.scene else { return }
         didApplyScreenshot = true
-        switch scene {
-        case .documents, .backup: break
-        case .paywall: showPaywall = true
-        case .estimate, .presets, .voice, .markup:
-            if let id = ScreenshotMode.featuredEstimateID { path = [id] }
-        case .pdf, .payments, .signature:
-            if let id = ScreenshotMode.featuredInvoiceID { path = [id] }
-        }
+        if ScreenshotMode.showsPaywall { showPaywall = true }
+        if let id = ScreenshotMode.documentToOpen { path = [id] }
     }
 }
 

@@ -396,6 +396,11 @@ KO = {
     "Write estimates faster": "견적서를 더 빨리 작성하세요",
     "Zelle": "Zelle",
     "Zelle name, phone or email": "Zelle 이름, 전화번호 또는 이메일",
+    "Included with Pro": "Pro에 포함",
+    "On the free plan": "무료 플랜에서도",
+    "Payment links and QR codes, deposits, on-site signatures, and a full backup — no purchase required.": "결제 링크와 QR 코드, 계약금, 현장 서명, 전체 백업 — 구매 없이 사용할 수 있어요.",
+    "Trade presets, Add by Voice, and photo markup are included before you buy Pro.": "업종 프리셋, 음성으로 추가, 사진 표시는 Pro를 사기 전에도 포함돼요.",
+    "Your first 5 documents are free. Pro unlocks as many as you need, and they never get locked behind a subscription.": "처음 5건은 무료입니다. Pro는 필요한 만큼 문서를 열 수 있고, 구독 때문에 잠기지 않아요.",
 }
 
 INFO_PLIST = {

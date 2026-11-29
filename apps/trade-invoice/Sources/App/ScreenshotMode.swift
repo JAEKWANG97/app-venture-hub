@@ -7,17 +7,16 @@ import InvoiceCore
 ///
 /// Launch with `-screenshotScene <name>`; see `scripts/capture_screenshots.sh`.
 /// In Release builds `scene` is always `nil`, so none of this can be triggered.
-enum ScreenshotScene: String {
-    case documents   // list with unpaid / overdue summary
-    case estimate    // estimate editor with items, tax, photos (speed)
-    case presets     // trade preset picker
-    case voice       // voice line-item review sheet
-    case markup      // photo markup editor
-    case payments    // invoice with deposit / balance due
-    case signature   // on-site signature pad
-    case pdf         // PDF preview (QR, signature, balance)
-    case backup      // Settings > Backup & Restore
-    case paywall
+enum ScreenshotScene: String, CaseIterable {
+    // App Store set
+    case documents, estimate, presets, voice, markup, payments, signature, pdf, backup, paywall
+    // Full-app captures (plus the App Store scenes above)
+    case clients, clientDetail
+    case settings, profile, paymentMethods
+    case invoiceDraft, invoiceSigned, invoicePaid, invoiceOverdue, estimateSigned
+    case itemEditor, recordPayment
+    case pdfPage2, share
+    case quota
 }
 
 enum ScreenshotMode {
@@ -31,6 +30,38 @@ enum ScreenshotMode {
 
     @MainActor static var featuredEstimateID: UUID?
     @MainActor static var featuredInvoiceID: UUID?
+    @MainActor static var featuredPaidID: UUID?
+    @MainActor static var featuredOverdueID: UUID?
+    @MainActor static var featuredDraftInvoiceID: UUID?
+    @MainActor static var featuredSignedEstimateID: UUID?
+    @MainActor static var featuredClientID: UUID?
+
+    /// Tab to select when a scene launches.
+    static var tabIndex: Int {
+        switch scene {
+        case .clients, .clientDetail: return 1
+        case .settings, .profile, .paymentMethods, .backup: return 2
+        default: return 0
+        }
+    }
+
+    @MainActor
+    static var documentToOpen: UUID? {
+        switch scene {
+        case .estimate, .presets, .voice, .markup, .itemEditor: return featuredEstimateID
+        case .estimateSigned: return featuredSignedEstimateID
+        case .payments, .signature, .pdf, .pdfPage2, .share, .recordPayment, .invoiceSigned: return featuredInvoiceID
+        case .invoiceDraft: return featuredDraftInvoiceID
+        case .invoicePaid: return featuredPaidID
+        case .invoiceOverdue: return featuredOverdueID
+        default: return nil
+        }
+    }
+
+    static var showsPaywall: Bool { scene == .paywall || scene == .quota }
+    static var exhaustsQuota: Bool { scene == .quota }
+    static var pdfPageIndex: Int { scene == .pdfPage2 ? 1 : 0 }
+    static var presentsShare: Bool { scene == .share }
 
     private static var isKorean: Bool { Locale.current.language.languageCode?.identifier == "ko" }
 
@@ -120,33 +151,56 @@ enum ScreenshotMode {
                                photos: jobPhotosInvoice, sentDate: day(-5))
         let deposit = price("89", "50000")
         try? invoice.addPayment(PaymentRecord(date: day(-5), amount: deposit, method: "Venmo", note: String(localized: "Trip charge deposit"), isDeposit: true))
-        if let sigName = store.saveImage(demoSignature(), maxSide: 1200, png: true) {
-            invoice.applySignature(DocumentSignature(imageFileName: sigName, printedName: String(localized: "A. Johnson"), signedAt: day(-5)))
+        let sigFile = store.saveImage(demoSignature(), maxSide: 1200, png: true)
+        if let sigFile {
+            invoice.applySignature(DocumentSignature(imageFileName: sigFile, printedName: String(localized: "A. Johnson"), signedAt: day(-5)))
         }
         docs.append(estimate)
         docs.append(invoice)
-        docs.append(Document(kind: .invoice, number: "INV-0005", clientID: clients[2].id, title: String(localized: "Grease trap & drain cleaning"),
+
+        let overdue = Document(kind: .invoice, number: "INV-0005", clientID: clients[2].id, title: String(localized: "Grease trap & drain cleaning"),
                              issueDate: day(-30), dueDate: day(-16),
                              items: [line("Drain cleaning", "2", "ea", "175", "150000"), line("Labor", "2", "hr", "110", "60000", taxable: false)],
-                             taxes: [tax], status: .sent, currencyCode: currency, sentDate: day(-30)))
-        docs.append(Document(kind: .estimate, number: "EST-0006", clientID: clients[4].id, title: String(localized: "Bathroom rough-in"),
+                             taxes: [tax], status: .sent, currencyCode: currency, sentDate: day(-30))
+        docs.append(overdue)
+
+        var signedEstimate = Document(kind: .estimate, number: "EST-0006", clientID: clients[4].id, title: String(localized: "Bathroom rough-in"),
                              issueDate: day(-3), dueDate: day(27),
                              items: [line("Labor", "16", "hr", "110", "60000", taxable: false), line("Parts & materials", "1", "lot", "940", "850000")],
-                             taxes: [tax], status: .sent, currencyCode: currency, sentDate: day(-3)))
-        docs.append(Document(kind: .invoice, number: "INV-0004", clientID: clients[3].id, title: String(localized: "Unit 4B leak repair"),
+                             taxes: [tax], status: .sent, currencyCode: currency, sentDate: day(-3))
+        if let sigFile {
+            signedEstimate.applySignature(DocumentSignature(imageFileName: sigFile, printedName: String(localized: "A. Johnson"), signedAt: day(-3)))
+        }
+        docs.append(signedEstimate)
+
+        let paid = Document(kind: .invoice, number: "INV-0004", clientID: clients[3].id, title: String(localized: "Unit 4B leak repair"),
                              issueDate: day(-12), dueDate: day(2),
                              items: [line("Toilet repair", "1", "ea", "180", "120000"), line("Labor", "1", "hr", "110", "60000", taxable: false)],
-                             taxes: [tax], status: .paid, currencyCode: currency, sentDate: day(-12), paidDate: day(-4)))
+                             taxes: [tax], status: .paid, currencyCode: currency, sentDate: day(-12), paidDate: day(-4))
+        docs.append(paid)
         docs.append(Document(kind: .invoice, number: "INV-0003", clientID: clients[5].id, title: String(localized: "Toilet repair"),
                              issueDate: day(-21), dueDate: day(-7),
                              items: [line("Toilet repair", "1", "ea", "180", "120000")],
                              taxes: [tax], status: .paid, currencyCode: currency, sentDate: day(-21), paidDate: day(-15)))
 
+        let draftInvoice = Document(kind: .invoice, number: "INV-0007", clientID: clients[1].id, title: String(localized: "Water heater replacement"),
+                                    issueDate: day(0), dueDate: day(14),
+                                    items: [line("Water heater install", "1", "ea", "1450", "1350000", detail: String(localized: "50 gal gas, 6-year tank warranty")),
+                                            line("Labor", "3", "hr", "110", "60000", taxable: false)],
+                                    taxes: [tax], notes: profile.defaultNotes, status: .draft, currencyCode: currency)
+        docs.append(draftInvoice)
+
+        let used = exhaustsQuota ? 5 : 3
         let library = Library(profile: profile, clients: clients, documents: docs,
-                              counters: DocumentCounters(nextEstimate: 8, nextInvoice: 7), freeDocumentsUsed: 3)
+                              counters: DocumentCounters(nextEstimate: 8, nextInvoice: 8), freeDocumentsUsed: used)
         store.replaceAll(with: library)
         featuredEstimateID = estimate.id
         featuredInvoiceID = invoice.id
+        featuredPaidID = paid.id
+        featuredOverdueID = overdue.id
+        featuredDraftInvoiceID = draftInvoice.id
+        featuredSignedEstimateID = signedEstimate.id
+        featuredClientID = clients[0].id
     }
 
     // MARK: - Generated artwork (no bundled photos needed)
@@ -169,48 +223,13 @@ enum ScreenshotMode {
 
     private static func demoSignature() -> UIImage {
         let size = CGSize(width: 600, height: 220)
-        let format = UIGraphicsImageRendererFormat.default()
-        format.opaque = false
-        format.scale = 2
-        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
-            UIColor.black.setStroke()
-            let path = UIBezierPath()
-            path.lineWidth = 6
-            path.lineCapStyle = .round
-            path.lineJoinStyle = .round
-            path.move(to: CGPoint(x: 40, y: 150))
-            path.addCurve(to: CGPoint(x: 110, y: 70), controlPoint1: CGPoint(x: 50, y: 40), controlPoint2: CGPoint(x: 80, y: 40))
-            path.addCurve(to: CGPoint(x: 160, y: 150), controlPoint1: CGPoint(x: 140, y: 100), controlPoint2: CGPoint(x: 130, y: 160))
-            path.move(to: CGPoint(x: 175, y: 125))
-            path.addLine(to: CGPoint(x: 210, y: 125))
-            path.move(to: CGPoint(x: 230, y: 150))
-            path.addCurve(to: CGPoint(x: 300, y: 60), controlPoint1: CGPoint(x: 240, y: 40), controlPoint2: CGPoint(x: 280, y: 40))
-            path.addCurve(to: CGPoint(x: 360, y: 150), controlPoint1: CGPoint(x: 320, y: 80), controlPoint2: CGPoint(x: 330, y: 160))
-            path.addCurve(to: CGPoint(x: 430, y: 90), controlPoint1: CGPoint(x: 390, y: 140), controlPoint2: CGPoint(x: 410, y: 70))
-            path.addCurve(to: CGPoint(x: 520, y: 140), controlPoint1: CGPoint(x: 460, y: 120), controlPoint2: CGPoint(x: 500, y: 160))
-            path.move(to: CGPoint(x: 470, y: 155))
-            path.addQuadCurve(to: CGPoint(x: 560, y: 130), controlPoint: CGPoint(x: 530, y: 190))
-            path.stroke()
+        let strokes = SignaturePadView.demoJohnsonStrokes.map { stroke in
+            stroke.map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }
         }
+        return SignatureCanvas.render(strokes: strokes, size: size) ?? UIImage()
     }
 
-    private static func demoLogo() -> UIImage {
-        let size = CGSize(width: 360, height: 360)
-        return UIGraphicsImageRenderer(size: size).image { ctx in
-            UIColor(red: 0.13, green: 0.17, blue: 0.24, alpha: 1).setFill()
-            UIBezierPath(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 80).fill()
-            UIColor(red: 0.93, green: 0.42, blue: 0.10, alpha: 1).setFill()
-            UIBezierPath(ovalIn: CGRect(x: 60, y: 60, width: 240, height: 240)).fill()
-            let config = UIImage.SymbolConfiguration(pointSize: 150, weight: .bold)
-            if let wrench = UIImage(systemName: "wrench.adjustable.fill", withConfiguration: config)?.withTintColor(.white, renderingMode: .alwaysOriginal) {
-                let s = wrench.size
-                wrench.draw(in: CGRect(x: (size.width - s.width) / 2, y: (size.height - s.height) / 2, width: s.width, height: s.height))
-            }
-            _ = ctx
-        }
-    }
-
-    /// A stylised "under the sink" photo: tiled wall, copper and PVC pipes, a shut-off valve.
+    /// A stylised    /// A stylised "under the sink" photo: tiled wall, copper and PVC pipes, a shut-off valve.
     private static func demoJobPhoto(variant: Int) -> UIImage {
         let size = CGSize(width: 1200, height: 900)
         return UIGraphicsImageRenderer(size: size).image { ctx in

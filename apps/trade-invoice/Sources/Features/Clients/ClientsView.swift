@@ -5,6 +5,7 @@ struct ClientsView: View {
     @Environment(LibraryStore.self) private var library
     @State private var editing: Client?
     @State private var search = ""
+    @State private var didApplyScreenshot = false
 
     private var clients: [Client] {
         let all = library.library.clients.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
@@ -34,6 +35,14 @@ struct ClientsView: View {
             }
             .sheet(item: $editing) { client in
                 ClientEditorView(client: client) { library.upsert($0) }
+            }
+            .onAppear {
+                guard !didApplyScreenshot else { return }
+                didApplyScreenshot = true
+                if ScreenshotMode.scene == .clientDetail, let id = ScreenshotMode.featuredClientID,
+                   let client = library.library.clients.first(where: { $0.id == id }) {
+                    editing = client
+                }
             }
         }
     }

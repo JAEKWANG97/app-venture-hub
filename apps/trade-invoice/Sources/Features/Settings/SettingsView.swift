@@ -8,8 +8,9 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @State private var showPaywall = false
     @State private var share: ShareItem?
-    var autoOpenBackup = false
     @State private var goBackup = false
+    @State private var goProfile = false
+    @State private var goMethods = false
 
     var body: some View {
         NavigationStack {
@@ -99,7 +100,16 @@ struct SettingsView: View {
             }
             .navigationTitle("Settings")
             .navigationDestination(isPresented: $goBackup) { BackupView() }
-            .onAppear { if autoOpenBackup { goBackup = true } }
+            .navigationDestination(isPresented: $goProfile) { BusinessProfileView() }
+            .navigationDestination(isPresented: $goMethods) { PaymentMethodsView() }
+            .onAppear {
+                switch ScreenshotMode.scene {
+                case .backup: goBackup = true
+                case .profile: goProfile = true
+                case .paymentMethods: goMethods = true
+                default: break
+                }
+            }
             .sheet(isPresented: $showPaywall) { PaywallView() }
             .sheet(item: $share) { item in ActivityView(items: item.urls).ignoresSafeArea() }
             .alert(store.lastMessage ?? "", isPresented: Binding(get: { store.lastMessage != nil }, set: { if !$0 { store.clearMessage() } })) {

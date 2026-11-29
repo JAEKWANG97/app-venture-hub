@@ -235,7 +235,7 @@ jobs:
     name: QuoteRight App Store screenshots (6.9" simulator)
     if: github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'grok/') || startsWith(github.head_ref, 'dots/'))
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Check app exists on this branch
